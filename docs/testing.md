@@ -54,3 +54,26 @@ tests repeat the implementation.
 
 Policy notes. Apply when building systems: ban agent unit tests by default,
 keep E2E/golden/integration, prune absence tests, prefer wikis/skills.
+
+## Archived source tweets (Oct-Dec 2026)
+
+Read via Thread Reader / fxtwitter. Keep these so the opinion's source is always findable.
+
+1. **0xrwu** — priority order: full E2E (nothing mocked, prod test accounts), integration (schema drift), golden (real data, edge-case regressions). Unit tests are bloat 99% with frontier models.
+   https://x.com/0xrwu/status/2106160407576490289
+2. **kunchenguid** — empirical: banning agent tests on deepswe raised success (non stat-sig), cut time/tokens (stat-sig); 65% unit / 35% integration, neither improved; disabling test execution did not change success; tests repeat the implementation. Value may remain if humans describe test cases better than requirements.
+   https://x.com/kunchenguid/status/2108030810691629403
+3. **shawmakesmagic** — moved to only E2E tests; increased iteration speed and quality.
+   https://x.com/shawmakesmagic/status/2108064978347651425
+4. **0xSero** — tell models: no unit tests; make wikis to educate me; save what you did as a skill. "Bam 10x better."
+   https://x.com/0xSero/status/2108297966398415195
+5. **MaorShlomo** — "Life with no unit tests."
+   https://x.com/MaorShlomo/status/2118337306176238035
+6. **o_kwasniewski** — unit tests deliver no value, just CI time. E2E pitfall: testing implementation instead of intent; fix with goal-based primitives (agent.act/agent.assert) + caching replay + filters API (e2e.com/oss).
+   https://x.com/o_kwasniewski/status/2119022679722213382
+7. **sm0olr** — absence-test bloat: "I added 4000 lines of tests asserting that <thing> no longer exists."
+   https://x.com/sm0olr/status/2120228812243775714
+8. **mazeincoding** — /prune-tests: find and remove tests that change whenever the code does, check deleted features, or can never fail.
+   https://x.com/mazeincoding/status/2122718134679298058
+9. **LukeParkerDev** — deleted all tests, banned them in AGENTS.md; tests are a second, worse copy of logic; opus 5.5+ reads invariants straight from the codebase; maintaining the duplicate is economic waste.
+   https://x.com/LukeParkerDev/status/2122812034584641662

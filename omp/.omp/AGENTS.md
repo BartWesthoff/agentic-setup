@@ -8,6 +8,9 @@ Applies to omp and Claude Code, on this PC and macOS. If a request does not name
 - Prefer interactive HTML webpages for rich output (animations, visuals, artifacts).
 - Explainer videos are the most bullish output format: bespoke, 3b1b-style, with narration (ElevenLabs API key or free/local alternatives).
 - For X/Twitter threads, use Thread Reader (threadreaderapp.com/thread/<id>.html) or the fxtwitter API (api.fxtwitter.com/<user>/status/<id>) to read full threads; nitter mirrors are often blocked.
+- Never write unit tests. Agent-written unit tests are bloat: they repeat the implementation and add no value. Do not create them.
+- Testing intent: test what the user does (E2E, integration, golden), not implementation details. Goal-based assertions; no absence tests ("thing is gone") and no tests that can never fail.
+- Prefer wikis and saved skills over tests: educate the user with a wiki, save the work as a skill. Durable value without test bloat.
 
 ## Oversight posture
 
