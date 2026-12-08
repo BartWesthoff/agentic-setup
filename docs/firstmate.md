@@ -62,3 +62,13 @@ Agent CLI, Antigravity CLI (`agy`). Verified primary harnesses.
 Reference + active use at work. Documented here as the captain pattern for the
 factory. Not installed in this repo (it's a distro you clone and run a harness
 in).
+
+## Bug-hunter prompts (Steve Ruiz Ok + Josh Puckett)
+
+Two strong audit prompts for finding latent bugs:
+
+- **"Find all of the implicit state machines in my app"** (steveruizok, 2116552016218710389) — surfaces state machines that exist in code but are never named/enforced. Implicit state machines are where bugs hide (transitions that can happen out of order, states that can't be reached, etc.).
+
+- **"Find every invariant my app relies on but doesn't explicitly enforce"** (joshpuckett, 2118942637688512989) — surfaces invariants the code assumes but never checks. Unenforced invariants are silent bugs (data that violates an assumed rule, edge cases that slip through).
+
+These are audit prompts for the bug-hunter persona — they force the agent to find the hidden structure (state machines, invariants) that causes bugs, rather than just reading code. Use them when auditing a codebase for latent bugs.
