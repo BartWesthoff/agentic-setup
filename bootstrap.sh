@@ -38,7 +38,6 @@ fi
 # --- omp ---
 if ! command -v omp >/dev/null 2>&1; then
   echo "[omp] installing omp"
-  # Adjust to your actual install method (npm, cargo, or binary download).
   echo "  [warn] install omp manually, then re-run bootstrap.sh"
 else
   echo "[omp] already installed"
@@ -52,23 +51,34 @@ else
   echo "[claude] already installed"
 fi
 
-# --- Docker + local LLM engines ---
-if ! command -v docker >/dev/null 2>&1; then
-  echo "[docker] not installed; install Docker, then build the engines (see docs/models.md)"
-else
-  echo "[docker] already installed"
-  # Basalt engine image
-  if [[ ! -d "$HOME/basalt" ]]; then
-    git clone https://github.com/BartWesthoff/basalt "$HOME/basalt"
+# --- Docker + local LLM engines (Linux/CUDA) ---
+if [[ "$OS" != "Darwin" ]]; then
+  if ! command -v docker >/dev/null 2>&1; then
+    echo "[docker] not installed; install Docker, then build the engines (see docs/models.md)"
+  else
+    echo "[docker] already installed"
+    if [[ ! -d "$HOME/basalt" ]]; then
+      git clone https://github.com/BartWesthoff/basalt "$HOME/basalt"
+    fi
+    if [[ -d "$HOME/basalt" ]]; then
+      echo "[basalt] building engine image (this takes a while)"
+      docker build -t basalt:local --build-arg CUDA_TAG=13.2.1 "$HOME/basalt" \
+        || echo "  [warn] basalt image build failed"
+    fi
+    docker pull ghcr.io/iamwavecut/ninfer-all:cuda13.4 \
+      || echo "  [warn] ninfer image pull failed"
   fi
-  if [[ -d "$HOME/basalt" ]]; then
-    echo "[basalt] building engine image (this takes a while)"
-    docker build -t basalt:local --build-arg CUDA_TAG=13.2.1 "$HOME/basalt" \
-      || echo "  [warn] basalt image build failed"
-  fi
-  # Bonsai/NInfer image (pull, no build)
-  docker pull ghcr.io/iamwavecut/ninfer-all:cuda13.4 \
-    || echo "  [warn] ninfer image pull failed"
+fi
+
+# --- macOS specifics (skeleton; fill per machine later) ---
+if [[ "$OS" == "Darwin" ]]; then
+  echo "[macos] skeleton - macOS-specific steps go here:"
+  echo "  - Xcode Command Line Tools (git, compiler): xcode-select --install"
+  echo "  - Homebrew packages: brew install gh (done above); add omp/claude installs"
+  echo "  - Local LLM engines: Docker Desktop or OrbStack; GPU is Apple Silicon (no CUDA),"
+  echo "    so Basalt/NInfer CUDA images do NOT run on macOS - use CPU/MLX alternatives or skip."
+  echo "  - Per-machine overrides: create *.local files (see .gitignore); do not edit shared configs."
+  echo "  - TODO: fill the macOS engine path (MLX/llama.cpp Metal, or cloud API) when we set up the work Mac."
 fi
 
 # --- Model weights ---
