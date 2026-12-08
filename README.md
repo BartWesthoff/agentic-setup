@@ -14,13 +14,16 @@ My personal agentic AI environment: **omp** + **Claude Code**, running **local m
 | Plugins | **ponytail** 5.3.3 (marketplace: `DietrichGebert/ponytail`), caveman 4.2.0 (installed, disabled) |
 | Claude plugins | official marketplace (`anthropics/claude-plugins-official`), synced skills: deep-research, docx/pptx/xlsx/pdf, browser, computer-use, morning, … |
 
-## Layout
+## Layout (Stow-compatible: top-level dirs mirror `$HOME`)
 
 ```
-dotfiles/        .bashrc, .profile, .bash_profile, .gitconfig, .xinitrc
-omp/            agent config (models.yml, config.yml), lean.yml, marketplace + plugin state
-claude-code/    settings.json (model, effort, TUI)
-scripts/        basalt-server, bonsai-server — the local LLM server control scripts
+dotfiles/.bashrc, .profile, .bash_profile, .gitconfig, .xinitrc
+omp/.omp/agent/models.yml, config.yml, lean.yml, marketplaces.json, plugins/
+claude/.claude/settings.json, CLAUDE.md
+scripts/basalt-server, bonsai-server — local LLM server control scripts
+docs/models.md — weights & engine image restore guide
+install.sh — symlinks everything into $HOME (idempotent, backs up existing files)
+bootstrap.sh — installs tools + builds engine images, then runs install.sh
 ```
 
 ## How the local models are wired
@@ -29,23 +32,24 @@ The `.bashrc` defines an `omp` shell wrapper with these flags:
 
 - `--basalt` / `--basalt-quality` / `--basalt-fast` — Qwen4-35B-A3B on the **Basalt** engine (port 8087). Quality = 3-bit IQ3_XXS pack, fast = 2.75-bit IQ2_S pack, both with the MTP drafter (~20% faster on fast). Thinking off by default; Shift+Tab turns it on.
 - `--local` — Bonsai 2.5 27B on **NInfer** (port 8080), stops Basalt first.
-- `--lean` — slim config (`omp/lean.yml`): only read/write/edit/bash/glob/grep tools.
+- `--lean` — slim config (`omp/.omp/lean.yml`): only read/write/edit/bash/glob/grep tools.
 
 Server control: `basalt-server --status|--logs|--stop|--fast|--quality`, `bonsai-server --start|--ensure|--stop|--status|--logs`.
 
-Models are registered in `omp/models.yml` as two providers (`basalt`, `ninfer`), both OpenAI-completions with zero cost.
+Models are registered in `omp/.omp/agent/models.yml` as two providers (`basalt`, `ninfer`), both OpenAI-completions with zero cost.
 
 ## Restore on a fresh PC
 
 1. `gh auth login`
 2. `git clone https://github.com/BartWesthoff/agentic-setup`
-3. Copy `dotfiles/*` into `$HOME`; source `.bashrc`.
-4. Copy `omp/*` into `~/.omp/` (agent configs, marketplaces, plugins), `claude-code/settings.json` into `~/.claude/`.
-5. Install the harnesses: omp, Claude Code, llama.cpp/Vulkan, whisper.cpp, gh CLI.
-6. Restore model weights and the Basalt/NInfer container images (they are large; see `docs/models.md` — TODO).
-7. `scripts/basalt-server --quality` (or `--fast`) to serve Qwen4; then `omp --basalt`.
+3. `./bootstrap.sh` — installs gh, omp, Claude Code, Docker, builds the Basalt image, pulls NInfer, symlinks configs.
+4. Restore model weights (large; see `docs/models.md`).
+5. `basalt-server --quality` (or `--fast`) → `omp --basalt`.
+
+Or manually: `./install.sh` only symlinks configs; `bootstrap.sh` does the full restore.
 
 ## Notes
 
 - Secrets (gh tokens, Claude credentials) are NOT in this repo — they live in the OS keyring and `~/.claude/.credentials.json`.
-- Session history, caches, and plugin caches are machine state, not config — deliberately excluded.
+- Session history, caches, and plugin caches are machine state, not config — deliberately excluded (see `.gitignore`).
+- The repo is structured to be extensible to macOS (work) and other Linux PCs; OS-specific bits go in per-machine overrides (`*.local`), not in the shared configs.

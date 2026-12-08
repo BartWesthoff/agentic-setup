@@ -4,3 +4,6 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/home/void/.local/bin/gh auth git-credential
+[user]
+	name = Bart Westhoff
+	email = bart@westhoff.local

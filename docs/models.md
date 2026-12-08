@@ -24,4 +24,4 @@ Large artifacts are NOT in this repo. On a fresh PC, restore them in this order:
 ## 3. Model sources (if weights are lost)
 
 - Qwen4-35B-A3B GSQ-RCO packs: ISTA-DASLab (HuggingFace), converted locally.
-- Bonsai 2.5 27B PTQ: Ternary (HuggingFace), NInfer format.
+- Bonsai 2.5 PTQ: Ternary (HuggingFace), NInfer format.
