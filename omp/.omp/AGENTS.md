@@ -15,3 +15,5 @@ Applies to omp and Claude Code, on this PC and macOS. If a request does not name
 ## Oversight posture
 
 - As models do more legwork autonomously, my work rises into oversight and understanding. Use LLMs to build large, custom, discardable software artifacts (web apps, video explainers) that would not have made sense to create before.
+- Keep files modular and short. Cap single code files at ~1000 lines (lint rule, as early as possible). Long, non-modular files are a codebase-health win to enforce early; unwinding is costly later. (kunchenguid)
+- Be thorough in your analysis and bold in your recommendations. Cover the full surface (edge cases, failure modes), then make the call with reasoning in one line — never present a menu of options. The mistakes are in the details, so be precise. (theo / t3.gg)
