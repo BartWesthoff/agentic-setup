@@ -83,8 +83,6 @@ Plus: **Details.so MCP** (details.so/mcp) — unslopping reference for the UI pe
 
 All are references for the UI persona profile. Decide later which 2–3 to install.
 
-## Hook performance optimization (dreamyskyline)
-
 dreamyskyline (2128539761963098374, Dec 03): "Save ~250ms on every Claude Code bash call by putting your Python hooks in one C binary. 251ms -> 4ms (Linux), 2ms (Mac), same safety checks."
 
 Four fixes, zero safety cut:
