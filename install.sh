@@ -22,6 +22,7 @@ LINKS=(
   "omp/.omp/agent/models.yml|$HOME/.omp/agent/models.yml"
   "omp/.omp/AGENTS.md|$HOME/.omp/AGENTS.md"
   "omp/.omp/agent/config.yml|$HOME/.omp/agent/config.yml"
+  "claude/.claude/hooks|$HOME/.claude/hooks"
   "omp/.omp/lean.yml|$HOME/.omp/lean.yml"
   "omp/.omp/marketplaces.json|$HOME/.omp/marketplaces.json"
   "omp/.omp/plugins/installed_plugins.json|$HOME/.omp/plugins/installed_plugins.json"
