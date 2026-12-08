@@ -11,6 +11,10 @@ eval:
   js: false
 find:
   enabled: "off"
+grep:
+  enabled: false
+glob:
+  enabled: false
 checkpoint:
   enabled: false
 computer:

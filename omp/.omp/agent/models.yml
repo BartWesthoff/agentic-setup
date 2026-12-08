@@ -1,21 +1,4 @@
 providers:
-  ninfer:
-    baseUrl: http://127.0.0.1:8080/v1
-    api: openai-completions
-    auth: none
-    models:
-      - id: bonsai2.5-27b
-        name: Bonsai 2.5 27B (local NInfer)
-        api: openai-completions
-        reasoning: false
-        input: [text]
-        cost:
-          input: 0
-          output: 0
-          cacheRead: 0
-          cacheWrite: 0
-        contextWindow: 131072
-        maxTokens: 8192
   basalt:
     baseUrl: http://127.0.0.1:8087/v1
     api: openai-completions
