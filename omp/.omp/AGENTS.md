@@ -7,6 +7,7 @@ Applies to omp and Claude Code, on this PC and macOS. If a request does not name
 - Talk in ASD-STE100 (Simplified Technical English) as the default structured style, always. Use a subset (~80% of the spec): short sentences, plain vocabulary, one idea per sentence, no idioms, active voice, no ambiguity. This mainlines how we talk; do not revert to unstructured prose.
 - Prefer interactive HTML webpages for rich output (animations, visuals, artifacts).
 - Explainer videos are the most bullish output format: bespoke, 3b1b-style, with narration (ElevenLabs API key or free/local alternatives).
+- For X/Twitter threads, use Thread Reader (threadreaderapp.com/thread/<id>.html) or the fxtwitter API (api.fxtwitter.com/<user>/status/<id>) to read full threads; nitter mirrors are often blocked.
 
 ## Oversight posture
 
