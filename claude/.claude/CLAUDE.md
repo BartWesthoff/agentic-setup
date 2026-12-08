@@ -2,9 +2,9 @@
 
 - Only use characters found on a standard keyboard (ASCII) when writing code and code comments. No smart quotes, em dashes, arrows, box-drawing characters, or other non-ASCII symbols.
 - Never use relative imports. Always use absolute imports (e.g. `from package.module import X`, not `from ..module import X` or `from . import X`). Relative imports compile but are not robust.
-- Never import __future__ unless ABSOLUTELY NECESSARY
+- Never import __future__ unless ABSOLUTELY NESSACERY
 
-# global agent instructions
+# global agent instructions (from Chen Kun)
 
 - Never use the em dash "—". Use plain dash "-" instead
 - When writing commit messages, NEVER auto-add your agent name as co-author
