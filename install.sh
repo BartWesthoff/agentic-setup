@@ -20,6 +20,7 @@ LINKS=(
   "dotfiles/.gitconfig|$HOME/.gitconfig"
   "dotfiles/.xinitrc|$HOME/.xinitrc"
   "omp/.omp/agent/models.yml|$HOME/.omp/agent/models.yml"
+  "omp/.omp/AGENTS.md|$HOME/.omp/AGENTS.md"
   "omp/.omp/agent/config.yml|$HOME/.omp/agent/config.yml"
   "omp/.omp/lean.yml|$HOME/.omp/lean.yml"
   "omp/.omp/marketplaces.json|$HOME/.omp/marketplaces.json"
