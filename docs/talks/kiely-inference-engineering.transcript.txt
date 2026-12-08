@@ -1,0 +1,369 @@
+[00:00:03.558 --> 00:00:03.638]   Uh
+[00:00:12.966 --> 00:00:13.686]   Hello everyone.
+[00:00:14.022 --> 00:00:14.342]   Um
+[00:00:14.950 --> 00:00:15.830]   My name's Philip.
+[00:00:15.830 --> 00:00:16.950]   I work at base 10.
+[00:00:17.222 --> 00:00:22.102]   Uh I work on influence and recently that means I also work a lot on agents.
+[00:00:22.918 --> 00:00:28.998]   I've been speaking at AI Engineer of various forms, one or another, since 2024.
+[00:00:29.318 --> 00:00:29.638]   Um
+[00:00:31.366 --> 00:00:32.006]   In the
+[00:00:33.158 --> 00:00:37.078]   in the in in June, July over the summer at the AING Awards Fair.
+[00:00:37.382 --> 00:00:40.262]   I gave a talk called What's New in Influence Engineering.
+[00:00:41.462 --> 00:00:41.622]   And
+[00:00:42.406 --> 00:00:43.366]   It's just, it's fun.
+[00:00:43.366 --> 00:00:45.286]   This was four months ago.
+[00:00:45.286 --> 00:00:47.846]   And when when we look up there and we look at the uh
+[00:00:48.486 --> 00:00:53.526]   You know, the topics that were on the menu back then was like, all right, Tobaque, like.
+[00:00:54.054 --> 00:00:55.254]   We're not really doing that anymore.
+[00:00:55.686 --> 00:00:56.886]   Uh K V compaction.
+[00:00:56.886 --> 00:00:57.846]   Okay, yeah, people do that.
+[00:00:58.278 --> 00:01:05.558]   Uh D Flash got replaced pretty much instantly by D Spark because you need that uh extra Markov head to
+[00:01:06.438 --> 00:01:07.638]   create a sort of
+[00:01:08.598 --> 00:01:14.678]   meaningfully meaningfully sequential chains so that you have a uh a higher token acceptance rate.
+[00:01:15.462 --> 00:01:15.942]   Anyway, so
+[00:01:16.454 --> 00:01:21.014]   All of this stuff is moving extremely fast in the inference space.
+[00:01:21.478 --> 00:01:24.758]   Very fun, gives me always a new topic to talk about.
+[00:01:25.254 --> 00:01:26.134]   every time I come here.
+[00:01:27.014 --> 00:01:33.974]   So today we're going to talk about a few topics that are specifically relevant to coding agents.
+[00:01:34.678 --> 00:01:39.798]   The first thing we're going to talk about is routing, which is not exactly an inference problem.
+[00:01:40.102 --> 00:01:44.662]   But we've just built some really cool stuff here that I want to talk about and it helps.
+[00:01:45.030 --> 00:01:45.430]   Solenv.
+[00:01:46.438 --> 00:01:52.678]   set up the problem by making sure that we are already optimizing all of the other layers in the stack to make sure that we're not.
+[00:01:53.558 --> 00:01:57.238]   Trying to save five percent here on influence where we could save fifty percent somewhere else.
+[00:01:57.958 --> 00:01:59.718]   We'll talk a little bit about speculation.
+[00:01:59.958 --> 00:02:02.358]   I'll give that update on Despunk.
+[00:02:03.014 --> 00:02:09.894]   We're going to talk about KD cache management, just a little bit of stuff with subagent subagent session affinity.
+[00:02:10.694 --> 00:02:12.694]   And then we're going to look at request route.
+[00:02:12.934 --> 00:02:15.174]   Then we're going to look at agents for inference.
+[00:02:15.174 --> 00:02:17.094]   We're going to look at optimizing kernels.
+[00:02:17.622 --> 00:02:21.142]   and why that isn't always enough to make your inference faster.
+[00:02:22.950 --> 00:02:24.310]   So let's start with request routing.
+[00:02:25.446 --> 00:02:32.326]   Before we spend time on optimization, before we go do all of this difficult inference engineering work.
+[00:02:33.398 --> 00:02:35.638]   Let's make sure that we're optimizing the right thing.
+[00:02:35.638 --> 00:02:40.038]   Let's make sure that we're using the correct model, that we're using whatever the sort of like,
+[00:02:40.550 --> 00:02:43.990]   balance of cheapest, fastest, most intelligent model.
+[00:02:44.310 --> 00:02:45.990]   for our specific task is.
+[00:02:46.694 --> 00:02:49.174]   And the way we do that is by using a route.
+[00:02:49.990 --> 00:02:52.790]   And there's a lot of models out there in the world.
+[00:02:53.110 --> 00:02:58.870]   There's something like 3 million of them on Hugging Face these days, plus all of the Frontier ones.
+[00:02:59.686 --> 00:02:59.846]   And
+[00:03:00.518 --> 00:03:00.998]   I think that
+[00:03:01.830 --> 00:03:09.990]   Routing becomes a little bit of an overwhelming topic when you think about, okay, we have this Pareto Frontier with dozens of models and dozens of different
+[00:03:09.990 --> 00:03:11.110]   use cases.
+[00:03:11.110 --> 00:03:13.670]   And how am I supposed to build a router?
+[00:03:14.454 --> 00:03:16.854]   can most appropriately pick
+[00:03:17.606 --> 00:03:19.446]   across all of this landscape.
+[00:03:20.358 --> 00:03:22.918]   And the answer right now is that you kind of don't.
+[00:03:23.158 --> 00:03:27.718]   Most coding agent routers have like two, sometimes three models.
+[00:03:28.918 --> 00:03:31.558]   You've got your Fontio model and you've got your Flash model.
+[00:03:31.558 --> 00:03:34.438]   And maybe if you're feeling really fancy, you've got a model in the middle.
+[00:03:35.238 --> 00:03:42.038]   We see this, if you look at Cloud Code and Codex, you've got two or three models that you're picking from.
+[00:03:42.198 --> 00:03:45.078]   We also see this in many of the open source harnesses.
+[00:03:45.894 --> 00:03:54.054]   So a router is going to take your input, decide based on some heuristic what model to send it to, and se
+[00:03:54.054 --> 00:03:54.694]   nd it to that model.
+[00:03:55.846 --> 00:03:59.126]   Um I I I have a question for for the folks in the room here.
+[00:04:00.374 --> 00:04:02.294]   Can anyone tell me about a time?
+[00:04:02.662 --> 00:04:05.062]   Well, you s this sounds like an interview question.
+[00:04:05.062 --> 00:04:06.182]   Tell me about a time when you.
+[00:04:06.822 --> 00:04:08.102]   Uh but but but it's not.
+[00:04:08.102 --> 00:04:09.622]   Tell tell me about a time when you
+[00:04:10.374 --> 00:04:11.574]   accurately estimated
+[00:04:12.326 --> 00:04:15.206]   How long a task would take in your own work?
+[00:04:15.206 --> 00:04:20.886]   It's like, I'm going to sit down and I'm gonna write this code and it's gonna take me two hours, and it actually took two hours.
+[00:04:20.886 --> 00:04:22.406]   Has that happened to anybody?
+[00:04:23.046 --> 00:04:24.806]   Ever in the last year.
+[00:04:24.806 --> 00:04:25.846]   Okay, yeah, me neither.
+[00:04:26.166 --> 00:04:27.446]   It hasn't happened to me either.
+[00:04:27.446 --> 00:04:32.726]   It's actually like very, very difficult to estimate how difficult a task is going to be.
+[00:04:33.270 --> 00:04:35.030]   before you get started on it.
+[00:04:35.366 --> 00:04:38.086]   And it turns out that it's also difficult for language models.
+[00:04:38.566 --> 00:04:39.446]   So how do we do this?
+[00:04:39.446 --> 00:04:42.646]   How do we, you know, let's say we're going to start with routing between two models.
+[00:04:42.982 --> 00:04:45.702]   Let's say we've got Opus 55.
+[00:04:46.342 --> 00:04:49.142]   which is, you know, very smart and and pretty expensive.
+[00:04:49.670 --> 00:04:51.910]   And we've got GLM53 flash, which is
+[00:04:52.566 --> 00:04:57.046]   good at some things, um and then going to be substantially cheaper and substantially faster.
+[00:04:57.894 --> 00:05:00.934]   How do we decide just looking at like, hey, build me this web page?
+[00:05:01.286 --> 00:05:04.006]   build me this application, fix my kernels.
+[00:05:04.342 --> 00:05:07.382]   which model is actually going to be up to the task.
+[00:05:07.750 --> 00:05:10.870]   And basically the the the routing decision that we want to make.
+[00:05:11.398 --> 00:05:11.478]   is
+[00:05:12.198 --> 00:05:13.558]   Uh you could model it as like
+[00:05:13.990 --> 00:05:14.070]   If
+[00:05:14.854 --> 00:05:17.334]   GLM is smart equals true.
+[00:05:17.606 --> 00:05:20.886]   Route there because it's cheap and fast, else route to Opus.
+[00:05:21.606 --> 00:05:26.326]   If you want to do it a little bit more mathematically, you want to say, okay, we're going to make a score.
+[00:05:27.062 --> 00:05:29.302]   And that's going to be the probability of success.
+[00:05:29.686 --> 00:05:32.086]   minus a penalty, which is the cost.
+[00:05:32.518 --> 00:05:32.758]   Um
+[00:05:33.414 --> 00:05:37.574]   And that cost is not just expressed in a million tokens cost.
+[00:05:37.574 --> 00:05:38.614]   It's actually going to be a
+[00:05:39.318 --> 00:05:46.918]   Task-based cost, because if our model uses 10 times as many tokens, if the tokens are 10 times cheaper, actual cost per task is the same.
+[00:05:48.902 --> 00:05:55.382]   So how do we build some kind of predictive model to figure this out?
+[00:05:55.542 --> 00:05:59.942]   To train the router, we need to generate a bunch of traces on coding tasks.
+[00:06:00.854 --> 00:06:01.894]   And we you know
+[00:06:02.534 --> 00:06:10.534]   You you could theoretically, if you have your own custom data set of a bunch of traces from your coding agent, you could train a router that'
+[00:06:10.534 --> 00:06:10.694]   s more
+[00:06:11.254 --> 00:06:13.014]   Applicable to what you're working on.
+[00:06:13.014 --> 00:06:17.094]   We ended up having to use generalized public benchmark data.
+[00:06:17.542 --> 00:06:21.782]   So we ran all of these benchmarks a bunch of times with each model.
+[00:06:22.054 --> 00:06:30.214]   Uh we did do some some cleaning of these data sets, corrected some Grado errors, some broken task environments, added some safeguards against cheating, remo
+[00:06:30.214 --> 00:06:32.934]   ved some tasks uh that were sort of in distribution.
+[00:06:33.734 --> 00:06:37.494]   Overall, we were able to use these public benchmarks.
+[00:06:37.494 --> 00:06:39.734]   And as you can see, more than 90% of the data.
+[00:06:40.166 --> 00:06:40.966]   Um came from
+[00:06:41.894 --> 00:06:44.054]   software engineering type benchmarks.
+[00:06:44.294 --> 00:06:45.254]   Uh like Sweet Bench.
+[00:06:47.078 --> 00:06:49.558]   So, you know, why did we choose this data set?
+[00:06:50.118 --> 00:06:50.358]   Um
+[00:06:50.982 --> 00:06:55.542]   It's it's mostly just about having a standard ground to work from.
+[00:06:55.942 --> 00:07:00.582]   If you have a production data set, that's fantastic.
+[00:07:01.238 --> 00:07:09.318]   But again, we wanted to have something that was fairly standardized, that we could compare across models, and where that we could build
+[00:07:09.318 --> 00:07:13.078]   in our own insurance around around data quality.
+[00:07:14.534 --> 00:07:20.374]   So if you just run this sort of thing once, you're gonna have a lot of noise in this.
+[00:07:20.374 --> 00:07:21.974]   It was also really noisy.
+[00:07:23.062 --> 00:07:27.302]   And that can actually materially impact the quality of your boudo.
+[00:07:28.278 --> 00:07:30.598]   So there's two different types of noise.
+[00:07:30.598 --> 00:07:37.478]   The first is the label noise, like the idea that the model can pass a task doing one run and fail at doing another.
+[00:07:37.830 --> 00:07:43.190]   Um so that's kind of like the difference between pass at K and pass uh k at k.
+[00:07:43.702 --> 00:07:44.982]   And then selection noise.
+[00:07:44.982 --> 00:07:53.062]   So the the if the if we have a random router, um it might by chance route to GLM and have it succeed, um which which could make the rand
+[00:07:53.062 --> 00:07:56.342]   om router seem more effective than it actually is.
+[00:07:56.998 --> 00:08:05.238]   So to control for this noise, to create a high signal to noise ratio so that we can precisely measure the router's performance.
+[00:08:05.702 --> 00:08:08.342]   Um we wanted to run multiple times.
+[00:08:08.342 --> 00:08:16.422]   So we ran, we ended up running each task four times through Opus and eight times with GLM, which massively increased the signal-to-noise rati
+[00:08:16.422 --> 00:08:17.622]   o versus just running.
+[00:08:18.118 --> 00:08:19.718]   once on each model.
+[00:08:20.118 --> 00:08:23.718]   So everything after this is based on an average over runs.
+[00:08:23.958 --> 00:08:29.558]   Yes, it costs a lot more tokens, but like one thing that we got a lot of hanging around is tokens.
+[00:08:30.022 --> 00:08:32.662]   and it's worth it to have a much better signal to noise ratio.
+[00:08:34.182 --> 00:08:34.742]   Cool.
+[00:08:34.742 --> 00:08:36.662]   So let's look at a random router.
+[00:08:37.094 --> 00:08:37.414]   Um
+[00:08:38.022 --> 00:08:43.622]   A random router is basically the request comes in, you flip a coin, if it's heads, you send it to Opus.
+[00:08:43.702 --> 00:08:45.462]   If it's tails, you send it to GLM.
+[00:08:46.006 --> 00:08:46.406]   Uh this
+[00:08:47.206 --> 00:08:49.046]   This might work if you're lucky.
+[00:08:49.830 --> 00:08:55.030]   You know, I I th I think that that luck based routing is is perhaps an underexplored area.
+[00:08:55.030 --> 00:09:03.030]   But no, i in in seriousness, like if we want to demonstrate that the router has actually learned a useful signal, it needs to you know beat these rand
+[00:09:03.030 --> 00:09:05.510]   om routers in a statistically significant way.
+[00:09:06.694 --> 00:09:13.174]   So we want to find signals in a task that predict the value of choosing one model over another.
+[00:09:13.174 --> 00:09:16.134]   Those signals can be around the difficulty of the task.
+[00:09:16.646 --> 00:09:19.286]   or the cost of of the task.
+[00:09:20.486 --> 00:09:24.006]   So maybe one thing to look at is some kind of semantic embedding.
+[00:09:24.262 --> 00:09:24.742]   Right.
+[00:09:24.742 --> 00:09:30.982]   If we can embed the task instructions and fit separate heads to predict each model's probability of success and expected cost.
+[00:09:31.542 --> 00:09:38.182]   You can take a model like Quen3 embedding or embedding Gemma as a starting point to capture the semantic features of the task.
+[00:09:38.854 --> 00:09:41.174]   out training an entire model from scratch.
+[00:09:41.862 --> 00:09:44.662]   And so we wanted to look at three different setups.
+[00:09:44.662 --> 00:09:47.542]   One where we would predict the success of the
+[00:09:48.598 --> 00:09:50.198]   predicting the success advantage alone.
+[00:09:50.470 --> 00:09:52.950]   One way we prep predict the cost advantage alone.
+[00:09:53.286 --> 00:09:55.926]   and one where we'd compare the two wells to one another.
+[00:09:56.486 --> 00:09:58.246]   Um it turns out that what you want to do
+[00:09:58.870 --> 00:10:01.670]   No surprise, is compare the two relative to one another.
+[00:10:01.670 --> 00:10:07.110]   You want to have some kind of encoding of a cost predicto, some kind of encoding of a success predecto.
+[00:10:07.366 --> 00:10:09.046]   and route based on that ratio.
+[00:10:10.854 --> 00:10:19.174]   So beyond similarity, we wanted to see if of
+[00:10:19.174 --> 00:10:22.374]   these features were actually responsible for driving the gains.
+[00:10:22.854 --> 00:10:28.054]   So like task category actually emerged as a fairly legitimate routing category.
+[00:10:28.694 --> 00:10:36.934]   Um but not every feature that you encode in these in these embedding models, you know these things are going to spit out
+[00:10:36.934 --> 00:10:39.814]   vectors of hundreds or thousands of numbers.
+[00:10:39.814 --> 00:10:42.134]   Not every single one of those is actually going to be like
+[00:10:42.646 --> 00:10:46.486]   a legitimate signal that you're going to want your auto to to move based on.
+[00:10:48.326 --> 00:10:51.446]   So in parallel to this, another really interesting source of data.
+[00:10:51.878 --> 00:10:56.118]   was looking at the model's internal state for useful routing information.
+[00:10:56.118 --> 00:10:58.198]   Obviously, we can't do this for Opus 5.
+[00:10:58.198 --> 00:10:58.518]   5.
+[00:10:58.950 --> 00:11:05.910]   But for GLM53 flash, if we run it on the task without generating a response and capture the intermediate activations.
+[00:11:06.278 --> 00:11:10.998]   We can fit a prediction head on that to estimate the number of steps in the subsequent response.
+[00:11:11.686 --> 00:11:19.206]   Um and this actually ended up being like a very strong signal because if the model was like
+[00:11:20.054 --> 00:11:24.454]   working very hard on a task as expressed by that internal state.
+[00:11:24.774 --> 00:11:28.534]   then that's a a pretty good signal of the difficulty of said task.
+[00:11:29.382 --> 00:11:37.462]   So when you put all of this together, you have your structured task attributes, your internal model activations, your success and expected cost pred
+[00:11:37.462 --> 00:11:38.102]   ictions.
+[00:11:38.630 --> 00:11:43.270]   All of these signals together can be combined to form a Pareto optimal router.
+[00:11:43.814 --> 00:11:46.054]   Um so this is this is where we ended up um
+[00:11:46.694 --> 00:11:47.014]   Mm-hmm.
+[00:11:47.574 --> 00:11:55.574]   It it it's always it's always tough to to put your your thing on a graph and put a bunch of other people's thing on the graph and make that graph like actually pl
+[00:11:55.574 --> 00:11:56.774]   ausible whatsoever.
+[00:11:57.158 --> 00:12:05.238]   Um so so I do want to say that like this is we're running on our benchmark um other people's routers might be trained for a different benchmark or tra
+[00:12:05.238 --> 00:12:06.358]   ined for a different purpose.
+[00:12:06.918 --> 00:12:07.798]   Um the the real
+[00:12:09.190 --> 00:12:15.670]   Outcome to look at here is less that like this particular router is the best router in the world, although it's quite good.
+[00:12:15.942 --> 00:12:21.302]   And more to say, like, okay, this is the process of creating a router between two models.
+[00:12:21.606 --> 00:12:26.486]   And so for your application, for the the models that you might care to route between.
+[00:12:27.030 --> 00:12:35.190]   These are the kinds of signals that you're going to want to capture in order to train that wilder and the kind of methodology you would want to use to test its quality.
+[00:12:35.942 --> 00:12:39.942]   The other thing of course is like the router will add a little bit of latency and cost.
+[00:12:39.942 --> 00:12:43.302]   You want to make sure that the gains that you're getting from the router outweigh that.
+[00:12:43.846 --> 00:12:49.366]   Um so we measure the end-to-end latency of our router, um the the actual routing model.
+[00:12:49.366 --> 00:12:56.406]   Uh we're adding you know at most 429 milliseconds on a P fif fif uh P95 basis.
+[00:12:56.870 --> 00:12:57.590]   Um so this is
+[00:12:58.886 --> 00:12:59.846]   well worth it.
+[00:12:59.846 --> 00:13:02.646]   Um for you know, well worth it to be able to
+[00:13:03.430 --> 00:13:04.870]   save uh substantially
+[00:13:05.574 --> 00:13:06.534]   See it in this one.
+[00:13:06.534 --> 00:13:10.534]   It was 72% cheaper with a less than one-point reduction.
+[00:13:11.142 --> 00:13:15.702]   in output quality, um well worth a half second penalty to get that outcome.
+[00:13:16.998 --> 00:13:23.398]   So of course in production, you have different data that you're looking at.
+[00:13:23.638 --> 00:13:30.678]   I know that my prompts are not quite as nice as the prompts that maybe are in a coding benchmark.
+[00:13:31.270 --> 00:13:33.510]   Uh you know I I am I'm a little nice in this.
+[00:13:33.510 --> 00:13:35.190]   Sometimes I say please fix this.
+[00:13:35.734 --> 00:13:38.534]   But that's not necessarily going to be a super strong signal.
+[00:13:39.302 --> 00:13:42.822]   And the other thing is that these tasks are inherently multi-tone.
+[00:13:42.822 --> 00:13:44.822]   So if you start off saying, hey,
+[00:13:45.158 --> 00:13:48.438]   I need you to do this very complex implementation.
+[00:13:48.438 --> 00:13:52.758]   And then you say, also, you messed up, please center the div afterwards.
+[00:13:53.382 --> 00:14:00.902]   You might not actually want to send that separate request to the cheapo model, even though it is a much easier request, just because you have.
+[00:14:01.270 --> 00:14:05.510]   the the KV cache and and context preloaded into your more expensive model.
+[00:14:06.886 --> 00:14:07.046]   So
+[00:14:08.246 --> 00:14:11.446]   Speaking of that, we'll get to KV aware routing here in a second.
+[00:14:11.926 --> 00:14:12.646]   But generally,
+[00:14:13.350 --> 00:14:18.710]   Before we get into influence optimization of a given model, let's make sure that we're using the right model.
+[00:14:19.558 --> 00:14:26.118]   is the general idea behind adding that routing layer on top of our inference engineering work.
+[00:14:26.614 --> 00:14:27.654]   for coding agents.
+[00:14:28.390 --> 00:14:35.270]   Cool, so looking at prefix caching, the one thing I really wanted to point out around KV aware routing for
+[00:14:36.038 --> 00:14:39.398]   coding agents is the sub-agent session affinity.
+[00:14:40.070 --> 00:14:46.950]   So when we have a coding agent, we are sending requests iteratively.
+[00:14:47.542 --> 00:14:55.622]   And in the client, whether it's chat completions or any other client, there's going to be some kind of header where you can say like, hey, this is my
+[00:14:55.622 --> 00:14:56.742]   session ID.
+[00:14:57.478 --> 00:15:00.118]   This is something that you're doing to help out.
+[00:15:00.534 --> 00:15:02.054]   us as the inference provider.
+[00:15:02.054 --> 00:15:04.054]   Basically, we really appreciate it when you do this.
+[00:15:04.054 --> 00:15:04.694]   Please do this.
+[00:15:05.238 --> 00:15:09.798]   Um and it it it lets us know that like hey this is part of an ongoing coding session.
+[00:15:09.798 --> 00:15:11.958]   We're going to expect that the um
+[00:15:12.902 --> 00:15:16.582]   we're going to expect that this tone of the conversation is going to have
+[00:15:17.094 --> 00:15:22.214]   a very, very long prefix match with something that is already very recent in cache.
+[00:15:23.062 --> 00:15:31.142]   Um and the big question um is for a subagent whether you should keep the same session ID or whet
+[00:15:31.142 --> 00:15:32.502]   her you should pop out a new one.
+[00:15:33.254 --> 00:15:40.134]   Um the that really comes down to the degree of compaction involved with the subagent.
+[00:15:40.998 --> 00:15:41.158]   So
+[00:15:42.006 --> 00:15:48.246]   If we look at compaction, that's the process of taking your context of your coding agent and squishing it down.
+[00:15:48.406 --> 00:15:51.206]   By the way, if anyone, this is just like a PSA.
+[00:15:51.206 --> 00:15:59.286]   If anyone is using some kind of deterministic process or letting the harness do the compaction, our research
+[00:15:59.286 --> 00:16:02.886]   lead, Charlie, was telling me the other week, like, please stop doing that.
+[00:16:02.886 --> 00:16:04.806]   The models are really good at compaction now.
+[00:16:04.806 --> 00:16:05.526]   Just let them.
+[00:16:05.942 --> 00:16:07.462]   do their own summarization work.
+[00:16:07.718 --> 00:16:12.358]   It's actually part of the RL environment that they're trained in, that they have to do that themselves.
+[00:16:12.838 --> 00:16:13.158]   Um
+[00:16:14.038 --> 00:16:15.318]   So yeah, the uh the
+[00:16:16.278 --> 00:16:19.958]   Compaction cost is going to be now just a prompt to the model.
+[00:16:20.278 --> 00:16:24.438]   And we want to see if we're going to make up for that in the
+[00:16:25.526 --> 00:16:30.886]   Um i in in the operation of our multi-tone influence on that sub-agent.
+[00:16:31.206 --> 00:16:32.566]   based on the number of turns.
+[00:16:33.030 --> 00:16:41.110]   So in this like, you know, kind of arbitrary example, you get a, a very different rate depending on the exact models you're using
+[00:16:41.110 --> 00:16:41.670]   and the exact
+[00:16:42.294 --> 00:16:47.414]   Amount of compaction, the ratio of cost between cached input and standard input tokens.
+[00:16:48.118 --> 00:16:56.278]   But generally what you're going to look at is okay, do I expect that I'm going to do this many steps on my compacted context?
+[00:16:56.278 --> 00:16:58.198]   If so, it's going to be worth it.
+[00:16:58.198 --> 00:17:05.158]   You're going to get a a good payoff and over time actually save quite a bit of money, despite the fact that for one time you need to
+[00:17:05.846 --> 00:17:09.126]   go recalculate these non-cached input tokens.
+[00:17:09.686 --> 00:17:17.766]   If you're not, if your sub agents only doing like a single tone or a very short sequence, it's probably best to not compact,
+[00:17:17.766 --> 00:17:19.446]   keep your same affinity header.
+[00:17:19.878 --> 00:17:21.718]   run that quick side prompt and then
+[00:17:22.326 --> 00:17:23.766]   loop back into to the main
+[00:17:24.374 --> 00:17:25.174]   the main agents.
+[00:17:27.750 --> 00:17:27.910]   Um
+[00:17:28.390 --> 00:17:33.590]   I am, in the interest of time, going to skip the domain-specific speculation part.
+[00:17:33.830 --> 00:17:35.670]   Basically, Despoke is good.
+[00:17:36.774 --> 00:17:39.574]   And uh if you're doing coding agents, make sure that you
+[00:17:40.646 --> 00:17:44.646]   are you know limiting the training data for your despoke.
+[00:17:45.094 --> 00:17:45.494]   speculator
+[00:17:46.678 --> 00:17:52.998]   And if you want to do code completion or code revision, you actually maybe don't even need a speculation model.
+[00:17:52.998 --> 00:17:53.958]   You can do ngrams.
+[00:17:54.406 --> 00:18:01.286]   Anyway, the thing that I really want to talk about in the remaining five minutes that we have together is agentic kernels in production.
+[00:18:01.798 --> 00:18:02.678]   Um this is this is
+[00:18:03.478 --> 00:18:05.718]   a lot a lot more relevant and interesting.
+[00:18:06.246 --> 00:18:06.406]   So
+[00:18:07.174 --> 00:18:08.694]   Okay, agentic kernels in production.
+[00:18:09.286 --> 00:18:10.006]   This is what like
+[00:18:10.502 --> 00:18:15.062]   I thought this was when I first saw it and what I think a lot of people see is like, all right.
+[00:18:15.526 --> 00:18:16.886]   My gem takes 0.
+[00:18:16.886 --> 00:18:18.086]   03 milliseconds.
+[00:18:19.014 --> 00:18:20.454]   Then some AI happens.
+[00:18:21.494 --> 00:18:23.334]   Um and then my gem takes 0.
+[00:18:23.334 --> 00:18:24.454]   02 milliseconds.
+[00:18:24.774 --> 00:18:25.494]   Success.
+[00:18:26.918 --> 00:18:28.518]   Uh but my model isn't any faster.
+[00:18:29.190 --> 00:18:30.630]   So like, why does this happen?
+[00:18:30.630 --> 00:18:36.230]   Why is optimizing the performance of an individual kernel using some kind of coding agent?
+[00:18:36.870 --> 00:18:38.550]   not actually all that useful.
+[00:18:39.366 --> 00:18:39.446]   Uh
+[00:18:40.022 --> 00:18:42.422]   improving the end-to-end performance of a language model.
+[00:18:43.462 --> 00:18:45.782]   Well, it's it's it's a few different things.
+[00:18:45.782 --> 00:18:51.222]   Um the the first is that like the best kernel configuration does depend a ton on the production workload.
+[00:18:51.686 --> 00:18:56.886]   So if you change the batch size, if you change the nature of the traffic.
+[00:18:57.638 --> 00:19:00.518]   If you change how full your batches are, there's a bunch of different things.
+[00:19:01.814 --> 00:19:05.414]   can affect the performance of a given kernel in practice.
+[00:19:06.246 --> 00:19:07.366]   Um the second thing is that like
+[00:19:08.246 --> 00:19:12.406]   The faster kernel benchmark doesn't necessarily translate to a faster model.
+[00:19:12.406 --> 00:19:17.366]   There's a lot of other overhead that we're going to talk about that, in many cases, is more important to optimize.
+[00:19:18.198 --> 00:19:21.958]   Optimizing these kernels can miss these higher-level opportunities.
+[00:19:21.958 --> 00:19:26.198]   And then integrating this new kernel into your production serving engine is not trivial.
+[00:19:26.854 --> 00:19:31.254]   If you look at something like VLM, SG Lang, Tensor TLM, it's not as simple as just like,
+[00:19:31.670 --> 00:19:38.230]   Uh you know whip this one out, drop this one in, and it's you know going to have ripple effects over the rest of the engine.
+[00:19:40.070 --> 00:19:42.630]   So when we look at our stack.
+[00:19:43.078 --> 00:19:44.758]   for optimizing kernels.
+[00:19:45.254 --> 00:19:47.574]   with language models, with coding agents.
+[00:19:48.310 --> 00:19:51.190]   It's really looking at both layers at the same time.
+[00:19:51.190 --> 00:19:56.630]   We want to look at the model level optimization where we're understanding the full workload, profiling where the time is spent.
+[00:19:56.902 --> 00:19:59.622]   and propose changes that actually address the bottlenecks.
+[00:19:59.878 --> 00:20:06.598]   And then yes, on the kernel level optimization, we are going to do that, but only once we've identified certain kernels as performance critical.
+[00:20:08.806 --> 00:20:12.886]   And then our framework also will have some kind of self-improving mechanism.
+[00:20:12.886 --> 00:20:16.246]   You want your kernels to pass a correctness and end-to-end performance check.
+[00:20:16.582 --> 00:20:19.542]   Retain those as candidates, and then try again.
+[00:20:19.542 --> 00:20:22.022]   See if you make another change to those kernels.
+[00:20:22.422 --> 00:20:26.102]   get lessons from both the successful and the failed attempts to, you know.
+[00:20:26.822 --> 00:20:30.662]   record that in your agent memory, build this sort of evolving knowledge base.
+[00:20:31.190 --> 00:20:34.950]   of what it looks like to generate a useful optimization.
+[00:20:35.510 --> 00:20:40.790]   versus something that looks good in an isolated run, but doesn't actually improve end-to-end performance.
+[00:20:42.566 --> 00:20:44.486]   So what actually does help?
+[00:20:44.486 --> 00:20:50.566]   What are some of the techniques that address that overhead instead of just looking at the performance of an individual kernel?
+[00:20:51.078 --> 00:20:54.598]   Big one, I think this is a very well known one, is kernel fusion.
+[00:20:55.126 --> 00:21:03.366]   If we can combine multiple kernels together to avoid a round trip to and from memory, especially on decode, we're going to save quite a bit of time.
+[00:21:03.958 --> 00:21:12.038]   Um because we're going to have, number one, fewer launches, and number two, we're not going to be bottlenecked on our VRAM bandwidth, reading weights from
+[00:21:12.038 --> 00:21:15.798]   memory, um reading uh storing values to memory.
+[00:21:16.422 --> 00:21:19.782]   Um so fused kernels uh can can involve a
+[00:21:21.062 --> 00:21:24.022]   can yield quite a substantial improvement in performance.
+[00:21:25.414 --> 00:21:28.934]   The second thing is the PDL programmatic dependent launch.
+[00:21:29.014 --> 00:21:34.454]   So if you have kernel A and kernel B, usually kernel B can't start in the timeline until kernel A is fully finished.
+[00:21:34.790 --> 00:21:36.470]   and flush its results in memory.
+[00:21:36.470 --> 00:21:39.270]   So it's kind of blocking kernel B from scheduling.
+[00:21:40.086 --> 00:21:41.926]   Um and if we're able to
+[00:21:43.158 --> 00:21:51.238]   Make the overlap between these two kernels quid granular, the B's blocks can start, but the dependent part of B waits for every thread block of A to flush its results from gl
+[00:21:51.238 --> 00:21:52.038]   obal memory.
+[00:21:53.110 --> 00:22:00.150]   In order to do this, a single consumer block can begin its dependent work as soon as the data it needs has landed rather than waiting on the whole grid.
+[00:22:00.486 --> 00:22:08.246]   meaning that we're able to effectively overlap these kernels slightly and eliminate that gap in performance.
+[00:22:08.966 --> 00:22:11.126]   The final thing is host loop minimization.
+[00:22:11.126 --> 00:22:13.206]   So this is the CPU side control loop.
+[00:22:13.542 --> 00:22:21.302]   Um as with many things in inference, um we're looking less at the performance of a single component and more about the system as a whole.
+[00:22:22.214 --> 00:22:28.854]   Um so you know with asynchronous launches the CPU should run ahead of the GPU and that leaves a backlog of pending work.
+[00:22:29.622 --> 00:22:37.782]   Um but if we're able to you know break this out, um instead of scheduling hundreds of kernels one by one uh they can be grouped into minimal sets of graphs that
+[00:22:37.782 --> 00:22:42.662]   reduces the number of launch required uh which is going to reduce that host loop um
+[00:22:43.142 --> 00:22:43.542]   bottleneck.
+[00:22:44.998 --> 00:22:49.718]   So as an example, we ran this on some image generation models.
+[00:22:50.230 --> 00:22:52.150]   Quen image and flux.
+[00:22:52.310 --> 00:22:52.710]   2.
+[00:22:52.710 --> 00:23:00.070]   The reason for image generation models is that LLMs generally have like very, very well-optimized kernels as part of.
+[00:23:00.358 --> 00:23:02.358]   VLM, SG Lang, Tensor, TLLM.
+[00:23:02.822 --> 00:23:05.622]   Um image generation is a little bit more of the Wild West.
+[00:23:05.622 --> 00:23:08.102]   You can usually find some some bigger uplifts there.
+[00:23:08.678 --> 00:23:12.038]   Um and looked at some um fusion and some um
+[00:23:12.662 --> 00:23:14.662]   other kernel optimization techniques here.
+[00:23:15.334 --> 00:23:17.814]   What we found is some pretty pretty
+[00:23:18.726 --> 00:23:21.846]   strong performance improvements from this agentic framework.
+[00:23:22.502 --> 00:23:28.582]   Um and these optimizations were both proposed and implemented entirely by our Agentic framework.
+[00:23:29.350 --> 00:23:36.390]   So, the end goal is that agents are making models better and faster, and models are making agents better and faster.
+[00:23:36.390 --> 00:23:37.670]   In order for us to do this,
+[00:23:37.958 --> 00:23:46.278]   We have to not just point our models at small-scale kernel optimization work, but give them insights into the end-to-end performance of the system,
+[00:23:46.278 --> 00:23:51.798]   have them identify bottlenecks, and then actually go after those rather than just.
+[00:23:52.550 --> 00:23:54.230]   pointing it at a single factor like
+[00:23:54.694 --> 00:23:57.014]   just the speculator, just the KV cash.
+[00:23:57.318 --> 00:23:59.238]   just the router, just the kernels.
+[00:23:59.238 --> 00:24:00.518]   You have to look at everything together.
+[00:24:01.734 --> 00:24:02.854]   Thank you so much.
+[00:24:03.014 --> 00:24:04.854]   I am Philip Kiley on Twitter.
+[00:24:04.854 --> 00:24:09.574]   If you want to chat more about this, I will also be outside hanging out for a little while.
+[00:24:09.574 --> 00:24:13.254]   Thank you all for your time and have a great time at the rest of the conference.

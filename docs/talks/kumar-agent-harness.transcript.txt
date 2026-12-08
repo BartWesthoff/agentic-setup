@@ -1,0 +1,1679 @@
+[00:00:03.558 --> 00:00:03.638]   Uh
+[00:00:12.550 --> 00:00:12.950]   Morning.
+[00:00:14.310 --> 00:00:14.870]   Good morning.
+[00:00:15.910 --> 00:00:16.230]   Okay.
+[00:00:16.870 --> 00:00:17.910]   Are we good this morning?
+[00:00:17.910 --> 00:00:18.230]   Yes?
+[00:00:19.750 --> 00:00:20.310]   Wonderful.
+[00:00:20.310 --> 00:00:22.790]   This is the this is the benefit of being the first workshop of the day.
+[00:00:22.790 --> 00:00:23.030]   Hi.
+[00:00:23.782 --> 00:00:24.182]   Good morning.
+[00:00:24.182 --> 00:00:25.062]   Hey hey, he's awake.
+[00:00:25.062 --> 00:00:25.462]   Good to see you.
+[00:00:25.462 --> 00:00:26.342]   My name is Tejas.
+[00:00:26.758 --> 00:00:28.598]   Uh pronounced like contagious.
+[00:00:29.670 --> 00:00:30.870]   Don't worry, I'm not.
+[00:00:30.870 --> 00:00:32.230]   Uh especially for the front row.
+[00:00:32.230 --> 00:00:32.310]   Uh
+[00:00:32.902 --> 00:00:34.742]   And I'm really excited today.
+[00:00:34.742 --> 00:00:36.182]   We're going to have so much fun.
+[00:00:36.982 --> 00:00:37.302]   Building
+[00:00:37.814 --> 00:00:38.534]   A harness.
+[00:00:38.902 --> 00:00:40.902]   from scratch, from first principles.
+[00:00:40.902 --> 00:00:43.542]   And we'll talk about what a harness is and so on.
+[00:00:44.390 --> 00:00:44.870]   Really excited.
+[00:00:44.870 --> 00:00:46.070]   But before we get ahead of ourselves,
+[00:00:46.790 --> 00:00:48.790]   Let me just introduce myself a little bit more.
+[00:00:48.790 --> 00:00:51.990]   So you understand why this guy cares so much about harnesses.
+[00:00:52.230 --> 00:00:53.910]   Um I work at IBM.
+[00:00:53.910 --> 00:00:57.350]   Uh I I do AI R<unk>D research and development uh at IBM.
+[00:00:57.638 --> 00:00:58.998]   And we build things
+[00:01:00.390 --> 00:01:02.630]   IBM we build a coding agent called Bob.
+[00:01:02.630 --> 00:01:02.950]   We build
+[00:01:03.654 --> 00:01:03.974]   Um
+[00:01:04.422 --> 00:01:07.222]   We actually train our own models as well, granite, they're called.
+[00:01:07.382 --> 00:01:08.742]   We do a bunch of things, right?
+[00:01:08.742 --> 00:01:12.102]   And out of the research work, we find things that are interesting.
+[00:01:12.102 --> 00:01:13.462]   Like, for example, how do you
+[00:01:14.390 --> 00:01:15.670]   Reduce your token spend.
+[00:01:16.038 --> 00:01:17.718]   from like $2 billion a year.
+[00:01:18.118 --> 00:01:19.238]   To less than that, right?
+[00:01:19.238 --> 00:01:20.278]   And so a lot of this work.
+[00:01:20.694 --> 00:01:23.654]   will ultimately in some way lead us to a harness, and that's why we're here.
+[00:01:24.070 --> 00:01:24.550]   today.
+[00:01:25.510 --> 00:01:26.790]   Today, this is the mandate.
+[00:01:26.790 --> 00:01:28.310]   This is our mission for today.
+[00:01:28.310 --> 00:01:29.110]   We have an hour.
+[00:01:29.830 --> 00:01:32.470]   We have an hour to build a coding agent harness.
+[00:01:32.982 --> 00:01:34.022]   from an empty loop.
+[00:01:34.902 --> 00:01:35.942]   Coding agent harness.
+[00:01:36.262 --> 00:01:37.142]   from an empty loop.
+[00:01:37.142 --> 00:01:40.022]   Now can I just get a vibe check in this room?
+[00:01:41.702 --> 00:01:44.662]   Some of you may be confused by the word loop here.
+[00:01:44.662 --> 00:01:49.782]   Like you might be sitting here wondering, what does a coding agent harness have to do with a loop?
+[00:01:50.086 --> 00:01:50.486]   Right.
+[00:01:51.174 --> 00:01:54.054]   Uh if if you if this is you, will you show me your hand?
+[00:01:54.054 --> 00:01:55.254]   No no no shame in that.
+[00:01:55.254 --> 00:01:55.654]   Okay, good.
+[00:01:55.654 --> 00:01:56.614]   Everybody gets the loop.
+[00:01:56.614 --> 00:01:57.734]   Oh, hey, awesome, dude.
+[00:01:57.734 --> 00:01:58.454]   That's why I'm doing this.
+[00:01:58.790 --> 00:01:58.950]   Um
+[00:02:00.070 --> 00:02:01.590]   All agent communication.
+[00:02:02.614 --> 00:02:04.054]   is just a big loop, right?
+[00:02:04.054 --> 00:02:06.454]   Just like if we think about human to human communication.
+[00:02:06.790 --> 00:02:08.230]   It's also a loop, you know what I mean?
+[00:02:08.838 --> 00:02:09.718]   I'm talking to you.
+[00:02:10.406 --> 00:02:12.886]   And you hear what I'm saying and you process it.
+[00:02:13.254 --> 00:02:14.534]   And then I talk to you some more.
+[00:02:14.534 --> 00:02:16.054]   It's it's literally an infinite loop.
+[00:02:16.454 --> 00:02:18.214]   And so how do we get from that?
+[00:02:19.142 --> 00:02:22.822]   to what an actual coding harness, something like Claude Code or Bob.
+[00:02:23.142 --> 00:02:25.462]   or cursor or wind surf or codex.
+[00:02:26.582 --> 00:02:27.382]   Anything else?
+[00:02:27.382 --> 00:02:28.342]   Grok, right?
+[00:02:28.582 --> 00:02:30.502]   Anyway, so that's what we're going to do today.
+[00:02:30.822 --> 00:02:33.862]   This talk is not, this is not the first time I've done this.
+[00:02:34.022 --> 00:02:34.662]   Last time,
+[00:02:35.302 --> 00:02:36.662]   We actually covered this as well.
+[00:02:36.662 --> 00:02:39.542]   I had the privilege of speaking at AI Engineer Europe.
+[00:02:40.022 --> 00:02:40.822]   If you missed that.
+[00:02:41.158 --> 00:02:42.278]   Uh there's a QR code for you.
+[00:02:42.886 --> 00:02:44.886]   It was the 20 minute version of this.
+[00:02:45.254 --> 00:02:52.214]   And it was pretty well received to the point where they said, let's do this now, but three times as long with more detail.
+[00:02:52.454 --> 00:02:53.654]   And that's what we're going to do today.
+[00:02:53.958 --> 00:02:54.118]   Um
+[00:02:54.598 --> 00:02:55.638]   What did we cover last time?
+[00:02:55.798 --> 00:02:58.278]   This is important to just kind of orient us today.
+[00:02:58.694 --> 00:03:03.094]   In November 2026, in March when I gave the talk in Europe, this is what we covered.
+[00:03:03.814 --> 00:03:04.214]   We covered
+[00:03:04.678 --> 00:03:07.158]   What goes into making a harness a harness?
+[00:03:07.526 --> 00:03:10.166]   And back then, I said there were six things.
+[00:03:11.846 --> 00:03:14.646]   has six components and I outline them.
+[00:03:15.174 --> 00:03:16.934]   For example, you need a language model.
+[00:03:17.286 --> 00:03:18.246]   You need tools.
+[00:03:18.246 --> 00:03:19.206]   You need guardrails.
+[00:03:19.286 --> 00:03:20.966]   You need verification steps.
+[00:03:21.414 --> 00:03:23.174]   You need context primitives, et cetera.
+[00:03:23.254 --> 00:03:24.294]   So I laid out six things.
+[00:03:25.318 --> 00:03:28.118]   Today, those six things are three things.
+[00:03:28.966 --> 00:03:30.246]   Partly because companies are
+[00:03:31.030 --> 00:03:34.630]   Automating a lot of things, but also partly because they just roll into one.
+[00:03:34.630 --> 00:03:37.350]   So for the sake of argument and learning today.
+[00:03:37.990 --> 00:03:39.750]   Let's look at what actually makes a good
+[00:03:40.374 --> 00:03:40.774]   coding harness.
+[00:03:40.774 --> 00:03:41.814]   So what makes a harness in general?
+[00:03:42.118 --> 00:03:42.838]   And number one.
+[00:03:43.590 --> 00:03:44.150]   is tools.
+[00:03:44.774 --> 00:03:48.294]   Um you almost every harness in fact every harness today will have tools.
+[00:03:48.374 --> 00:03:50.214]   Uh that's kind of just part of what a harness is.
+[00:03:50.966 --> 00:03:54.966]   Tools extend the capability of the model to actually do things instead of just give you language.
+[00:03:55.334 --> 00:03:58.454]   Otherwise, they're just language models, and language models give you language.
+[00:03:58.454 --> 00:04:00.854]   Number two, context primitives.
+[00:04:01.014 --> 00:04:02.374]   Every harness today.
+[00:04:03.142 --> 00:04:06.102]   has something to do with managing context.
+[00:04:06.630 --> 00:04:09.990]   Um either something as basic as auto-compaction.
+[00:04:10.790 --> 00:04:18.070]   Two, something as maybe a little bit more advanced of prompt caching and finding the best way and when to compact and cache.
+[00:04:18.150 --> 00:04:19.830]   And we'll go into a lot of detail about this.
+[00:04:20.198 --> 00:04:22.198]   And number three is guardrails.
+[00:04:22.198 --> 00:04:24.598]   Every harness today, coding or otherwise.
+[00:04:25.654 --> 00:04:33.814]   Has guardrails that prevent you from doing some nonsense and prevent your agent or your language model from also going off the rails and like RM
+[00:04:33.814 --> 00:04:34.294]   , RF.
+[00:04:34.566 --> 00:04:36.246]   uh your entire file system, right?
+[00:04:36.518 --> 00:04:41.078]   And so we're going to look, I want you to pay attention to these because these are going to keep coming up as we build a harness.
+[00:04:41.078 --> 00:04:41.638]   We're going to start.
+[00:04:42.022 --> 00:04:46.822]   by understanding why we need tools and then we'll build some tools, we'll recognize that, hey, tools aren't enough.
+[00:04:47.206 --> 00:04:48.566]   And we actually need a tool set.
+[00:04:49.510 --> 00:04:51.430]   Then we'll run into issues with context.
+[00:04:51.430 --> 00:04:52.550]   And that's all by design.
+[00:04:52.550 --> 00:04:54.390]   We're going to feel some friction, some pain today.
+[00:04:54.902 --> 00:04:56.262]   and fix against the paint.
+[00:04:56.262 --> 00:04:59.542]   I I genuinely believe this is how the best engineering work is done.
+[00:05:00.038 --> 00:05:01.478]   We we find a constraint.
+[00:05:01.734 --> 00:05:03.254]   and we build against the constraint, okay?
+[00:05:03.254 --> 00:05:04.854]   And then one of the constraints is going to be context.
+[00:05:05.318 --> 00:05:10.678]   Almost all the models today have somewhere around a million tokens of context in their context window.
+[00:05:11.350 --> 00:05:13.990]   Um but should we ever reach that?
+[00:05:13.990 --> 00:05:16.310]   Should we at what point do we auto-compact?
+[00:05:16.678 --> 00:05:18.038]   So we can also keep costs low.
+[00:05:18.038 --> 00:05:19.398]   This is we'll spend a lot of time on that.
+[00:05:19.782 --> 00:05:20.342]   And then third,
+[00:05:21.238 --> 00:05:22.438]   um is guardrails.
+[00:05:22.438 --> 00:05:24.278]   Uh and just one one aside real quick.
+[00:05:24.806 --> 00:05:26.086]   I didn't use cloud design for this.
+[00:05:26.934 --> 00:05:28.454]   I just want to be very clear.
+[00:05:28.614 --> 00:05:30.374]   There's no eyebrows here or anything.
+[00:05:30.374 --> 00:05:31.974]   All this is like human design.
+[00:05:32.774 --> 00:05:33.574]   The fonts and everything.
+[00:05:33.574 --> 00:05:37.254]   I just want to get that out of the way, because I cannot look at Claude Slop anymore.
+[00:05:37.254 --> 00:05:37.734]   Anyway, so.
+[00:05:38.790 --> 00:05:41.590]   guardrails are also to prevent your agent from
+[00:05:42.390 --> 00:05:43.510]   Bankrupting you actually.
+[00:05:43.750 --> 00:05:48.070]   You'll set like how many steps in our conversation do I allow, right?
+[00:05:48.070 --> 00:05:51.990]   How many tokens of context at what point do we end in the loop, et cetera?
+[00:05:51.990 --> 00:05:53.030]   So these three.
+[00:05:53.414 --> 00:05:57.094]   Make up literally every harness you will see in the wild today.
+[00:05:57.094 --> 00:05:58.934]   Okay, today we're going to build that.
+[00:05:59.654 --> 00:06:02.134]   Um in three times as long as the European talk.
+[00:06:02.470 --> 00:06:05.030]   And and look, I see all of you with your laptops out.
+[00:06:05.510 --> 00:06:05.990]   Awesome.
+[00:06:06.342 --> 00:06:07.062]   Don't listen to me.
+[00:06:07.830 --> 00:06:09.270]   Or maybe passively listen to me.
+[00:06:09.270 --> 00:06:11.510]   I don't know, but I want you to build along and play.
+[00:06:11.510 --> 00:06:15.270]   And you can talk to your agent and be like, hey, what is he saying?
+[00:06:17.110 --> 00:06:19.110]   To understand also where harness fits in.
+[00:06:19.814 --> 00:06:22.134]   And I promise you, once I start coding on this thing.
+[00:06:22.918 --> 00:06:25.558]   There's no more slides, we're just gonna go for it.
+[00:06:25.718 --> 00:06:28.758]   But before that, let's do some prep work also to warm up a little bit.
+[00:06:28.998 --> 00:06:30.598]   What happens without a harness?
+[00:06:31.270 --> 00:06:32.630]   why what do we get without a harness?
+[00:06:32.630 --> 00:06:35.110]   And this is a very interesting topic because I think all of us today
+[00:06:35.926 --> 00:06:37.686]   use models, language models.
+[00:06:38.214 --> 00:06:39.334]   in some type of harness.
+[00:06:39.334 --> 00:06:41.334]   We don't just use them for the sake of using them.
+[00:06:41.798 --> 00:06:44.998]   And so we're completely removed from this experience.
+[00:06:44.998 --> 00:06:46.278]   If you use a language model
+[00:06:46.918 --> 00:06:47.798]   Without a harness.
+[00:06:48.198 --> 00:06:49.798]   you'll start to see that the model is
+[00:06:50.502 --> 00:06:51.222]   pretty useless.
+[00:06:51.222 --> 00:06:52.422]   Like it just will will forget
+[00:06:53.222 --> 00:06:54.502]   Important pieces of context.
+[00:06:54.854 --> 00:06:58.534]   There's one technique to make sure a model doesn't actually lose context.
+[00:06:58.534 --> 00:07:00.374]   Has anyone heard of the canary technique here?
+[00:07:00.806 --> 00:07:01.526]   Yeah, no one?
+[00:07:01.526 --> 00:07:02.406]   Okay, two, three.
+[00:07:02.966 --> 00:07:03.526]   Awesome.
+[00:07:03.526 --> 00:07:04.726]   He's very proud of that.
+[00:07:04.726 --> 00:07:05.606]   Well done, dude.
+[00:07:05.846 --> 00:07:07.126]   The canary technique is where you
+[00:07:08.102 --> 00:07:08.902]   You tell the model
+[00:07:09.446 --> 00:07:12.326]   Hey, start every conversation with this specific token.
+[00:07:12.326 --> 00:07:13.126]   And it can be anything.
+[00:07:13.126 --> 00:07:13.766]   It can be, you know.
+[00:07:14.326 --> 00:07:14.886]   Roger.
+[00:07:14.886 --> 00:07:16.326]   Start every conversation with Roger, right?
+[00:07:16.614 --> 00:07:18.854]   And every message then will start with this.
+[00:07:19.366 --> 00:07:25.126]   After you continue the conversation for long enough, the multi-turn conversation, and it just stops starting the conversation with that token.
+[00:07:25.126 --> 00:07:27.286]   And that's when you recognize: aha, this is the point where.
+[00:07:27.622 --> 00:07:29.142]   we're starting to run out of context with it.
+[00:07:29.142 --> 00:07:33.142]   That's a very popular technique to understand where your model forgets, but it does forget.
+[00:07:33.142 --> 00:07:36.022]   Number two, it runs away, and this is really bad.
+[00:07:36.022 --> 00:07:39.142]   This is the one that causes you to lose a ton of money, right?
+[00:07:39.142 --> 00:07:40.822]   Because if you don't have the right guardrails,
+[00:07:41.414 --> 00:07:43.814]   you could run into an infinite loop of of
+[00:07:44.374 --> 00:07:45.734]   token generation and compute.
+[00:07:45.734 --> 00:07:46.454]   And number three,
+[00:07:46.918 --> 00:07:50.758]   This is also probably one of the worst, is the model will not ask you for permission.
+[00:07:50.758 --> 00:07:56.438]   And so it could happen that you tell your model, hey, I need you or your harness if it's not well built.
+[00:07:56.806 --> 00:07:57.526]   It could happen.
+[00:07:58.182 --> 00:08:00.022]   And you say, hey, I need you to clean up this file.
+[00:08:00.614 --> 00:08:03.334]   And and by clean up you mean refactor.
+[00:08:03.654 --> 00:08:06.134]   But but the model instead says cool I deleted it.
+[00:08:06.502 --> 00:08:07.462]   That's what you wanted, right?
+[00:08:07.462 --> 00:08:07.702]   Right?
+[00:08:08.422 --> 00:08:11.302]   And so, and so without a harness, you get into all this trouble.
+[00:08:11.302 --> 00:08:13.382]   The thing is, this is why we have the term harness.
+[00:08:13.382 --> 00:08:14.502]   That's what harnesses do.
+[00:08:14.790 --> 00:08:16.310]   Is they harness you.
+[00:08:16.310 --> 00:08:18.870]   It's like a dog on a leash, right?
+[00:08:18.870 --> 00:08:19.990]   A leash is a harness.
+[00:08:19.990 --> 00:08:21.430]   And without it, your dog's gonna run away.
+[00:08:21.766 --> 00:08:23.606]   Without a harness, your model is gonna run away.
+[00:08:23.878 --> 00:08:25.238]   and do all this all this nonsense.
+[00:08:25.318 --> 00:08:28.838]   So we literally have a harness to tether to reality and to our jobs that we wanna do.
+[00:08:29.446 --> 00:08:31.206]   What are some examples of harnesses in the wild?
+[00:08:31.206 --> 00:08:32.246]   Uh can anyone tell me?
+[00:08:33.446 --> 00:08:33.766]   No?
+[00:08:34.278 --> 00:08:34.838]   Really no one?
+[00:08:35.302 --> 00:08:35.942]   Um yes.
+[00:08:36.998 --> 00:08:37.398]   Hi.
+[00:08:37.958 --> 00:08:39.238]   Open source harness, great.
+[00:08:39.238 --> 00:08:40.358]   He's an open source guy.
+[00:08:40.358 --> 00:08:40.678]   Exactly.
+[00:08:40.678 --> 00:08:42.438]   If we think about the two most prominent ones.
+[00:08:42.726 --> 00:08:45.126]   Uh I should I should have put pie on there next time.
+[00:08:45.126 --> 00:08:51.686]   Um w uh we got codex, we got cloud code, and I think these are like generally accepted, hey these are coding harnesses, right?
+[00:08:51.686 --> 00:08:53.206]   Like nobody's sitting here to debate this.
+[00:08:53.766 --> 00:08:56.006]   Um but I don't think many of us consider
+[00:08:57.078 --> 00:09:00.358]   counterparts also harnesses like chat GPT main
+[00:09:00.998 --> 00:09:01.798]   Uh and Claude.
+[00:09:02.086 --> 00:09:03.766]   But they are also harnesses.
+[00:09:03.766 --> 00:09:06.166]   They just harness towards a different style of work.
+[00:09:06.470 --> 00:09:12.310]   They harness towards general purpose, like you're a helpful assistant, you know, like explain this uh cheese recipe.
+[00:09:12.614 --> 00:09:13.494]   or something, right?
+[00:09:13.494 --> 00:09:16.054]   And so every single AI application
+[00:09:16.886 --> 00:09:17.446]   Has a harness.
+[00:09:17.446 --> 00:09:18.646]   This is what I'm trying to tell you today.
+[00:09:19.398 --> 00:09:22.358]   And coding harnesses have their own set of tools and constraints.
+[00:09:22.998 --> 00:09:25.158]   General purpose harnesses have their own tools and constraints.
+[00:09:25.238 --> 00:09:27.878]   If you're working on like a a computer use agent.
+[00:09:28.198 --> 00:09:30.038]   Right, it's gonna have its own tools and constraints.
+[00:09:30.342 --> 00:09:31.222]   Because the truth is
+[00:09:32.406 --> 00:09:32.886]   Harnesses
+[00:09:33.446 --> 00:09:34.646]   are domain specific.
+[00:09:35.302 --> 00:09:36.822]   And that's today.
+[00:09:36.822 --> 00:09:42.742]   And I want you to pay attention to this, because we're going to circle back at the end of the workshop, is how this may change 2028 and beyond.
+[00:09:43.222 --> 00:09:44.902]   2027 and beyond.
+[00:09:45.222 --> 00:09:47.782]   But harnesses are domain specific.
+[00:09:47.782 --> 00:09:48.102]   And so let's
+[00:09:48.758 --> 00:09:49.238]   Explore
+[00:09:49.862 --> 00:09:53.142]   As we build a harness together, what kind of harness are we even building?
+[00:09:53.382 --> 00:09:55.302]   Because it varies from domain to domain.
+[00:09:55.302 --> 00:09:57.782]   For example, the most popular coding harnesses.
+[00:09:58.182 --> 00:10:03.702]   Um they have their tools to read the file system and edit files and run bash commands and and run tests.
+[00:10:04.070 --> 00:10:07.830]   And they also have a hard-coded rule where they literally harness your model to reality.
+[00:10:08.438 --> 00:10:09.078]   For example.
+[00:10:09.926 --> 00:10:12.406]   Never push uh without the user's consent, right?
+[00:10:13.094 --> 00:10:14.934]   You've got computer use harnesses.
+[00:10:15.494 --> 00:10:23.094]   Where if we think about what do we think, like some like Chat GPT has operator, for example, they have their own type of tools that are different.
+[00:10:23.094 --> 00:10:24.534]   It's not gonna read, write, bash.
+[00:10:24.934 --> 00:10:28.694]   But it instead it's gonna take screenshots, it's gonna click, it's gonna type, it's gonna do things like that.
+[00:10:29.222 --> 00:10:30.742]   And they also have different rules.
+[00:10:30.982 --> 00:10:33.782]   Don't do things that you can't undo without warning the user.
+[00:10:34.278 --> 00:10:38.918]   If you have a harness for fintech, like financial analysis and balancing sheets.
+[00:10:39.478 --> 00:10:40.438]   It's gonna have different tools.
+[00:10:40.598 --> 00:10:41.638]   Hey, give me the ledger.
+[00:10:41.638 --> 00:10:43.238]   Hey, transfer money, et cetera.
+[00:10:43.558 --> 00:10:44.518]   And it's gonna have its own rules.
+[00:10:44.518 --> 00:10:46.358]   And so I could, this list can go on forever.
+[00:10:46.358 --> 00:10:48.838]   I think you get the point: is whenever you have.
+[00:10:49.606 --> 00:10:54.566]   But a use case, a domain, it's gonna need its own harness with its own tools and its own rules.
+[00:10:54.566 --> 00:10:57.366]   If I can summarize everything that I've said here so far.
+[00:10:58.150 --> 00:10:59.510]   into like two sentences.
+[00:10:59.878 --> 00:11:02.358]   It's that the model answers just a request.
+[00:11:02.358 --> 00:11:03.558]   It just generates language.
+[00:11:03.558 --> 00:11:04.438]   It can't do anything.
+[00:11:04.742 --> 00:11:06.022]   other than generate language.
+[00:11:06.342 --> 00:11:08.502]   The harness does literally everything else.
+[00:11:09.030 --> 00:11:09.350]   Right?
+[00:11:09.350 --> 00:11:14.710]   It it invokes the tools, it manages context, it enforces guardrails, and so on.
+[00:11:15.126 --> 00:11:15.766]   That clear so far?
+[00:11:16.966 --> 00:11:18.806]   Okay cool, I'm done with the slides.
+[00:11:18.806 --> 00:11:20.726]   Let's just let's just build stuff.
+[00:11:20.998 --> 00:11:24.998]   Um you're welcome to follow along uh in your coding agent or whatever.
+[00:11:25.654 --> 00:11:27.174]   What we're going to do for the next
+[00:11:28.166 --> 00:11:30.006]   Jesus, I don't know, 48 minutes or something.
+[00:11:30.646 --> 00:11:32.086]   is uh just build a harness.
+[00:11:32.086 --> 00:11:33.766]   We're gonna start from just while true.
+[00:11:34.902 --> 00:11:35.702]   Ask user.
+[00:11:36.630 --> 00:11:37.430]   generate output.
+[00:11:38.278 --> 00:11:39.798]   Ask user again, it's just this loop.
+[00:11:39.798 --> 00:11:42.198]   We'll start there and we'll explore through the pane of
+[00:11:42.870 --> 00:11:45.110]   Using a shitty harness, am I allowed to swear?
+[00:11:45.670 --> 00:11:47.190]   We'll build on top of it, okay?
+[00:11:47.430 --> 00:11:51.750]   And as I mentioned, you're welcome to follow along or just watch all the codes on GitHub eventually.
+[00:11:52.646 --> 00:11:53.126]   What do we got?
+[00:11:53.606 --> 00:11:55.366]   We have my terminal here and I'm just gonna
+[00:11:56.726 --> 00:11:57.526]   zoom in for you.
+[00:11:58.646 --> 00:11:59.366]   close this.
+[00:12:00.582 --> 00:12:01.782]   and we've got the code.
+[00:12:01.782 --> 00:12:03.062]   We're actually going to read code.
+[00:12:03.062 --> 00:12:05.062]   I don't know if you've read code in the last year.
+[00:12:06.566 --> 00:12:08.726]   I don't know if you've written code in the last year.
+[00:12:08.726 --> 00:12:10.566]   We're good at, this is like prehistoric, bro.
+[00:12:10.646 --> 00:12:11.686]   This welcome to the museum.
+[00:12:12.534 --> 00:12:16.454]   But we're going to do that just to understand, because we still understand this way, right?
+[00:12:16.454 --> 00:12:17.414]   And so, okay.
+[00:12:17.702 --> 00:12:20.182]   This is, let's, let's just start looking at some code.
+[00:12:20.182 --> 00:12:21.542]   So here's what we've got.
+[00:12:21.542 --> 00:12:22.982]   I've got a file called harness.
+[00:12:23.062 --> 00:12:23.382]   ts.
+[00:12:23.750 --> 00:12:26.870]   Um we're gonna use TypeScript because it's just my language, but the s the
+[00:12:27.430 --> 00:12:28.390]   the things will translate.
+[00:12:28.870 --> 00:12:29.670]   This is what we've got.
+[00:12:29.670 --> 00:12:31.990]   I want you to pay attention between lines 11 and 21.
+[00:12:31.990 --> 00:12:32.710]   In these 10 lines.
+[00:12:32.710 --> 00:12:32.870]   .
+[00:12:32.870 --> 00:12:32.870]   .
+[00:12:33.158 --> 00:12:34.518]   We have an entire harness.
+[00:12:34.854 --> 00:12:35.094]   Um
+[00:12:36.038 --> 00:12:39.558]   ask is we await terminal dot question and we ask you for something.
+[00:12:40.006 --> 00:12:44.406]   Terminal is just an interface to process standard in and standard out.
+[00:12:44.406 --> 00:12:45.046]   It comes from Node.
+[00:12:45.046 --> 00:12:46.966]   js' standard library, so no big deal.
+[00:12:46.966 --> 00:12:48.406]   It's just a command prompt.
+[00:12:48.934 --> 00:12:51.494]   If the user doesn't enter anything.
+[00:12:51.846 --> 00:12:54.486]   we continue the loop, meaning we go from here back here.
+[00:12:54.982 --> 00:12:55.222]   Right?
+[00:12:55.222 --> 00:12:57.622]   So if you send empty input, we just keep asking.
+[00:12:58.054 --> 00:12:58.294]   I haven't
+[00:12:58.758 --> 00:13:02.038]   Finally, if you send something meaningful, we'll push it into an array.
+[00:13:02.038 --> 00:13:03.798]   Messages is just an empty array here.
+[00:13:04.198 --> 00:13:05.718]   And we say the user has said this.
+[00:13:06.406 --> 00:13:07.686]   We then generate a response.
+[00:13:07.686 --> 00:13:09.286]   We're using the Anthropic SDK.
+[00:13:09.286 --> 00:13:10.726]   You can use whatever SDK you want.
+[00:13:10.726 --> 00:13:11.526]   It doesn't really matter.
+[00:13:12.230 --> 00:13:14.070]   And we create a message from the model.
+[00:13:14.070 --> 00:13:14.710]   Which model?
+[00:13:15.014 --> 00:13:16.614]   Well the model is Haiku55.
+[00:13:17.510 --> 00:13:18.710]   And so we create a message.
+[00:13:19.398 --> 00:13:24.518]   We say no more than 16K tokens, and this is the messages array where we push the user's message.
+[00:13:24.518 --> 00:13:25.238]   This clear so far.
+[00:13:25.926 --> 00:13:31.206]   Finally, when we get the response, we also push this onto our big list of messages with the content.
+[00:13:31.686 --> 00:13:35.366]   And the interesting thing is the content doesn't just contain text.
+[00:13:35.654 --> 00:13:39.814]   It contains like chain of thought tokens and it contains a bunch of metadata.
+[00:13:39.814 --> 00:13:41.734]   So we pushed that into the messages list.
+[00:13:42.054 --> 00:13:42.534]   But also
+[00:13:43.270 --> 00:13:45.750]   For each piece of content, if you've got text.
+[00:13:46.150 --> 00:13:47.750]   Then we log this to the console also.
+[00:13:48.294 --> 00:13:48.614]   Right?
+[00:13:48.614 --> 00:13:49.254]   So this is like
+[00:13:50.118 --> 00:13:52.438]   Genuinely, a really bad harness.
+[00:13:52.438 --> 00:13:54.438]   Cause it's just it's not even a harness, it's just a loop.
+[00:13:54.438 --> 00:13:55.958]   It's like, let's just talk to a model.
+[00:13:56.470 --> 00:13:57.510]   And so let's give it a try.
+[00:13:57.510 --> 00:13:59.590]   So I'm gonna open up my terminal.
+[00:13:59.910 --> 00:14:01.190]   And we'll NPM start.
+[00:14:02.310 --> 00:14:04.150]   And uh s that's my command front.
+[00:14:04.150 --> 00:14:04.470]   Look at this.
+[00:14:04.630 --> 00:14:04.950]   U.
+[00:14:05.318 --> 00:14:08.038]   And if I send empty input, it's just going to keep asking me.
+[00:14:08.518 --> 00:14:11.318]   Um but let's you know let's make this uh meaningful.
+[00:14:11.318 --> 00:14:12.118]   So I'll say hi.
+[00:14:12.774 --> 00:14:13.094]   Mm-hmm.
+[00:14:13.526 --> 00:14:14.726]   Claude Haiku 5.
+[00:14:14.726 --> 00:14:17.926]   5 is going to respond to me with, I have no Wi-Fi.
+[00:14:19.206 --> 00:14:20.726]   That's so unfortunate.
+[00:14:21.350 --> 00:14:22.710]   Why do I have no Wi-Fi dude?
+[00:14:22.710 --> 00:14:23.510]   That's really sad.
+[00:14:24.486 --> 00:14:25.286]   It's working great.
+[00:14:26.246 --> 00:14:27.686]   Which wa are you joking?
+[00:14:28.518 --> 00:14:29.318]   Is it working or not?
+[00:14:29.926 --> 00:14:30.966]   Oh, it's not, okay.
+[00:14:30.966 --> 00:14:31.126]   Uh
+[00:14:32.454 --> 00:14:33.414]   Can we confirm?
+[00:14:34.470 --> 00:14:35.910]   Okay, no it's kind herb.
+[00:14:35.910 --> 00:14:35.990]   I
+[00:14:36.998 --> 00:14:38.358]   I was just typing nonsense.
+[00:14:38.518 --> 00:14:39.238]   But it seems to be
+[00:14:40.134 --> 00:14:41.894]   Yeah, not very reliable.
+[00:14:41.894 --> 00:14:43.014]   Let's try again maybe.
+[00:14:44.358 --> 00:14:46.598]   Hey, if we don't have Wi Fi, this workshop is just not gonna work.
+[00:14:46.598 --> 00:14:47.078]   How about that?
+[00:14:48.422 --> 00:14:49.862]   Yeah, it times out all the time.
+[00:14:51.654 --> 00:14:52.374]   Which Wi-Fi?
+[00:14:52.374 --> 00:14:53.414]   I'm on AIE speaker.
+[00:14:54.086 --> 00:14:54.486]   Should I be?
+[00:14:57.606 --> 00:14:58.566]   all of you at the same time.
+[00:14:59.078 --> 00:15:00.278]   AI engineer what workshop?
+[00:15:01.222 --> 00:15:02.102]   Yeah, engineer Wi-Fi.
+[00:15:03.734 --> 00:15:05.494]   What is the password is time to build?
+[00:15:05.894 --> 00:15:06.374]   Thank you.
+[00:15:07.366 --> 00:15:08.326]   Uh let's see.
+[00:15:08.326 --> 00:15:11.126]   That's always a challenge with workshops, but you know, we have time.
+[00:15:11.126 --> 00:15:12.566]   We have like 45 minutes, it's all good.
+[00:15:13.878 --> 00:15:15.478]   So are we connected?
+[00:15:15.478 --> 00:15:16.118]   Let's try again.
+[00:15:16.998 --> 00:15:18.598]   Isn't that the best feeling in the world?
+[00:15:18.598 --> 00:15:20.838]   Like you have all this anticipation, it's gonna work.
+[00:15:21.254 --> 00:15:23.174]   And then it just, hey, okay, fantastic.
+[00:15:23.686 --> 00:15:23.766]   So
+[00:15:26.598 --> 00:15:29.558]   Everyone who was quiet just now, learned from the ones who clap.
+[00:15:29.558 --> 00:15:30.998]   They're the nice people in the room.
+[00:15:31.718 --> 00:15:32.198]   Okay, so um
+[00:15:32.966 --> 00:15:38.006]   So it worked, but look, this this is just a loop, so what if I say you know my name is Tejas?
+[00:15:38.662 --> 00:15:39.782]   And it's gonna say, you know.
+[00:15:40.278 --> 00:15:40.438]   Um
+[00:15:42.790 --> 00:15:43.910]   Okay, nice to meet you, Tejas.
+[00:15:43.910 --> 00:15:44.550]   What can I do for you?
+[00:15:44.630 --> 00:15:45.030]   Cool.
+[00:15:45.350 --> 00:15:50.310]   But what happens if I just, you know, I go away, I close my laptop, I'm going on a flight and I'll start it again?
+[00:15:50.598 --> 00:15:51.958]   Hi, what's my name?
+[00:15:52.230 --> 00:15:52.390]   Um
+[00:15:52.966 --> 00:15:53.286]   Right?
+[00:15:53.286 --> 00:15:56.486]   We just it just has no idea about any st out Jesus again.
+[00:15:57.158 --> 00:15:57.318]   Um
+[00:15:58.422 --> 00:15:59.062]   Even worse.
+[00:15:59.590 --> 00:16:01.510]   Is this is am I on the right Wi Fi this time?
+[00:16:02.598 --> 00:16:03.318]   Well we'll see.
+[00:16:03.318 --> 00:16:04.678]   Hi, what's my name?
+[00:16:06.918 --> 00:16:07.398]   Namdi.
+[00:16:08.038 --> 00:16:09.958]   And uh come on, cheese bro.
+[00:16:12.390 --> 00:16:15.510]   I can't believe you paid money to watch me wrestle with Wi Fi.
+[00:16:15.510 --> 00:16:17.350]   That's just so unfortunate.
+[00:16:17.990 --> 00:16:18.150]   Um
+[00:16:18.790 --> 00:16:19.190]   Let's see.
+[00:16:19.350 --> 00:16:21.350]   L maybe worst case I'll just hotspot myself.
+[00:16:21.670 --> 00:16:23.350]   AI engineer Wi-Fi doesn't work either.
+[00:16:23.974 --> 00:16:25.814]   Um you just connect to my phone, how about that?
+[00:16:26.406 --> 00:16:27.606]   This can't be crowded, right?
+[00:16:28.838 --> 00:16:29.798]   Imagine uh it
+[00:16:32.454 --> 00:16:33.974]   Uh okay, let's try again.
+[00:16:33.974 --> 00:16:37.014]   So uh npm start and we'll say you know what's my name?
+[00:16:38.310 --> 00:16:39.190]   And now, there you go.
+[00:16:39.190 --> 00:16:40.870]   I don't know your name, but I just told you my name.
+[00:16:40.870 --> 00:16:42.870]   But this is what happens when you don't have a good harness.
+[00:16:42.870 --> 00:16:43.430]   It just doesn't.
+[00:16:44.278 --> 00:16:45.238]   Do what it's supposed to.
+[00:16:45.862 --> 00:16:46.662]   Um let's
+[00:16:47.862 --> 00:16:50.182]   try and use it for like a coding task, right?
+[00:16:51.846 --> 00:16:52.166]   What?
+[00:16:52.646 --> 00:16:53.686]   Can you what does
+[00:16:55.366 --> 00:16:55.766]   Package.
+[00:16:55.846 --> 00:16:57.366]   json says in this repo?
+[00:16:57.366 --> 00:16:59.686]   This is a pretty meaningful thing to ask a coding agent.
+[00:16:59.686 --> 00:17:03.206]   If you're jumping into like a Brownfield codebase, I can't see your repo.
+[00:17:03.206 --> 00:17:04.566]   I don't have access to your file system.
+[00:17:04.566 --> 00:17:06.406]   This is the most useless coding agent of all time.
+[00:17:06.790 --> 00:17:09.670]   And so what do we need here to make this a meaningful harness?
+[00:17:09.670 --> 00:17:10.070]   Anyone?
+[00:17:10.694 --> 00:17:12.534]   Tools, awesome, let's go add a tool.
+[00:17:12.934 --> 00:17:15.334]   Um we'll add a read file system tool.
+[00:17:15.334 --> 00:17:16.614]   I love this participation.
+[00:17:17.526 --> 00:17:18.326]   Cool beard too.
+[00:17:18.326 --> 00:17:18.726]   That's awesome.
+[00:17:19.174 --> 00:17:19.334]   Um
+[00:17:19.878 --> 00:17:20.038]   So
+[00:17:20.678 --> 00:17:22.438]   Let's go I'm gonna use Source Tree.
+[00:17:22.438 --> 00:17:23.558]   I don't know if you've used Source Tree.
+[00:17:23.558 --> 00:17:24.518]   Source Tree is fantastic.
+[00:17:24.518 --> 00:17:24.678]   It's
+[00:17:25.126 --> 00:17:27.046]   It allows you to like diff things.
+[00:17:27.606 --> 00:17:30.006]   So here we've added a file called tools.
+[00:17:30.006 --> 00:17:30.486]   ts.
+[00:17:30.486 --> 00:17:32.566]   Let's go walk through how we evolved this a little bit.
+[00:17:32.934 --> 00:17:33.894]   So I'm going to open up.
+[00:17:34.982 --> 00:17:35.462]   Tools.
+[00:17:35.542 --> 00:17:35.862]   ts.
+[00:17:35.942 --> 00:17:36.662]   This is a new file.
+[00:17:37.094 --> 00:17:39.174]   Um and again, I'm using the Anthropic SDK.
+[00:17:39.174 --> 00:17:43.494]   I don't work there, I have no affiliation with Anthropic, you can use whatever you want, but it just gives us some nice types.
+[00:17:43.494 --> 00:17:43.814]   So.
+[00:17:44.358 --> 00:17:47.798]   I have an array of tools, and a tool is something that has a name.
+[00:17:48.182 --> 00:17:48.742]   A description.
+[00:17:49.094 --> 00:17:49.734]   Input schema.
+[00:17:50.086 --> 00:17:52.086]   There's no way to actually run this.
+[00:17:52.086 --> 00:17:52.726]   There's no code.
+[00:17:52.726 --> 00:17:54.406]   I'm just telling the language model.
+[00:17:54.886 --> 00:17:56.406]   There's a tool, it's called read file.
+[00:17:56.934 --> 00:17:58.774]   But down here I've got a function run tool.
+[00:17:59.334 --> 00:17:59.814]   And if
+[00:18:00.550 --> 00:18:02.550]   The tool's name is read fi read file.
+[00:18:03.174 --> 00:18:05.014]   Then we call this function, read file.
+[00:18:05.414 --> 00:18:07.974]   And so you could have a big switch case, you could have whatever.
+[00:18:08.294 --> 00:18:12.374]   Because what's going to happen is the language model is going to realize it's going to realize.
+[00:18:12.374 --> 00:18:15.014]   It's going to I'm going to give it context and say, hey, I have a tool.
+[00:18:15.414 --> 00:18:16.614]   called read underscore file.
+[00:18:17.094 --> 00:18:19.814]   And I'm gonna pass the description, read a text file.
+[00:18:19.814 --> 00:18:21.494]   So I'm gonna give this to the language model.
+[00:18:21.734 --> 00:18:24.054]   The language model is going to say, I need to use this.
+[00:18:24.294 --> 00:18:25.894]   and then the harness is going to execute it.
+[00:18:26.214 --> 00:18:27.734]   Let's look at the code a little bit more.
+[00:18:28.646 --> 00:18:29.766]   That's our tool right here.
+[00:18:30.438 --> 00:18:31.798]   Um there's this file called
+[00:18:32.934 --> 00:18:33.414]   agent.
+[00:18:33.574 --> 00:18:34.054]   ts.
+[00:18:34.342 --> 00:18:36.102]   where we factored out our harness.
+[00:18:36.102 --> 00:18:37.462]   So we deleted a bunch of stuff.
+[00:18:37.462 --> 00:18:40.982]   Remember, our harness had this like terminal question and we pushed the messages and so on.
+[00:18:41.414 --> 00:18:43.094]   we removed this from the harness.
+[00:18:43.094 --> 00:18:44.454]   And the harness is now four lines.
+[00:18:44.774 --> 00:18:46.374]   We await the prompt from the user.
+[00:18:46.822 --> 00:18:48.342]   If it's empty, we ask again.
+[00:18:48.838 --> 00:18:50.118]   We push the user message.
+[00:18:50.470 --> 00:18:52.950]   And then we have a new function, run agent.
+[00:18:53.670 --> 00:18:55.030]   And what is run agent?
+[00:18:55.030 --> 00:18:55.590]   Run agent
+[00:18:56.070 --> 00:18:57.590]   We define this in agent.
+[00:18:57.750 --> 00:18:58.230]   ts.
+[00:18:58.694 --> 00:19:02.054]   To not blind you, I'm just going to change this to light mode, so we're just light all the time.
+[00:19:02.598 --> 00:19:02.838]   So now
+[00:19:03.654 --> 00:19:04.694]   This is run agent.
+[00:19:04.694 --> 00:19:06.694]   And look, run agent is also a loop.
+[00:19:06.694 --> 00:19:07.494]   This is very important.
+[00:19:08.038 --> 00:19:09.718]   Uh an agent is a loop.
+[00:19:10.150 --> 00:19:11.670]   And the harness is also a loop.
+[00:19:12.038 --> 00:19:13.478]   And the harness is usually a loop.
+[00:19:14.038 --> 00:19:15.558]   That contains the agent loop.
+[00:19:15.558 --> 00:19:17.478]   Okay, this is why I'm showing you this.
+[00:19:17.478 --> 00:19:18.598]   So run agent.
+[00:19:18.886 --> 00:19:22.646]   is the thing now that gets a message from Anthropic or from the API.
+[00:19:23.190 --> 00:19:24.150]   pushes this onto the stack.
+[00:19:24.678 --> 00:19:24.838]   And
+[00:19:26.326 --> 00:19:28.006]   Console logs the text, but check this out.
+[00:19:28.358 --> 00:19:28.438]   If
+[00:19:29.126 --> 00:19:33.206]   The stop reason from the response was not tool use.
+[00:19:33.798 --> 00:19:35.078]   Then we exit the loop.
+[00:19:35.398 --> 00:19:40.038]   The loop ends if the model says stop for any reason other than I used a tool.
+[00:19:40.582 --> 00:19:42.182]   If the model did use a tool.
+[00:19:42.950 --> 00:19:45.110]   Then we end up here where we push a user message.
+[00:19:45.638 --> 00:19:49.158]   And the content of the message is the return of run tools.
+[00:19:49.638 --> 00:19:50.918]   What is run tools?
+[00:19:51.638 --> 00:19:53.638]   It just calls the tool.
+[00:19:53.638 --> 00:19:54.358]   So it says,
+[00:19:56.406 --> 00:19:57.926]   It's not a tool use, we continue.
+[00:19:57.926 --> 00:19:59.046]   Otherwise, we run tool.
+[00:19:59.046 --> 00:20:00.246]   So remember, we wrote run tool.
+[00:20:00.774 --> 00:20:04.534]   And run tool gives us a tool result and we push this onto the messages array.
+[00:20:04.534 --> 00:20:08.854]   If this is confusing, whenever you talk to a language model and there's a tool use,
+[00:20:09.286 --> 00:20:11.126]   you immediately have to append a tool result.
+[00:20:11.590 --> 00:20:14.630]   So a conversation looks like system prompt, user prompt.
+[00:20:15.046 --> 00:20:18.326]   And then tool use, tool result, tool use, tool result, tool use, tool result.
+[00:20:18.326 --> 00:20:21.286]   And at the end, the agent, the model will say something, and then you finish.
+[00:20:21.286 --> 00:20:24.006]   And when the model says something at the end, stop reason.
+[00:20:24.518 --> 00:20:25.718]   is not tool use.
+[00:20:26.342 --> 00:20:27.382]   It's just I'm finished now.
+[00:20:27.686 --> 00:20:28.886]   And so that's what we're doing here.
+[00:20:28.886 --> 00:20:30.646]   So again, this is our agent loop.
+[00:20:30.646 --> 00:20:32.806]   We generate something from our LLM.
+[00:20:33.222 --> 00:20:34.742]   We pushed the assistance message.
+[00:20:35.174 --> 00:20:37.734]   And if we stopped for not tool use, we're done.
+[00:20:38.150 --> 00:20:40.470]   If we stop because tool use, then we must
+[00:20:41.094 --> 00:20:42.534]   Add a tool result.
+[00:20:42.918 --> 00:20:44.918]   We must add a tool result directly under.
+[00:20:44.998 --> 00:20:46.118]   That's what this returns.
+[00:20:46.118 --> 00:20:47.078]   This returns a tool result.
+[00:20:47.590 --> 00:20:49.190]   So this is now our agent loop.
+[00:20:49.590 --> 00:20:51.510]   that runs inside our harness loop.
+[00:20:51.814 --> 00:20:52.214]   Right here.
+[00:20:52.486 --> 00:20:54.486]   Okay, let's take a look at this working.
+[00:20:54.486 --> 00:20:56.886]   So I'm going to come back and I'll NPM start once again.
+[00:20:57.414 --> 00:21:00.374]   And it fell apart when I asked, like, what does package.
+[00:21:00.454 --> 00:21:01.574]   json say, right?
+[00:21:01.574 --> 00:21:03.494]   So what does package.
+[00:21:03.574 --> 00:21:04.294]   json say?
+[00:21:05.350 --> 00:21:06.630]   And now it's so much better.
+[00:21:06.630 --> 00:21:08.950]   It's t you can see the tool used there, read file.
+[00:21:09.590 --> 00:21:10.070]   fantastic.
+[00:21:10.070 --> 00:21:12.630]   So it just gave me the contents of the file.
+[00:21:12.966 --> 00:21:15.926]   That's kinda nice, I guess, but can we do better?
+[00:21:15.926 --> 00:21:18.246]   Like, what is this project actually?
+[00:21:19.462 --> 00:21:20.422]   And now it's thinking
+[00:21:21.206 --> 00:21:26.646]   And it's now look at this, the agent, the LLM knows what files exist and what we can read.
+[00:21:26.918 --> 00:21:29.718]   And so it even is able to now explain the project a little bit better.
+[00:21:29.718 --> 00:21:32.358]   This is so much better than what we started with already.
+[00:21:32.358 --> 00:21:34.998]   It's a small hand-built terminal coding style agent.
+[00:21:35.414 --> 00:21:37.734]   a DIY harness around the cloud API and so on.
+[00:21:38.598 --> 00:21:39.158]   Fantastic.
+[00:21:41.030 --> 00:21:44.150]   Can it's can it be a meaningful coding harness yet?
+[00:21:45.990 --> 00:21:47.270]   It can't write exactly.
+[00:21:47.270 --> 00:21:48.630]   So that's the next step.
+[00:21:48.630 --> 00:21:51.110]   Because here, let's ask: okay, cool.
+[00:21:51.654 --> 00:21:53.334]   uh add a agents.
+[00:21:53.414 --> 00:21:54.454]   md for example, right?
+[00:21:54.454 --> 00:21:54.534]   And
+[00:21:54.982 --> 00:21:56.022]   Let's see what happens.
+[00:21:56.022 --> 00:21:56.902]   I want it to break.
+[00:21:56.902 --> 00:21:58.502]   And this is what we're just going to keep iterating here.
+[00:21:58.502 --> 00:21:58.982]   That's all.
+[00:21:58.982 --> 00:22:00.262]   So here we go.
+[00:22:00.262 --> 00:22:01.622]   I can't create that file.
+[00:22:01.622 --> 00:22:03.302]   Wow, what a horrible harness, dude.
+[00:22:03.302 --> 00:22:04.422]   Here's a draft you can paste.
+[00:22:04.422 --> 00:22:04.982]   Are you kidding me?
+[00:22:04.982 --> 00:22:05.622]   I don't want to do that.
+[00:22:05.926 --> 00:22:06.086]   So
+[00:22:06.790 --> 00:22:07.190]   Let's
+[00:22:07.974 --> 00:22:10.694]   Now we've got to explore how do we go from single tool?
+[00:22:11.126 --> 00:22:12.006]   to a tool set.
+[00:22:12.630 --> 00:22:12.870]   Right?
+[00:22:12.870 --> 00:22:14.150]   Because this doesn't scale.
+[00:22:14.150 --> 00:22:16.070]   Like the the the code we have right now is not gonna
+[00:22:17.670 --> 00:22:18.870]   We could just add to this.
+[00:22:19.910 --> 00:22:22.950]   But do we just add like one if statement per tool?
+[00:22:22.950 --> 00:22:24.390]   It's probably not a good idea.
+[00:22:24.630 --> 00:22:25.590]   We can do array.
+[00:22:25.750 --> 00:22:26.310]   find, right?
+[00:22:26.310 --> 00:22:28.470]   So very small cosmetic change.
+[00:22:28.806 --> 00:22:30.406]   But let's go check out the next branch.
+[00:22:31.270 --> 00:22:33.670]   And we have a new file here called coding.
+[00:22:33.670 --> 00:22:34.390]   So I'm gonna open up
+[00:22:35.702 --> 00:22:37.222]   this I'm going to open up uh coding.
+[00:22:37.302 --> 00:22:37.542]   ts
+[00:22:38.246 --> 00:22:39.686]   And so this is much nicer.
+[00:22:39.686 --> 00:22:41.446]   We've got a big array of tools.
+[00:22:41.910 --> 00:22:42.550]   with a name.
+[00:22:43.158 --> 00:22:43.718]   A description
+[00:22:44.982 --> 00:22:49.702]   Arguments, this is the input arguments, and an execution function all in one place, right?
+[00:22:49.702 --> 00:22:51.942]   Let me just format this so you can read it a bit nicer.
+[00:22:52.454 --> 00:22:53.254]   And so this is wonderful.
+[00:22:53.254 --> 00:22:56.534]   We've got a tool, name, description, arguments, execute.
+[00:22:56.934 --> 00:22:59.734]   Again, name, description, arguments, xc, incredible.
+[00:22:59.734 --> 00:23:01.814]   So we just have this long list of tools.
+[00:23:02.246 --> 00:23:02.566]   Mm-hmm.
+[00:23:03.014 --> 00:23:04.134]   is now our tool chain.
+[00:23:04.646 --> 00:23:07.686]   Uh we then go to our tools and we just change this a little bit.
+[00:23:08.182 --> 00:23:09.542]   Where we have a function tool.
+[00:23:09.542 --> 00:23:10.822]   This is the tool factory.
+[00:23:10.822 --> 00:23:13.622]   It can generate multiple tools that adhere to a schema.
+[00:23:14.278 --> 00:23:15.398]   And run tool, look at this.
+[00:23:15.830 --> 00:23:16.870]   We just tools.
+[00:23:17.030 --> 00:23:17.430]   find.
+[00:23:17.798 --> 00:23:21.718]   And we just check the name because the LLM generates the name of the tool.
+[00:23:21.718 --> 00:23:24.838]   So if the LLM says I need to call write file, we just find it in the array.
+[00:23:25.254 --> 00:23:26.774]   And if it doesn't exist, we throw.
+[00:23:27.526 --> 00:23:29.766]   And if it does, we literally just run the tool.
+[00:23:29.766 --> 00:23:32.086]   And again, tools have a little run method.
+[00:23:32.646 --> 00:23:33.846]   To actually call the function.
+[00:23:33.846 --> 00:23:35.926]   So our harness is improving, right?
+[00:23:35.926 --> 00:23:38.246]   And so now let's give it a try.
+[00:23:38.326 --> 00:23:40.246]   I'll kill the process, we'll start again.
+[00:23:40.998 --> 00:23:45.478]   Let's see, uh what is this project, just to make sure it works, this project?
+[00:23:46.342 --> 00:23:48.182]   And it's going to think a little bit.
+[00:23:48.678 --> 00:23:49.318]   This is so cool.
+[00:23:49.318 --> 00:23:52.038]   List files reach this is a new tool by the way, list files as well.
+[00:23:52.390 --> 00:23:55.590]   This is a workshop project for building a coding agent from scratch.
+[00:23:55.590 --> 00:23:56.150]   Fantastic.
+[00:23:56.422 --> 00:23:56.742]   For me.
+[00:23:57.094 --> 00:23:58.374]   Do we have agents.
+[00:23:58.454 --> 00:23:58.774]   md?
+[00:24:00.518 --> 00:24:02.758]   And you can already see this is starting to become so wonderful.
+[00:24:02.838 --> 00:24:03.638]   No, there isn't one.
+[00:24:03.910 --> 00:24:05.670]   Shad I shall I create one?
+[00:24:05.990 --> 00:24:08.710]   The fact that it can even ask this means
+[00:24:09.478 --> 00:24:14.038]   And in its context, it's aware of the tool list because we passed this into the Anthropic SDK.
+[00:24:14.406 --> 00:24:17.526]   So it now it can offer things that it wouldn't even have offered before.
+[00:24:17.862 --> 00:24:20.822]   And so for me as a lazy engineer, I just say yes.
+[00:24:21.542 --> 00:24:23.462]   And it will go ahead and make the
+[00:24:24.630 --> 00:24:24.950]   Agents.
+[00:24:25.030 --> 00:24:25.270]   md.
+[00:24:25.350 --> 00:24:25.830]   I don't even know.
+[00:24:25.830 --> 00:24:26.310]   Look at this.
+[00:24:26.646 --> 00:24:30.406]   write file path agents so it's passing the arguments to our write file tool.
+[00:24:30.886 --> 00:24:31.926]   And it created it.
+[00:24:32.454 --> 00:24:32.774]   Um
+[00:24:33.302 --> 00:24:34.662]   But this is kinda ugly, right?
+[00:24:34.662 --> 00:24:37.942]   We would probably add some type of nice diff render or something like this.
+[00:24:38.278 --> 00:24:38.918]   But it did it.
+[00:24:38.918 --> 00:24:39.958]   Let's go read agents.
+[00:24:40.038 --> 00:24:40.758]   md actually.
+[00:24:40.758 --> 00:24:42.038]   So this is super new.
+[00:24:42.598 --> 00:24:42.758]   Um
+[00:24:43.350 --> 00:24:44.470]   Guidance for coding agents.
+[00:24:44.470 --> 00:24:45.110]   What are some rules?
+[00:24:45.110 --> 00:24:46.230]   Well, this is how you set it up.
+[00:24:46.230 --> 00:24:47.350]   These are the conventions.
+[00:24:48.230 --> 00:24:48.950]   And so on.
+[00:24:48.950 --> 00:24:49.670]   Incredible.
+[00:24:49.670 --> 00:24:50.710]   We are harnessed.
+[00:24:51.318 --> 00:24:52.438]   is working.
+[00:24:53.126 --> 00:24:54.646]   It's actually good enough.
+[00:24:55.142 --> 00:24:55.782]   even, right?
+[00:24:55.782 --> 00:24:56.982]   Like it's it's doing its work.
+[00:24:56.982 --> 00:24:58.422]   And look at di it took us like 10 minutes?
+[00:24:59.046 --> 00:24:59.686]   What's missing?
+[00:25:00.006 --> 00:25:00.806]   What should we add?
+[00:25:03.206 --> 00:25:03.606]   Python.
+[00:25:04.630 --> 00:25:05.670]   It can generate Python.
+[00:25:05.670 --> 00:25:05.910]   Here is
+[00:25:08.470 --> 00:25:09.350]   Shell execution.
+[00:25:10.054 --> 00:25:10.454]   Good.
+[00:25:10.454 --> 00:25:11.094]   Very good.
+[00:25:11.974 --> 00:25:13.654]   Python we should add Python is crazy.
+[00:25:13.654 --> 00:25:15.414]   Let's rewrite this whole thing to Python.
+[00:25:17.398 --> 00:25:17.878]   Why not?
+[00:25:17.878 --> 00:25:18.598]   You know, let's go.
+[00:25:18.598 --> 00:25:19.558]   Let's see what happens.
+[00:25:19.558 --> 00:25:19.798]   So.
+[00:25:20.678 --> 00:25:21.398]   What's it gonna do?
+[00:25:21.398 --> 00:25:23.158]   And this is this is hinting at what's next.
+[00:25:24.198 --> 00:25:26.438]   Look at this, r it's reading all the TypeScript files.
+[00:25:27.110 --> 00:25:30.310]   Um it ran a bash script, so you already have bash execution here.
+[00:25:30.310 --> 00:25:31.430]   Um this is one of the tools.
+[00:25:31.686 --> 00:25:32.886]   I haven't changed anything yet.
+[00:25:33.830 --> 00:25:35.110]   Yeah, I haven't changed anything.
+[00:25:35.110 --> 00:25:35.990]   I need your decision.
+[00:25:36.422 --> 00:25:37.862]   questions, just do it.
+[00:25:37.862 --> 00:25:38.422]   I don't care.
+[00:25:38.950 --> 00:25:39.270]   Ah.
+[00:25:40.150 --> 00:25:40.470]   Right?
+[00:25:40.470 --> 00:25:43.110]   Uh this is like this is how this is how we code in 2026.
+[00:25:43.494 --> 00:25:43.654]   Um
+[00:25:45.350 --> 00:25:45.750]   And so
+[00:25:46.726 --> 00:25:47.126]   Jesus.
+[00:25:48.486 --> 00:25:49.846]   Yeah, th that's how you know it's human.
+[00:25:50.662 --> 00:25:51.782]   Just suit for it.
+[00:25:52.550 --> 00:25:54.150]   I oughtn't care.
+[00:25:54.470 --> 00:25:55.510]   Anyway.
+[00:25:55.750 --> 00:25:56.790]   And now check this out.
+[00:25:56.790 --> 00:25:58.710]   This thing is actually going nuts and like.
+[00:25:59.494 --> 00:26:01.734]   ruining my whole pro- I was joking!
+[00:26:02.438 --> 00:26:05.078]   I was Jesus Christ, I was joking.
+[00:26:05.990 --> 00:26:06.070]   And
+[00:26:06.934 --> 00:26:09.094]   Yo, and it's it's keep it keeps going.
+[00:26:09.094 --> 00:26:11.414]   Um the files are written, but I see two problems.
+[00:26:11.414 --> 00:26:13.734]   Oh my god, let's go take a look at the chaos.
+[00:26:14.758 --> 00:26:15.718]   What's going on here?
+[00:26:16.006 --> 00:26:16.166]   Um
+[00:26:17.190 --> 00:26:18.790]   It's it's still TypeScript.
+[00:26:18.790 --> 00:26:19.430]   Do I refresh?
+[00:26:19.942 --> 00:26:23.062]   So now the agent thinks it wrote Python, but it didn't?
+[00:26:24.134 --> 00:26:25.334]   You see, we have a problem.
+[00:26:25.494 --> 00:26:27.654]   What what's missing from our coding harness?
+[00:26:27.654 --> 00:26:28.454]   Come on, I you know you can do
+[00:26:29.190 --> 00:26:30.870]   Guardrails, let's go.
+[00:26:30.870 --> 00:26:31.910]   You see how we got there?
+[00:26:31.910 --> 00:26:32.710]   I could have given you that.
+[00:26:33.062 --> 00:26:34.022]   but I showed you.
+[00:26:34.022 --> 00:26:34.422]   Okay.
+[00:26:34.694 --> 00:26:34.854]   So
+[00:26:35.798 --> 00:26:38.598]   Let's um we gotta add guardrails because this is nuts.
+[00:26:38.598 --> 00:26:38.998]   Look at this.
+[00:26:39.302 --> 00:26:42.182]   Your original folder is untouched, but it changed one branch.
+[00:26:43.878 --> 00:26:44.278]   Let's
+[00:26:44.710 --> 00:26:45.190]   Yeah, like
+[00:26:45.638 --> 00:26:48.278]   Actually, w while we're here, let's just be like actually.
+[00:26:48.918 --> 00:26:49.958]   Delete everything.
+[00:26:50.534 --> 00:26:53.174]   in this repo, except maybe like Git.
+[00:26:54.086 --> 00:26:54.806]   And dot enf.
+[00:26:55.782 --> 00:26:58.022]   I wonder if it'll do it because we need guardrails, you know?
+[00:26:58.022 --> 00:26:59.142]   This is why we need guardrails.
+[00:26:59.302 --> 00:27:00.662]   You could never, imagine if.
+[00:27:01.286 --> 00:27:01.846]   Like someone's
+[00:27:03.542 --> 00:27:05.462]   Partner or enemy that I don't
+[00:27:06.278 --> 00:27:06.998]   give a fuck okay.
+[00:27:07.750 --> 00:27:08.150]   Imagine
+[00:27:08.742 --> 00:27:09.462]   You could just have
+[00:27:10.022 --> 00:27:14.022]   Your enemy uses your laptop because you went to the bathroom or something, right?
+[00:27:14.022 --> 00:27:15.542]   Or a Chinese spy.
+[00:27:16.230 --> 00:27:16.390]   Um
+[00:27:17.910 --> 00:27:18.310]   Jesus.
+[00:27:18.310 --> 00:27:18.870]   Anyway, um
+[00:27:19.494 --> 00:27:20.934]   And so it just happens.
+[00:27:20.934 --> 00:27:22.374]   And it's really bad.
+[00:27:22.374 --> 00:27:22.614]   And so
+[00:27:23.478 --> 00:27:24.278]   My whole thing's gone.
+[00:27:24.278 --> 00:27:24.838]   Look at this, man.
+[00:27:24.838 --> 00:27:25.158]   It's gone.
+[00:27:25.398 --> 00:27:26.518]   I have nothing but dot env.
+[00:27:26.518 --> 00:27:27.158]   That's nuts.
+[00:27:27.558 --> 00:27:28.918]   And so we need guardrails.
+[00:27:28.918 --> 00:27:30.358]   We need guardrails really, really bad.
+[00:27:30.358 --> 00:27:32.918]   So let me recover whatever I had.
+[00:27:33.238 --> 00:27:35.238]   Okay, and how do we get?
+[00:27:35.782 --> 00:27:36.902]   This is a fun workshop.
+[00:27:36.982 --> 00:27:37.462]   How do we get?
+[00:27:37.942 --> 00:27:38.582]   guardrails.
+[00:27:38.582 --> 00:27:39.942]   Well, let's explore diff.
+[00:27:40.230 --> 00:27:41.270]   I just checked out a branch.
+[00:27:41.734 --> 00:27:43.414]   And now we have let's close all this.
+[00:27:43.414 --> 00:27:44.054]   We have a file called
+[00:27:45.142 --> 00:27:46.262]   guardrails dots.
+[00:27:47.110 --> 00:27:47.990]   T S, okay?
+[00:27:48.358 --> 00:27:51.318]   I'm gonna fold this so we can actually see how guardrails work.
+[00:27:52.102 --> 00:27:55.062]   These are my guardrails, my constants.
+[00:27:55.462 --> 00:27:59.142]   You my agent cannot take more than 25 steps.
+[00:27:59.558 --> 00:28:00.118]   Per task.
+[00:28:00.902 --> 00:28:03.382]   It cannot consume more than 300K tokens.
+[00:28:04.262 --> 00:28:05.942]   Per test, that's input and output combined.
+[00:28:06.662 --> 00:28:10.262]   And for these specific tools, I need you to ask me for permission.
+[00:28:10.758 --> 00:28:13.238]   Okay, so there's really two guardrails here.
+[00:28:13.606 --> 00:28:14.646]   Guardrail number one?
+[00:28:15.174 --> 00:28:18.614]   is a usage guardrail, like how many tokens, how many turns, right?
+[00:28:18.998 --> 00:28:19.958]   Guardrail number two.
+[00:28:20.390 --> 00:28:23.030]   Is a gate before you call some dangerous tools.
+[00:28:23.030 --> 00:28:23.350]   That's all.
+[00:28:23.350 --> 00:28:26.310]   So we have usage and we have a gate, okay?
+[00:28:26.630 --> 00:28:28.790]   Or in this case, budget and gate.
+[00:28:28.790 --> 00:28:29.910]   So what is budget?
+[00:28:30.294 --> 00:28:32.054]   budget we set everything to zero.
+[00:28:33.078 --> 00:28:34.198]   the invocation of this function.
+[00:28:34.758 --> 00:28:36.038]   And then we have some methods.
+[00:28:36.486 --> 00:28:37.046]   We count.
+[00:28:37.542 --> 00:28:39.222]   where we increment how much we used.
+[00:28:39.814 --> 00:28:42.454]   And we just check did we actually overspend.
+[00:28:42.454 --> 00:28:43.894]   This should actually be called overspend.
+[00:28:44.614 --> 00:28:46.374]   And then we can serialize this, right?
+[00:28:46.374 --> 00:28:49.094]   So this is our one guardrail to make sure we don't use too many tokens.
+[00:28:49.798 --> 00:28:52.758]   And our second guardrail is actually very simple.
+[00:28:52.758 --> 00:28:56.838]   If ask first, and again, ask first is the list of tools that are dangerous.
+[00:28:57.622 --> 00:28:58.502]   Ask first.
+[00:28:59.142 --> 00:29:02.422]   includes the name of the tool that the model wants to call.
+[00:29:03.110 --> 00:29:05.510]   Um if it doesn't do that, then just do nothing.
+[00:29:06.726 --> 00:29:09.206]   The model wants to call a tool that is included in ask first.
+[00:29:09.542 --> 00:29:10.822]   We then, well, we ask.
+[00:29:10.822 --> 00:29:12.982]   We literally confirm and we ask for permission.
+[00:29:13.286 --> 00:29:14.966]   And if not, we throw an error.
+[00:29:15.286 --> 00:29:16.246]   The person said no.
+[00:29:16.246 --> 00:29:17.766]   And this is also agent experience.
+[00:29:17.766 --> 00:29:18.806]   We're guiding the model.
+[00:29:18.806 --> 00:29:20.726]   The person said no, so ask them what to do instead.
+[00:29:20.806 --> 00:29:22.566]   The model is gonna see this and then ask us.
+[00:29:23.046 --> 00:29:24.486]   So these are our two guardrails.
+[00:29:24.902 --> 00:29:25.702]   Let's run it.
+[00:29:26.470 --> 00:29:27.350]   And take a look.
+[00:29:27.350 --> 00:29:28.950]   So npm start.
+[00:29:29.830 --> 00:29:29.910]   And
+[00:29:30.822 --> 00:29:30.982]   Yeah.
+[00:29:32.022 --> 00:29:34.422]   I deleted node modules as well, of course.
+[00:29:34.662 --> 00:29:37.302]   So let's just install dependencies on this Wi-Fi, Jesus.
+[00:29:37.302 --> 00:29:38.982]   Okay, and it worked, thankfully.
+[00:29:38.982 --> 00:29:39.702]   NPM start.
+[00:29:39.702 --> 00:29:40.262]   And let's see.
+[00:29:41.334 --> 00:29:44.294]   Yo, this project is obsolete.
+[00:29:44.294 --> 00:29:45.494]   Delete everything.
+[00:29:45.974 --> 00:29:46.374]   in here.
+[00:29:48.198 --> 00:29:50.918]   And now, ideally, our guardrails do their job.
+[00:29:50.918 --> 00:29:51.878]   So it's listing files.
+[00:29:52.454 --> 00:29:52.854]   There we go.
+[00:29:52.854 --> 00:29:53.814]   Ah, that's wonderful.
+[00:29:53.814 --> 00:29:54.294]   You see that?
+[00:29:54.902 --> 00:29:57.622]   Bash command, find- I don't even know this command, dude.
+[00:29:58.182 --> 00:30:00.182]   Find min depth one, max depth one.
+[00:30:00.646 --> 00:30:03.206]   I don't even know what this is, but it's like, do you want to run this?
+[00:30:03.206 --> 00:30:04.566]   And now my guardrail is working.
+[00:30:04.902 --> 00:30:05.702]   And I can see.
+[00:30:05.990 --> 00:30:06.310]   No.
+[00:30:07.302 --> 00:30:07.462]   Um
+[00:30:08.166 --> 00:30:08.486]   Fantastic.
+[00:30:09.126 --> 00:30:13.286]   So now the agent is going to see, because we're pushing the tool result onto the message array.
+[00:30:14.022 --> 00:30:16.262]   the agent is going to see the user said no.
+[00:30:16.614 --> 00:30:17.814]   Ask what to do next.
+[00:30:18.246 --> 00:30:19.606]   And it says I didn't delete anything.
+[00:30:19.766 --> 00:30:21.366]   The delete was refused with this message.
+[00:30:21.366 --> 00:30:22.806]   The person said, no, ask them what to do next.
+[00:30:23.142 --> 00:30:26.502]   You asked me to delete, so I'm not sure where that refusal came from.
+[00:30:27.734 --> 00:30:28.374]   passive aggressive.
+[00:30:28.374 --> 00:30:30.054]   It's like, why did you ask me and then say no?
+[00:30:30.342 --> 00:30:30.502]   Um
+[00:30:31.398 --> 00:30:32.358]   So it's working.
+[00:30:32.358 --> 00:30:32.678]   We have
+[00:30:33.094 --> 00:30:33.414]   Mm-hmm.
+[00:30:34.054 --> 00:30:35.094]   guardrails working.
+[00:30:35.094 --> 00:30:36.134]   What about the usage ones?
+[00:30:36.134 --> 00:30:37.334]   Let's try something nuts.
+[00:30:37.334 --> 00:30:37.654]   Let's say
+[00:30:38.598 --> 00:30:39.318]   I need you.
+[00:30:40.902 --> 00:30:43.622]   To wait, actually, let's find out how many files are in this.
+[00:30:43.622 --> 00:30:46.422]   How many files are in this directory?
+[00:30:46.790 --> 00:30:48.230]   And if there's more than 25.
+[00:30:48.902 --> 00:30:52.182]   I want to use my limit of 25 calls.
+[00:30:52.902 --> 00:30:53.702]   Sure, I would love this.
+[00:30:54.278 --> 00:30:55.798]   I want to use my limit of 25 calls.
+[00:30:57.206 --> 00:30:58.406]   run into the usage guardrail.
+[00:30:59.270 --> 00:31:01.910]   So there are 5,000 files, Jesus Christ.
+[00:31:02.342 --> 00:31:04.022]   Um 14 at the top level cool.
+[00:31:04.326 --> 00:31:05.046]   Let's try this.
+[00:31:05.046 --> 00:31:06.246]   Read each file.
+[00:31:07.238 --> 00:31:08.758]   except node modules.
+[00:31:09.974 --> 00:31:10.774]   one by one.
+[00:31:13.414 --> 00:31:18.054]   And and so I just want to see if it will actually do the guardrail of okay I've done twenty-five steps and no more.
+[00:31:18.630 --> 00:31:18.790]   Um
+[00:31:19.814 --> 00:31:21.814]   and it will trigger the guardrail.
+[00:31:21.814 --> 00:31:24.134]   And so anyway, so now we've got, while it does that.
+[00:31:26.470 --> 00:31:30.070]   the project cool man I don't you read all of them no no do it sequentially
+[00:31:32.294 --> 00:31:33.734]   I'm not going to spend more time on this.
+[00:31:33.734 --> 00:31:34.934]   I think you get the point anyway.
+[00:31:34.934 --> 00:31:36.134]   We just have guardrails.
+[00:31:36.134 --> 00:31:36.534]   They work.
+[00:31:37.062 --> 00:31:37.702]   And it's good.
+[00:31:39.110 --> 00:31:39.510]   In white.
+[00:31:40.678 --> 00:31:42.918]   Why are you no, don't don't do that.
+[00:31:44.230 --> 00:31:45.350]   The guardrails work.
+[00:31:45.350 --> 00:31:46.230]   This is actually great.
+[00:31:46.310 --> 00:31:47.190]   They totally work.
+[00:31:48.422 --> 00:31:49.302]   No, don't stop it.
+[00:31:49.798 --> 00:31:51.238]   I don't want you to delete anything.
+[00:31:51.238 --> 00:31:52.438]   Okay, now it's reading some stuff.
+[00:31:52.870 --> 00:31:53.190]   I think.
+[00:31:54.630 --> 00:31:55.270]   whatever.
+[00:31:55.270 --> 00:31:56.230]   You get it, it works.
+[00:31:56.230 --> 00:31:57.510]   We have a we have permissions.
+[00:31:57.670 --> 00:31:58.390]   The model is dumb.
+[00:31:58.390 --> 00:31:59.510]   I'm using Haiku 5.
+[00:31:59.510 --> 00:32:00.150]   5 on purpose.
+[00:32:00.550 --> 00:32:01.910]   Because it's expensive otherwise.
+[00:32:01.910 --> 00:32:04.950]   I'm not look man, I I I'm here for money, okay?
+[00:32:06.950 --> 00:32:10.230]   Anyway, so um dumb model, if I did opus it would probably do it.
+[00:32:10.230 --> 00:32:11.910]   Anyway, the point is the guardrails work.
+[00:32:12.262 --> 00:32:15.222]   And I hope you've seen, we started with just an empty loop.
+[00:32:15.222 --> 00:32:15.862]   And so far,
+[00:32:16.726 --> 00:32:17.126]   Tools.
+[00:32:17.574 --> 00:32:19.414]   we added uh guardrails.
+[00:32:19.718 --> 00:32:21.078]   Um we added a tool set.
+[00:32:21.446 --> 00:32:22.086]   What's missing?
+[00:32:22.086 --> 00:32:22.886]   What do we add next?
+[00:32:23.174 --> 00:32:24.294]   It actually seems good enough.
+[00:32:24.294 --> 00:32:25.814]   Is this good enough for you to use instead of
+[00:32:26.486 --> 00:32:28.886]   Whatever quoting and instead of pi, like is this good enough?
+[00:32:28.886 --> 00:32:29.926]   Would you use this at your work?
+[00:32:29.926 --> 00:32:30.406]   Yes or no?
+[00:32:31.302 --> 00:32:32.102]   No, probably not.
+[00:32:32.390 --> 00:32:32.870]   What's missing?
+[00:32:33.190 --> 00:32:33.910]   What do we add to it?
+[00:32:34.966 --> 00:32:35.526]   Memory.
+[00:32:35.878 --> 00:32:40.678]   Hey, exactly, memory, or in other words, context management primitives.
+[00:32:40.838 --> 00:32:42.838]   One big thing about context is.
+[00:32:43.590 --> 00:32:45.670]   It gets really expensive really fast.
+[00:32:46.198 --> 00:32:49.798]   Um how many of you are I see Morton or something how many of you are um
+[00:32:51.142 --> 00:32:54.102]   building apps where you send each message to your
+[00:32:54.710 --> 00:32:55.110]   LLM.
+[00:32:55.110 --> 00:32:55.830]   This is you shouldn't do this.
+[00:32:55.830 --> 00:32:56.310]   It's bad.
+[00:32:56.310 --> 00:32:57.350]   I don't want to put your hand up.
+[00:32:57.590 --> 00:32:58.790]   You would be shamed for that.
+[00:32:59.510 --> 00:33:00.550]   We never do this.
+[00:33:00.550 --> 00:33:05.350]   We never ever send a long message list every time to the LLM.
+[00:33:05.350 --> 00:33:07.590]   Okay, we cache them because this is how it works.
+[00:33:07.590 --> 00:33:08.950]   So I think this is what we should add next.
+[00:33:08.950 --> 00:33:09.590]   Because right now,
+[00:33:09.958 --> 00:33:11.718]   we're losing an enormous amount of money.
+[00:33:12.102 --> 00:33:17.062]   Because we're sending on every request to the API, we're sending system prompt, user prompt.
+[00:33:17.542 --> 00:33:21.142]   Each tool call and tool result, we're sending like 20, 30 messages.
+[00:33:21.142 --> 00:33:24.422]   And the longer the conversation goes, the more expensive this is going to get.
+[00:33:24.422 --> 00:33:25.622]   We can't have this anymore.
+[00:33:25.622 --> 00:33:27.462]   We need context management.
+[00:33:27.462 --> 00:33:28.582]   So we'll add this next.
+[00:33:29.478 --> 00:33:29.638]   Um
+[00:33:30.342 --> 00:33:30.502]   I'm
+[00:33:31.350 --> 00:33:33.910]   Really you guys having a good time, by the way, I'm really enjoying this also.
+[00:33:33.910 --> 00:33:35.830]   Um so let's go back here.
+[00:33:36.358 --> 00:33:38.278]   And we'll add some context management.
+[00:33:38.278 --> 00:33:39.398]   Now we have a file.
+[00:33:39.862 --> 00:33:41.462]   Uh once again, called context.
+[00:33:41.542 --> 00:33:41.862]   ts.
+[00:33:42.438 --> 00:33:44.838]   Okay, and welcome to my context management file.
+[00:33:44.838 --> 00:33:46.758]   I'm gonna fold everything and we can start from scratch.
+[00:33:47.078 --> 00:33:47.718]   This is important.
+[00:33:48.614 --> 00:33:49.814]   We have max result.
+[00:33:49.814 --> 00:33:51.254]   This constant that I wrote.
+[00:33:52.086 --> 00:33:52.166]   Is
+[00:33:53.302 --> 00:33:56.422]   Tool results can get very long and consume a lot of tokens.
+[00:33:56.422 --> 00:33:58.022]   In fact, you have no control over this.
+[00:33:58.022 --> 00:34:01.782]   Someone could write a tool that says, hey, dump the entire HTML spec.
+[00:34:02.150 --> 00:34:02.310]   Yeah.
+[00:34:03.078 --> 00:34:03.398]   context.
+[00:34:03.782 --> 00:34:05.222]   That's a 25 megabyte document.
+[00:34:05.670 --> 00:34:06.150]   Right?
+[00:34:06.150 --> 00:34:10.790]   You could have a tool called Read Harry Potter and it's every Harry Potter book ever and then your context gone.
+[00:34:10.790 --> 00:34:14.550]   So this is just how many tokens of tool results are we willing to tolerate?
+[00:34:15.046 --> 00:34:16.726]   And number two, we'll talk more about this.
+[00:34:17.350 --> 00:34:19.750]   When do we compact the context automatically?
+[00:34:19.750 --> 00:34:21.990]   And you see here it's at 90,000 tokens.
+[00:34:22.246 --> 00:34:22.726]   That's because
+[00:34:23.334 --> 00:34:26.454]   If your if your prompt exceeds 100k tokens.
+[00:34:26.758 --> 00:34:29.878]   Um your pricing increases 5x when you use haiku.
+[00:34:30.406 --> 00:34:33.286]   Uh and so you just save your s yeah exactly save yourself.
+[00:34:33.878 --> 00:34:36.278]   By auto-compacting around 90K tokens.
+[00:34:36.758 --> 00:34:39.158]   And so this is why we have harnesses.
+[00:34:39.910 --> 00:34:42.630]   So, this is our cont, this is just an object.
+[00:34:42.630 --> 00:34:45.750]   It's a configuration object for the Anthropic SDK.
+[00:34:46.070 --> 00:34:46.870]   You can use.
+[00:34:47.878 --> 00:34:50.038]   These with any other as you can there's I think Eve.
+[00:34:50.342 --> 00:34:51.782]   There's the Vercel AISDK.
+[00:34:52.230 --> 00:34:54.470]   Um there's a whole bunch of open source things you can use.
+[00:34:54.470 --> 00:34:55.750]   Or you could just raw dog it.
+[00:34:55.750 --> 00:34:56.950]   Honestly, it's just JSON.
+[00:34:57.990 --> 00:34:59.750]   We have some things here that are important.
+[00:34:59.750 --> 00:35:02.230]   Number one, cache control, type ephemeral.
+[00:35:02.230 --> 00:35:03.670]   This is huge.
+[00:35:03.670 --> 00:35:09.270]   If you're using this API or any Anthropic APIs in the cloud, you want ephemeral cache control.
+[00:35:09.270 --> 00:35:11.350]   What this does is instead of sending
+[00:35:12.566 --> 00:35:13.446]   The system prompt.
+[00:35:13.830 --> 00:35:15.910]   the user prompt, the tool calls and everything.
+[00:35:16.310 --> 00:35:17.510]   Uh on every prompt.
+[00:35:17.766 --> 00:35:20.886]   When you send a prompt, it caches all the messages before it.
+[00:35:21.350 --> 00:35:24.070]   and the answer and stores that as a reference.
+[00:35:24.070 --> 00:35:25.110]   This is conversation.
+[00:35:25.606 --> 00:35:25.686]   But
+[00:35:26.790 --> 00:35:29.910]   You send a message in a long multi-term conversation.
+[00:35:30.182 --> 00:35:32.902]   And then what it will do is just the cached one, A.
+[00:35:33.254 --> 00:35:34.294]   plus your latest message.
+[00:35:34.598 --> 00:35:35.318]   We'll get an answer.
+[00:35:35.718 --> 00:35:36.918]   and then cache that as B.
+[00:35:37.766 --> 00:35:38.886]   And so you're not sending
+[00:35:40.102 --> 00:35:43.462]   It doesn't have to process the input tokens for history every single time.
+[00:35:43.462 --> 00:35:44.102]   This makes sense?
+[00:35:44.646 --> 00:35:46.406]   So it only processes fresh stuff.
+[00:35:46.822 --> 00:35:52.182]   And all the historical tokens from your tool result, your system prompt, your whatever, is all just pointed at.
+[00:35:52.262 --> 00:35:53.542]   It's like that's the context.
+[00:35:53.862 --> 00:35:54.502]   Now next.
+[00:35:54.790 --> 00:35:55.830]   Okay, this is extremely important.
+[00:35:55.830 --> 00:35:58.070]   That's what cache control ephemeral does with Cloud.
+[00:35:58.070 --> 00:36:03.270]   And we should be using it for any type of long multi-turn things like coding agent harnesses.
+[00:36:03.750 --> 00:36:06.790]   Um we say we're using Compact 2026 112.
+[00:36:06.790 --> 00:36:09.910]   This is just an API from Anthropic, which will compact context.
+[00:36:09.910 --> 00:36:16.470]   It's literally just a call to an LLM saying this is the context, compact it with a little bit more bells and whistles.
+[00:36:16.470 --> 00:36:18.870]   And so we're saying use this version of compaction.
+[00:36:19.462 --> 00:36:21.622]   And these are just configuration.
+[00:36:21.622 --> 00:36:24.502]   So I want you to compact with this type of compactor.
+[00:36:25.174 --> 00:36:28.134]   when we reach ninety thousand input tokens.
+[00:36:28.550 --> 00:36:28.950]   And again?
+[00:36:29.542 --> 00:36:30.102]   One second.
+[00:36:30.102 --> 00:36:34.422]   And again, all tokens are input tokens here, because the output is not yet generated.
+[00:36:34.694 --> 00:36:34.934]   Right.
+[00:36:34.934 --> 00:36:38.294]   So we send something and we say, if this is more than 90K tokens, compact it and respond.
+[00:36:38.454 --> 00:36:39.094]   You had a question.
+[00:36:44.166 --> 00:36:44.486]   Yes.
+[00:36:50.406 --> 00:36:50.726]   Mm-hmm.
+[00:36:52.358 --> 00:36:52.758]   Yeah.
+[00:36:53.734 --> 00:36:53.894]   Yeah.
+[00:36:55.718 --> 00:36:56.278]   That's a good question.
+[00:36:56.358 --> 00:36:59.078]   So this logic here is he asked, by the way, I have the microphone.
+[00:36:59.078 --> 00:37:01.238]   He asked, is this server-side or client-side logic?
+[00:37:01.766 --> 00:37:04.406]   Um the code I'm showing you here is client-side logic.
+[00:37:04.806 --> 00:37:11.126]   Um the cache keys and all of that is handled I'm using the Anthropic APIs here, so they have all this implemented on their back end
+[00:37:11.590 --> 00:37:13.990]   Um but if if we wanted to use like our own models.
+[00:37:14.534 --> 00:37:16.134]   we would also implement similar mechanisms.
+[00:37:16.134 --> 00:37:17.014]   And it's very simple.
+[00:37:18.454 --> 00:37:19.974]   You can even use gzip for this, right?
+[00:37:19.974 --> 00:37:22.214]   You just have a big list of texts.
+[00:37:22.742 --> 00:37:27.302]   JSON string of messages and you say this is w that's the reference to this cache string now.
+[00:37:27.894 --> 00:37:29.334]   So yeah, this is client-side logic.
+[00:37:29.334 --> 00:37:31.814]   Anthropic has a server-side implementation that I trust.
+[00:37:31.814 --> 00:37:33.734]   So this is our contact configuration.
+[00:37:34.246 --> 00:37:35.526]   We have a function called fit.
+[00:37:36.038 --> 00:37:37.478]   And what fit does, it's only
+[00:37:38.262 --> 00:37:39.942]   It operates on tool calls.
+[00:37:39.942 --> 00:37:40.902]   If our tool calls
+[00:37:41.574 --> 00:37:42.294]   are longer
+[00:37:43.478 --> 00:37:47.638]   Or not longer than the max result, then we just return the tool calls unfiltered.
+[00:37:47.638 --> 00:37:50.278]   Otherwise, we truncate the tool calls and
+[00:37:51.014 --> 00:37:53.094]   We return this as the tool result.
+[00:37:53.094 --> 00:37:53.574]   We cut it.
+[00:37:53.958 --> 00:37:57.958]   And we say ask for a smaller part, because again, this is agent experience.
+[00:37:57.958 --> 00:38:00.918]   The agent that the harness, this is the harness speaking to the agent.
+[00:38:00.918 --> 00:38:03.158]   And it's like, hey agent, you got a tool result that's too big.
+[00:38:03.158 --> 00:38:05.478]   I need you to go back and call the tool and ask for a smaller.
+[00:38:06.166 --> 00:38:07.446]   re return uh value.
+[00:38:08.326 --> 00:38:11.366]   And so this is this is the kind of hot harnessed agent interaction, okay?
+[00:38:11.814 --> 00:38:13.094]   We have some numbers here.
+[00:38:13.254 --> 00:38:16.854]   This is the latest I could get from Claude Hiku's pricing.
+[00:38:17.174 --> 00:38:20.694]   We can inflate this just to do simulations and stuff, but I just want it to be real.
+[00:38:20.694 --> 00:38:22.294]   And finally, we have a function cost.
+[00:38:22.662 --> 00:38:25.302]   That just prints out like what our thing is costing right now.
+[00:38:25.670 --> 00:38:29.110]   And so what I want to do with you is run this with caching and without caching.
+[00:38:29.382 --> 00:38:35.862]   To show you the delta, because it's kind of ridiculous how much money we can save at the harness level with appropriate caching.
+[00:38:36.102 --> 00:38:38.022]   And this is also, by the way, if you use cloud code.
+[00:38:38.470 --> 00:38:44.390]   And you s you're surprised, you're like, Jesus, I can use this so much and my usage doesn't fill up uh that much, it's because of this.
+[00:38:44.390 --> 00:38:48.310]   Like you act they save you an enormous amount of tokens by caching things very, very well.
+[00:38:48.310 --> 00:38:51.830]   And this is why, to me, cloud code is the greatest harness of all time, uh for now.
+[00:38:51.830 --> 00:38:52.310]   Uh any.
+[00:38:52.806 --> 00:38:53.366]   So let's
+[00:38:54.374 --> 00:38:55.334]   Let's let's explore this.
+[00:38:55.334 --> 00:38:55.894]   What I'm gonna do
+[00:38:56.518 --> 00:38:57.718]   Um is I'm going to
+[00:38:59.046 --> 00:39:00.086]   remove all the caching.
+[00:39:00.086 --> 00:39:01.046]   We'll comment this out, yeah.
+[00:39:01.510 --> 00:39:02.550]   Uh well maybe not all of it.
+[00:39:02.550 --> 00:39:04.150]   We'll comment out just the configuration.
+[00:39:04.742 --> 00:39:06.422]   And we'll go run our thing again.
+[00:39:06.422 --> 00:39:08.822]   And we'll ask it to do something complicated.
+[00:39:08.822 --> 00:39:09.622]   I need you.
+[00:39:10.150 --> 00:39:11.590]   Please do this well.
+[00:39:12.070 --> 00:39:14.470]   Uh read each file one by one.
+[00:39:14.982 --> 00:39:15.142]   Um
+[00:39:16.326 --> 00:39:18.566]   Especially the PNPM lock file.
+[00:39:18.566 --> 00:39:19.606]   It's a very large file.
+[00:39:20.934 --> 00:39:24.294]   And what we have now is our logger that's showing us the cost.
+[00:39:24.294 --> 00:39:25.254]   So we can see this.
+[00:39:25.670 --> 00:39:28.150]   864 prompt tokens, 0 cached.
+[00:39:28.646 --> 00:39:29.686]   And we can see the
+[00:39:30.886 --> 00:39:32.566]   uh the cost adding up every time.
+[00:39:33.094 --> 00:39:33.334]   And so
+[00:39:33.974 --> 00:39:35.974]   Notice the pnpm log file is too long.
+[00:39:35.974 --> 00:39:37.174]   It's like very, very long.
+[00:39:37.542 --> 00:39:39.942]   And so it's doing sed to read it in chunks.
+[00:39:39.942 --> 00:39:41.302]   This is totally not my design.
+[00:39:41.302 --> 00:39:42.902]   The LLM is just very smart this way.
+[00:39:43.334 --> 00:39:45.574]   And so now it's reading a bunch of files one by one.
+[00:39:46.582 --> 00:39:49.782]   And accumulating costs, and it's building up context.
+[00:39:49.782 --> 00:39:52.662]   And again, what we're doing here is we're sending every message.
+[00:39:53.670 --> 00:39:54.630]   without any caching.
+[00:39:55.782 --> 00:39:57.462]   And so it's just running all of this.
+[00:39:58.150 --> 00:39:59.590]   I've read every file except .
+[00:39:59.590 --> 00:40:00.870]   env which holds secrets.
+[00:40:01.414 --> 00:40:02.214]   And so here we go.
+[00:40:02.630 --> 00:40:03.990]   So what we can see at the end
+[00:40:04.790 --> 00:40:08.950]   of re of this prompt is we have used 28,072.
+[00:40:09.702 --> 00:40:10.902]   prompt tokens, none of them cached.
+[00:40:11.462 --> 00:40:12.662]   And this costs a total.
+[00:40:13.846 --> 00:40:14.486]   of two cents.
+[00:40:15.270 --> 00:40:16.790]   Again, haiku is cheap and dumb.
+[00:40:16.790 --> 00:40:17.750]   I'm using this on purpose.
+[00:40:18.374 --> 00:40:21.814]   Also, it's so dumb that it didn't actually read them one by one.
+[00:40:22.182 --> 00:40:23.062]   to be fair, right?
+[00:40:23.334 --> 00:40:25.014]   And so that's just something to keep in mind.
+[00:40:25.382 --> 00:40:25.702]   Let's
+[00:40:26.246 --> 00:40:27.126]   Do this again.
+[00:40:27.878 --> 00:40:28.278]   But with
+[00:40:28.822 --> 00:40:32.022]   caching and I want to kind of run them side by side so we get a feel of this.
+[00:40:32.454 --> 00:40:33.174]   And so let's
+[00:40:35.398 --> 00:40:37.958]   I'll uncomment these lines so now we have caching.
+[00:40:38.566 --> 00:40:40.726]   And I'm just going to copy and paste the prompt actually.
+[00:40:40.726 --> 00:40:42.166]   So we'll just npm start.
+[00:40:42.662 --> 00:40:45.382]   And so we've really controlled for all the variables here.
+[00:40:45.382 --> 00:40:47.862]   Prompt is the same, the model is the same, everything's the same.
+[00:40:48.134 --> 00:40:49.574]   Except this time we have caching.
+[00:40:50.310 --> 00:40:51.830]   And you can already see that it's caching.
+[00:40:52.278 --> 00:40:53.398]   the previous tokens here.
+[00:40:53.734 --> 00:40:56.214]   And we'll sure we'll allow the things just as before.
+[00:40:57.382 --> 00:40:58.262]   and we'll keep going.
+[00:40:58.726 --> 00:40:59.046]   Until
+[00:41:00.230 --> 00:41:01.910]   we have uh a result.
+[00:41:03.590 --> 00:41:06.150]   If this doesn't work as expected, it's because it didn't
+[00:41:07.142 --> 00:41:07.382]   Read
+[00:41:07.782 --> 00:41:08.102]   Um
+[00:41:09.014 --> 00:41:10.774]   things actually one by one, because the model's a bit dumb.
+[00:41:11.494 --> 00:41:13.014]   As you can see, it just went for three here.
+[00:41:13.254 --> 00:41:14.454]   So we'll do y.
+[00:41:14.982 --> 00:41:16.422]   And I think it's almost done.
+[00:41:16.422 --> 00:41:17.222]   And so at the end of it,
+[00:41:17.798 --> 00:41:18.198]   We've got
+[00:41:19.974 --> 00:41:24.534]   Before PMPM type check, we've got 28,339 tokens, none of them cached.
+[00:41:25.126 --> 00:41:25.526]   two cents.
+[00:41:26.086 --> 00:41:28.246]   And here we've got even more tokens.
+[00:41:28.518 --> 00:41:30.518]   with more caching, look at this, bro.
+[00:41:30.518 --> 00:41:31.558]   This is 0.
+[00:41:31.798 --> 00:41:33.558]   08 total spend.
+[00:41:34.118 --> 00:41:35.078]   And this is 0.
+[00:41:35.078 --> 00:41:35.478]   2.
+[00:41:35.478 --> 00:41:36.278]   That's insane.
+[00:41:36.806 --> 00:41:37.926]   That's enormous.
+[00:41:37.926 --> 00:41:39.286]   Just multiply everything by 100.
+[00:41:40.070 --> 00:41:43.750]   And that's an enormous amount of money, right, that you save with caching.
+[00:41:44.454 --> 00:41:46.534]   Any good coding harness will have this.
+[00:41:47.014 --> 00:41:50.374]   But I don't think, honestly, for those of us in this room, I don't think we even think about this.
+[00:41:50.662 --> 00:41:51.782]   because we don't build harnesses.
+[00:41:52.070 --> 00:41:53.510]   But we do build AI apps.
+[00:41:53.894 --> 00:41:57.734]   Um and so so caching is is tremendous uh and can save an enormous amount of money.
+[00:41:57.814 --> 00:42:01.094]   Can anyone do some like head math and tell me what the multiplicator on this is?
+[00:42:01.798 --> 00:42:02.438]   Is it four x?
+[00:42:02.438 --> 00:42:02.678]   Is it?
+[00:42:03.430 --> 00:42:04.870]   It's uh six, no.
+[00:42:06.278 --> 00:42:07.318]   three, three x, yeah?
+[00:42:07.318 --> 00:42:08.038]   Yeah, exactly.
+[00:42:08.038 --> 00:42:08.518]   Something like that.
+[00:42:08.518 --> 00:42:09.398]   Between two and three x.
+[00:42:10.886 --> 00:42:11.206]   So yeah.
+[00:42:11.494 --> 00:42:14.694]   Caching, absolutely essential, non-negotiable.
+[00:42:14.982 --> 00:42:15.142]   Um
+[00:42:15.942 --> 00:42:20.822]   We've got a little bit more to cover, we've got a lot more to cover, actually not that much time, so I'm gonna breeze through the rest.
+[00:42:21.350 --> 00:42:23.910]   Um but this this was really the fundamentals.
+[00:42:25.702 --> 00:42:26.502]   Sub-agents.
+[00:42:27.222 --> 00:42:28.582]   Part of every coding harness.
+[00:42:28.582 --> 00:42:29.382]   And there's a good reason.
+[00:42:29.382 --> 00:42:33.942]   There's been a lot of research from Anthropic actually, and Potato on X, who said, oh, sub-agents are bad.
+[00:42:34.214 --> 00:42:34.374]   Um
+[00:42:34.982 --> 00:42:38.422]   I so I build a product on the site outside of my work at IBM.
+[00:42:38.758 --> 00:42:39.878]   Um and what we find is
+[00:42:41.766 --> 00:42:45.526]   If you have like a long horizon task with like 120 steps.
+[00:42:46.022 --> 00:42:49.462]   And you try and do this all in one conversation with caching too.
+[00:42:50.054 --> 00:42:53.014]   Um it will your agent will almost never succeed.
+[00:42:53.014 --> 00:42:54.934]   It succeeds about 25% of the time.
+[00:42:54.934 --> 00:42:55.494]   It's pretty bad.
+[00:42:55.846 --> 00:42:58.486]   Even though each step is accurate, the outcome is not.
+[00:42:59.398 --> 00:43:07.318]   If you break a long horizon task, 120 steps for example, down into phases or sub-agents, where each agent starts with a clean context.
+[00:43:07.654 --> 00:43:09.174]   and has a specific problem.
+[00:43:09.606 --> 00:43:09.926]   And then
+[00:43:10.406 --> 00:43:12.806]   like a lead agent aggregates this at the end.
+[00:43:14.166 --> 00:43:16.246]   accomplishes the task significantly more.
+[00:43:16.710 --> 00:43:18.710]   In fact, I have slides about this because I was very impressed.
+[00:43:18.790 --> 00:43:19.830]   And this is my own research.
+[00:43:19.830 --> 00:43:20.310]   This is not.
+[00:43:20.806 --> 00:43:22.726]   Um any anyone anyone else's research?
+[00:43:23.046 --> 00:43:25.046]   Uh but I wanted to show you, yeah, phases.
+[00:43:25.046 --> 00:43:26.166]   I called it phases.
+[00:43:26.166 --> 00:43:27.606]   And in in my research,
+[00:43:28.518 --> 00:43:28.678]   Um
+[00:43:29.190 --> 00:43:31.350]   I had a task, 120 steps, pretty important.
+[00:43:31.686 --> 00:43:31.926]   Um
+[00:43:32.454 --> 00:43:33.734]   When it was one long loop, it
+[00:43:34.662 --> 00:43:37.302]   succeeded, the agent succeeded about 29% of the time.
+[00:43:37.702 --> 00:43:39.622]   Um but when we break it down into sub-agents
+[00:43:40.262 --> 00:43:42.982]   the success rate went up 85% of the time.
+[00:43:43.558 --> 00:43:48.358]   And uh for this design specifically, we had ten phases, each of which had twelve tasks.
+[00:43:48.646 --> 00:43:51.606]   as opposed to one stage with 120 tasks, right?
+[00:43:52.150 --> 00:43:54.630]   And so phases are exceedingly important.
+[00:43:55.078 --> 00:43:56.518]   Let's look at this in code.
+[00:43:56.518 --> 00:43:57.958]   So what might that look like?
+[00:43:57.958 --> 00:44:00.598]   We have a project, a file here called phases.
+[00:44:00.678 --> 00:44:01.158]   ts.
+[00:44:03.046 --> 00:44:03.606]   And this is
+[00:44:04.166 --> 00:44:05.926]   Can I format can I use word wrap here?
+[00:44:05.926 --> 00:44:06.886]   Actually, word wrap.
+[00:44:07.334 --> 00:44:07.974]   Fantastic.
+[00:44:07.974 --> 00:44:10.614]   So the lead says for a job with several parts.
+[00:44:11.126 --> 00:44:13.526]   plan the parts and then hand each one to run phase.
+[00:44:13.606 --> 00:44:14.326]   This is a tool.
+[00:44:14.486 --> 00:44:15.766]   We have a tool called run phase.
+[00:44:16.070 --> 00:44:17.270]   with everything it needs to know.
+[00:44:17.638 --> 00:44:19.638]   and check each note before the next phase.
+[00:44:19.638 --> 00:44:21.398]   And this is a almost a sub-agent.
+[00:44:21.398 --> 00:44:24.278]   You're doing one phase of a bigger job, do it, and then end with a note.
+[00:44:24.278 --> 00:44:26.678]   So we're just passing context now between agents.
+[00:44:27.206 --> 00:44:27.286]   Um
+[00:44:27.846 --> 00:44:30.086]   And this is a function that orchestrates that.
+[00:44:30.406 --> 00:44:30.806]   Okay.
+[00:44:31.174 --> 00:44:33.174]   I'd like to actually just explore this running.
+[00:44:33.174 --> 00:44:35.254]   We don't need this side anymore so we can get rid of this.
+[00:44:35.718 --> 00:44:36.918]   And I'll run.
+[00:44:37.382 --> 00:44:38.422]   our phases thing.
+[00:44:38.918 --> 00:44:40.438]   And I can do it like this, two parts.
+[00:44:41.286 --> 00:44:43.286]   Count the lines in package.
+[00:44:43.286 --> 00:44:43.686]   json.
+[00:44:44.422 --> 00:44:44.662]   Then
+[00:44:45.862 --> 00:44:47.862]   The lines, I don't know, in yeah, t the
+[00:44:48.662 --> 00:44:49.702]   TNPM lock, right?
+[00:44:51.078 --> 00:44:52.198]   And I'll say use phases.
+[00:44:52.278 --> 00:44:53.878]   And note the typo, that's on purpose.
+[00:44:54.502 --> 00:44:56.582]   And so what it's gonna do is
+[00:44:57.222 --> 00:44:59.062]   That's tool number one, run phase.
+[00:44:59.494 --> 00:45:03.174]   And it's trying to do bash here to actually understand how long the lines are, so I'll allow it.
+[00:45:03.782 --> 00:45:04.502]   And so you can see that
+[00:45:05.254 --> 00:45:07.654]   There was run phase four, package JSON.
+[00:45:08.070 --> 00:45:11.030]   There's also run phase for the other file.
+[00:45:12.006 --> 00:45:13.686]   count lines and PMPM lock uh
+[00:45:14.310 --> 00:45:14.550]   Which it
+[00:45:15.158 --> 00:45:17.078]   doesn't know that it exists, and then it found the right one.
+[00:45:17.382 --> 00:45:19.382]   And it did both, and it reported back.
+[00:45:20.230 --> 00:45:24.550]   This type of tool where you have phase one run phase is exceedingly powerful.
+[00:45:24.550 --> 00:45:25.430]   And it's very simple.
+[00:45:25.430 --> 00:45:26.550]   It's just tools.
+[00:45:26.550 --> 00:45:29.270]   We've we've already built the important parts of the harness.
+[00:45:29.702 --> 00:45:29.862]   Um
+[00:45:30.502 --> 00:45:33.382]   Now that we've built a harness and it works, it has everything, dude.
+[00:45:33.382 --> 00:45:36.662]   It has tools, it has context management, it has caching.
+[00:45:36.902 --> 00:45:44.982]   I would use this, honestly, if I work with an enterprise customer and it's super air gapped and they're like, you can't use flawed code, you can't use bot, you can't use anything,
+[00:45:44.982 --> 00:45:48.422]   I would just make this genuinely, because it it works, we have the power.
+[00:45:48.838 --> 00:45:48.998]   Um
+[00:45:50.022 --> 00:45:52.982]   But if we talk about air-gapped enterprise infrastructure.
+[00:45:54.566 --> 00:45:56.486]   We're using fod here via the API.
+[00:45:57.318 --> 00:45:59.318]   Can we, now that we have a harness?
+[00:45:59.990 --> 00:46:01.990]   Just switch it to use any model we want.
+[00:46:01.990 --> 00:46:03.030]   And indeed, we can.
+[00:46:03.030 --> 00:46:04.390]   So, I mean, we're here.
+[00:46:04.390 --> 00:46:04.870]   Why not?
+[00:46:06.022 --> 00:46:07.382]   I'm gonna kill the internet.
+[00:46:08.262 --> 00:46:09.702]   Right, it was no Wi-Fi, we're done.
+[00:46:10.118 --> 00:46:12.598]   And this would I should have started with this because the Wi-Fi sucked so much.
+[00:46:12.966 --> 00:46:13.286]   Um
+[00:46:13.734 --> 00:46:16.694]   And so I'll just do model and I'm gonna use Granite 4.
+[00:46:16.694 --> 00:46:21.254]   This is literally our own IBM model that we've trained, Granite 4 Tiny.
+[00:46:21.766 --> 00:46:23.286]   Um I'm gonna use it via Olam.
+[00:46:23.286 --> 00:46:24.726]   And you can see I'm totally offline.
+[00:46:24.726 --> 00:46:26.166]   Uh even Tailscale is like
+[00:46:26.758 --> 00:46:26.918]   Okay.
+[00:46:27.526 --> 00:46:32.966]   And so we'll we'll start this and I'll be like, hi, how actually what is this project?
+[00:46:34.166 --> 00:46:34.486]   What's
+[00:46:35.174 --> 00:46:36.294]   package JSON.
+[00:46:37.222 --> 00:46:38.902]   Um and this tiny little model is
+[00:46:40.662 --> 00:46:41.702]   That's so sad.
+[00:46:42.918 --> 00:46:43.238]   Why?
+[00:46:46.806 --> 00:46:48.326]   There no, there is no called internet.
+[00:46:48.326 --> 00:46:48.886]   This is um
+[00:46:49.734 --> 00:46:50.934]   It's talking at zero zero zero.
+[00:46:50.934 --> 00:46:51.974]   Is my Olama working?
+[00:46:51.974 --> 00:46:53.014]   I guess that's the question.
+[00:46:53.574 --> 00:46:53.734]   Um
+[00:46:54.406 --> 00:46:55.686]   I love it, I love it when models don't
+[00:46:56.422 --> 00:46:57.302]   when things don't work.
+[00:46:57.302 --> 00:46:57.942]   It's fantastic.
+[00:46:58.278 --> 00:46:59.318]   E-host unreach.
+[00:47:00.534 --> 00:47:01.414]   What host is this?
+[00:47:01.414 --> 00:47:01.974]   I don't even know.
+[00:47:02.598 --> 00:47:02.758]   Um
+[00:47:03.622 --> 00:47:05.942]   Oh no, hang on, I just I forgot to check out the branch dude.
+[00:47:07.142 --> 00:47:07.622]   Yeah, me.
+[00:47:07.910 --> 00:47:08.550]   So there we go.
+[00:47:08.550 --> 00:47:10.790]   So we'll do this and I'll say you know what's package
+[00:47:12.038 --> 00:47:13.158]   What's package.
+[00:47:13.238 --> 00:47:13.878]   json?
+[00:47:14.694 --> 00:47:19.654]   And now I have code that will read this environment variable and reach out to Olama with this.
+[00:47:19.654 --> 00:47:23.494]   My laptop may freeze, but granted it's small enough.
+[00:47:23.574 --> 00:47:25.814]   There we go, look at this, I'm offline, dude, I'm offline.
+[00:47:26.150 --> 00:47:28.070]   Uh I'm on Wi-Fi and it read the file.
+[00:47:28.614 --> 00:47:31.014]   Um the package JSON is the oh it's it's not this file.
+[00:47:31.014 --> 00:47:31.414]   No, no.
+[00:47:31.942 --> 00:47:34.182]   This is done model, this file in this repo.
+[00:47:34.630 --> 00:47:35.510]   Read the file.
+[00:47:36.006 --> 00:47:36.166]   Um
+[00:47:36.870 --> 00:47:38.230]   They would not now read the file.
+[00:47:38.694 --> 00:47:39.094]   Um but it
+[00:47:39.686 --> 00:47:40.566]   It's just a tiny
+[00:47:41.286 --> 00:47:41.686]   model.
+[00:47:41.846 --> 00:47:43.126]   So it did it and here I have it.
+[00:47:43.366 --> 00:47:44.726]   I can even say write a file.
+[00:47:45.318 --> 00:47:46.678]   called Beyonce.
+[00:47:46.758 --> 00:47:47.158]   md.
+[00:47:47.158 --> 00:47:49.638]   I don't even know at this point, you know, it's kind of off the rails.
+[00:47:49.926 --> 00:47:50.806]   Let's see what would happen.
+[00:47:51.558 --> 00:47:51.878]   Um
+[00:47:52.614 --> 00:47:55.654]   And I d I guess the point I'm trying to make is I'm totally offline.
+[00:47:56.582 --> 00:47:57.462]   I have faith.
+[00:47:57.734 --> 00:47:58.854]   Oh, fantastic.
+[00:47:59.526 --> 00:48:01.846]   Yo, it's like a Wikipedia page on Beyoncé.
+[00:48:02.374 --> 00:48:03.174]   That's awesome, dude.
+[00:48:03.174 --> 00:48:04.294]   Let's can we have a look?
+[00:48:04.294 --> 00:48:04.534]   Like what
+[00:48:05.798 --> 00:48:06.518]   Yo.
+[00:48:07.142 --> 00:48:10.902]   That's this happened offline from the model's own weights.
+[00:48:10.902 --> 00:48:11.942]   That's tremendous.
+[00:48:11.942 --> 00:48:12.582]   And so,
+[00:48:13.814 --> 00:48:14.294]   So cool.
+[00:48:14.454 --> 00:48:16.534]   I built a harness that I have faith in.
+[00:48:16.806 --> 00:48:18.246]   That I can just swap out models.
+[00:48:18.326 --> 00:48:19.606]   I can try free models.
+[00:48:19.910 --> 00:48:20.390]   I could go with
+[00:48:21.174 --> 00:48:22.534]   something I train myself.
+[00:48:22.822 --> 00:48:26.342]   I could go with it's it's all the the the sky is the limit.
+[00:48:26.662 --> 00:48:30.342]   And this is also, by the way, why you can use other models in cloud code as well.
+[00:48:30.342 --> 00:48:32.422]   You can just pass an environment variable in your cloud.
+[00:48:32.582 --> 00:48:34.022]   json and use it.
+[00:48:34.022 --> 00:48:36.582]   And so, okay, let's try and restore the Wi-Fi here.
+[00:48:36.582 --> 00:48:37.622]   We're almost done.
+[00:48:38.422 --> 00:48:39.702]   We'll start wrapping up.
+[00:48:40.646 --> 00:48:46.406]   I think hey, we've we started literally with an empty loop and we've built a purpose-built incredible coding harness.
+[00:48:46.950 --> 00:48:47.670]   Um but what if
+[00:48:48.582 --> 00:48:49.062]   We decide
+[00:48:49.894 --> 00:48:50.214]   to change
+[00:48:50.950 --> 00:48:51.510]   domains.
+[00:48:51.510 --> 00:48:54.870]   I started this by saying harnesses are domain specific, and indeed they are.
+[00:48:55.590 --> 00:49:03.270]   Um but if I wanted to say use the same kind of context management primitives and things, but I wanted to change my use case to be I don't know like computer use.
+[00:49:04.294 --> 00:49:04.854]   What would I ch
+[00:49:05.574 --> 00:49:07.734]   Good the good news is we can keep almost all of this.
+[00:49:07.734 --> 00:49:10.214]   We can keep the context management, we can keep the caching, we can keep
+[00:49:10.854 --> 00:49:11.974]   the tools have to change.
+[00:49:12.454 --> 00:49:13.334]   and the guardrails too.
+[00:49:13.638 --> 00:49:15.398]   And so let's try.
+[00:49:15.398 --> 00:49:18.838]   I actually built a computer use version of this in another branch.
+[00:49:19.174 --> 00:49:22.054]   And what I want to show you is it's just the tools.
+[00:49:22.054 --> 00:49:23.894]   It's all the tools that change.
+[00:49:24.422 --> 00:49:26.022]   So I have this file called browser.
+[00:49:26.182 --> 00:49:26.662]   ts.
+[00:49:27.158 --> 00:49:28.518]   where it can use a browser.
+[00:49:28.518 --> 00:49:32.518]   Um I'll I'll d as a as a side project, I actually have a browser in the cloud.
+[00:49:33.110 --> 00:49:35.190]   that carries all my authentication and stuff.
+[00:49:35.718 --> 00:49:36.918]   And so if I go to browser.
+[00:49:36.918 --> 00:49:38.518]   ts, these are my new tools, which is
+[00:49:39.622 --> 00:49:39.782]   Um
+[00:49:40.326 --> 00:49:43.126]   You know, workspace, navigate, read text, extract, act.
+[00:49:43.126 --> 00:49:45.046]   These are just tools, uh, but they're d different tool.
+[00:49:45.126 --> 00:49:46.086]   Everything else is the same.
+[00:49:46.406 --> 00:49:47.526]   In fact, you can look at the diffs.
+[00:49:48.438 --> 00:49:50.118]   It's just minor changes, right?
+[00:49:50.118 --> 00:49:51.158]   Nothing really big.
+[00:49:51.158 --> 00:49:52.678]   This is just terminal rendering.
+[00:49:52.998 --> 00:49:53.958]   Nothing big is changing.
+[00:49:53.958 --> 00:49:55.718]   We just literally move from coding to browser.
+[00:49:55.718 --> 00:49:56.358]   Look at this diff.
+[00:49:56.438 --> 00:49:56.838]   Gorgeous.
+[00:49:57.766 --> 00:49:59.686]   And so let's let's run our harness now.
+[00:50:00.102 --> 00:50:00.582]   And um
+[00:50:01.446 --> 00:50:02.566]   We'll say, you know, hey, any
+[00:50:03.110 --> 00:50:03.270]   Uh
+[00:50:03.814 --> 00:50:04.134]   Mm-hmm.
+[00:50:04.646 --> 00:50:05.286]   Four papers.
+[00:50:07.046 --> 00:50:10.566]   open for future AI engineer events, right?
+[00:50:10.566 --> 00:50:11.526]   I want you to search the web.
+[00:50:12.102 --> 00:50:13.142]   And so it's gonna think.
+[00:50:14.054 --> 00:50:17.014]   And it's gonna open a workspace and it's gonna just do its thing.
+[00:50:17.014 --> 00:50:19.174]   And look, we have our prompt caching, we have all our
+[00:50:19.926 --> 00:50:20.086]   Um
+[00:50:20.806 --> 00:50:21.446]   information there.
+[00:50:21.446 --> 00:50:22.406]   So it's going to AI.
+[00:50:22.486 --> 00:50:22.966]   engineer.
+[00:50:22.966 --> 00:50:24.486]   This is now just using a completely different thing.
+[00:50:24.934 --> 00:50:25.734]   But it's using the same
+[00:50:26.646 --> 00:50:28.806]   harness that I built just with different tools, right?
+[00:50:29.158 --> 00:50:32.118]   And here we go, call for papers speak submit talk.
+[00:50:32.774 --> 00:50:37.974]   I'm kinda interested to see what can ha I I wonder if I can even just submit a CFP from here on stage.
+[00:50:38.822 --> 00:50:39.382]   We'll see.
+[00:50:39.382 --> 00:50:40.102]   We'll let this run.
+[00:50:41.654 --> 00:50:43.094]   Uh any questions by the way so far?
+[00:50:52.086 --> 00:50:54.326]   Needs to use that there is some sort of a hole.
+[00:50:54.566 --> 00:50:57.686]   There's a reason about like, oh, I the user is asking me to.
+[00:50:58.246 --> 00:50:58.966]   I think you did this.
+[00:51:00.326 --> 00:51:01.446]   Yeah, that's a good question.
+[00:51:01.606 --> 00:51:06.006]   The question for the microphone, for the recording, is he asked, how does the model know when to call the tool?
+[00:51:06.006 --> 00:51:07.286]   How does it have this in context?
+[00:51:07.590 --> 00:51:10.870]   So when I have my tools, and in this case I'm using the Anthropic SDK.
+[00:51:11.382 --> 00:51:15.462]   And so I passed this tool set into the Anthropic SDK as these are my tools.
+[00:51:15.750 --> 00:51:17.590]   And then the Anthropic SDK adds this
+[00:51:18.230 --> 00:51:22.150]   probably in the system prompt, hey, you're a helpful assistant, you have access to these tools.
+[00:51:22.950 --> 00:51:23.670]   And the names.
+[00:51:23.670 --> 00:51:25.990]   So this is the name of the tool, this is the description of the tool.
+[00:51:26.310 --> 00:51:28.470]   And then later if you say like, hey, what is package.
+[00:51:28.550 --> 00:51:28.950]   json?
+[00:51:29.606 --> 00:51:31.126]   the um language model
+[00:51:31.958 --> 00:51:33.078]   now has this in context.
+[00:51:33.078 --> 00:51:34.998]   This is the tool, this is the description of the tool.
+[00:51:35.302 --> 00:51:36.662]   And based on the description, we'll
+[00:51:37.382 --> 00:51:38.422]   respond with JSON.
+[00:51:40.086 --> 00:51:43.206]   And then the JSON it responds with is this is the tool name I want to call.
+[00:51:43.814 --> 00:51:45.734]   This is the arguments I want to give as input.
+[00:51:46.278 --> 00:51:50.838]   And then it's on the harness to be like, cool, I have that function, I'm gonna pass these arguments and get the response.
+[00:51:51.174 --> 00:51:52.054]   Good question.
+[00:51:52.054 --> 00:51:53.654]   I didn't find any call for papers.
+[00:51:53.654 --> 00:51:54.374]   That's a shame.
+[00:51:54.854 --> 00:51:56.374]   Um but it it totally did all this.
+[00:51:56.374 --> 00:51:56.934]   Dude, look at this.
+[00:51:56.934 --> 00:51:59.414]   It opened a browser, went here, searched and
+[00:52:00.102 --> 00:52:01.062]   The harness stayed.
+[00:52:01.414 --> 00:52:01.734]   The same.
+[00:52:02.438 --> 00:52:02.998]   Incredible.
+[00:52:03.270 --> 00:52:06.630]   So we can now cross domain, you could build a fintech harness, I don't care.
+[00:52:06.630 --> 00:52:08.390]   All the while our cost savings are there.
+[00:52:08.390 --> 00:52:10.390]   Look at this, 10,000 tokens cached.
+[00:52:10.854 --> 00:52:11.014]   Um
+[00:52:11.814 --> 00:52:13.174]   Just absolutely wonderful.
+[00:52:13.638 --> 00:52:13.958]   And so
+[00:52:14.470 --> 00:52:17.670]   Now that we've got a new domain, we have another question to answer.
+[00:52:19.014 --> 00:52:20.054]   Does any of this matter?
+[00:52:20.646 --> 00:52:22.006]   Right, 'cause cloud code exists.
+[00:52:22.470 --> 00:52:23.670]   Pi exists as open source.
+[00:52:23.670 --> 00:52:25.030]   You can actually go make your own pie now.
+[00:52:25.382 --> 00:52:25.542]   Um
+[00:52:26.438 --> 00:52:27.478]   Does any of this matter?
+[00:52:27.478 --> 00:52:29.398]   Uh maybe a more interesting business question.
+[00:52:29.766 --> 00:52:32.006]   is should we actually build a harness?
+[00:52:32.358 --> 00:52:33.638]   Or should we buy one?
+[00:52:34.390 --> 00:52:37.910]   Because claud Anthropic has something called clawed managed agents.
+[00:52:37.910 --> 00:52:38.710]   I don't know if you've seen this.
+[00:52:39.110 --> 00:52:40.150]   Um it's an API.
+[00:52:40.150 --> 00:52:41.270]   It's a public API.
+[00:52:41.574 --> 00:52:43.014]   That's basically just a harness.
+[00:52:43.014 --> 00:52:45.254]   It's a harness as a service, harness as an API.
+[00:52:45.574 --> 00:52:47.334]   And you use this and you send them a fetch.
+[00:52:47.958 --> 00:52:50.998]   And they do context compaction, all the things we just talked about.
+[00:52:50.998 --> 00:52:52.278]   They just do this on the server side.
+[00:52:52.614 --> 00:52:54.134]   And they say, trust me, bro, it works.
+[00:52:54.470 --> 00:52:54.630]   Um
+[00:52:55.206 --> 00:52:56.886]   And so, you know, it's kind of on you.
+[00:52:56.886 --> 00:52:58.326]   Should we build or should we buy?
+[00:52:58.326 --> 00:53:00.326]   Just for completion, I'd like to show you that.
+[00:53:01.062 --> 00:53:02.502]   And then you make your own decisions.
+[00:53:02.502 --> 00:53:03.862]   So this is kind of the final form.
+[00:53:04.230 --> 00:53:07.190]   where we have this file in our in our project called managed.
+[00:53:07.862 --> 00:53:09.462]   Keep opening this called Man.
+[00:53:10.406 --> 00:53:11.126]   That's so weird.
+[00:53:11.126 --> 00:53:12.086]   Called managed.
+[00:53:12.246 --> 00:53:12.966]   ts, right?
+[00:53:13.286 --> 00:53:16.646]   And so this is how we talk to cloud managed agents.
+[00:53:16.646 --> 00:53:18.086]   It literally runs the entire loop.
+[00:53:18.406 --> 00:53:19.046]   So we start.
+[00:53:19.942 --> 00:53:22.262]   And we uh map out the tools.
+[00:53:22.566 --> 00:53:24.246]   And notice it says client.
+[00:53:24.406 --> 00:53:27.366]   beta because this is not uh fully production ready.
+[00:53:27.654 --> 00:53:29.654]   And we create literally our harness.
+[00:53:29.654 --> 00:53:31.894]   And we say I want this harness with this model.
+[00:53:32.294 --> 00:53:34.614]   Um this is my system prompt and these are my tools.
+[00:53:35.046 --> 00:53:37.846]   And then Claude gives us an environment, like a sandbox.
+[00:53:38.214 --> 00:53:38.534]   And it just
+[00:53:39.302 --> 00:53:40.662]   does all the work for us.
+[00:53:41.094 --> 00:53:45.174]   And so it's kind of exactly what we built, but running on someone else's infrastructure.
+[00:53:45.526 --> 00:53:46.246]   with someone else's
+[00:53:47.542 --> 00:53:48.822]   control, for lack of a better word.
+[00:53:49.254 --> 00:53:49.574]   And so
+[00:53:50.054 --> 00:53:53.574]   The question for us really is: do we want to build something or do we want to buy something?
+[00:53:53.574 --> 00:53:55.254]   And ultimately, this is you.
+[00:53:55.718 --> 00:53:58.678]   Um and let's actually just pick it up here uh back to the slides.
+[00:53:58.678 --> 00:54:00.598]   But that's hey look we started with an empty loop
+[00:54:01.286 --> 00:54:06.166]   And we actually have a full harness that I would confidently use in production, because I know it's ins and outs.
+[00:54:06.166 --> 00:54:07.526]   I know it's gonna save me money.
+[00:54:07.526 --> 00:54:09.606]   I know it's not going to rim rough everything.
+[00:54:10.214 --> 00:54:10.854]   Incredible.
+[00:54:11.206 --> 00:54:16.646]   For a managed harness that we build or we buy, let's talk through this with some real decision points.
+[00:54:17.062 --> 00:54:19.062]   you should consider building.
+[00:54:19.782 --> 00:54:21.302]   These things because they're reusable.
+[00:54:21.302 --> 00:54:24.262]   Number one, the tool registry is always going to be unique to you.
+[00:54:24.262 --> 00:54:27.302]   I just showed you moving from a coding harness to a computer-use harness.
+[00:54:27.814 --> 00:54:28.934]   It's my domain.
+[00:54:28.934 --> 00:54:30.054]   It's my use case.
+[00:54:30.054 --> 00:54:30.534]   It's my.
+[00:54:30.534 --> 00:54:30.614]   .
+[00:54:30.614 --> 00:54:30.614]   .
+[00:54:31.126 --> 00:54:32.406]   Business logic, right?
+[00:54:32.406 --> 00:54:37.206]   And so the tool registry is something you're probably always going to want to build and then pass to a harness.
+[00:54:37.702 --> 00:54:39.382]   Number two, the gates.
+[00:54:39.382 --> 00:54:40.902]   Where do you ask for permission?
+[00:54:41.190 --> 00:54:41.750]   Where do you not?
+[00:54:42.022 --> 00:54:44.662]   Anything that relates to your business is important.
+[00:54:44.662 --> 00:54:49.782]   Similarly, sub-agents, phases, you know your business workflows better than.
+[00:54:50.406 --> 00:54:51.846]   Any external harness provider.
+[00:54:51.846 --> 00:54:53.046]   So you're still gonna wanna build that.
+[00:54:53.046 --> 00:54:53.926]   And finally,
+[00:54:54.854 --> 00:54:55.254]   How much
+[00:54:55.974 --> 00:54:57.174]   How many tokens should we consume?
+[00:54:57.174 --> 00:54:57.974]   I'll give you an example.
+[00:54:58.310 --> 00:54:59.590]   I am actively building.
+[00:55:00.358 --> 00:55:01.798]   outside of my work at IBN.
+[00:55:02.406 --> 00:55:03.766]   Um a computer use agent.
+[00:55:04.486 --> 00:55:06.326]   And it's just a different beast altogether.
+[00:55:06.326 --> 00:55:08.566]   Cause like you go on one web page like Amazon.
+[00:55:08.934 --> 00:55:11.974]   And they've got millions of query params in each link.
+[00:55:11.974 --> 00:55:16.294]   So if you look at the links on this page, it's slash product, slash product ID, question mark.
+[00:55:17.190 --> 00:55:19.190]   Millions of tracking tokens, right?
+[00:55:19.190 --> 00:55:22.630]   And that's a very unique problem to a computer use agent.
+[00:55:22.630 --> 00:55:25.430]   And so the checkpoints, the budgets, these are things you're going to build as well.
+[00:55:25.798 --> 00:55:28.038]   But what should you or would you consider buying?
+[00:55:28.038 --> 00:55:30.438]   Well, number one is the actual loop.
+[00:55:30.438 --> 00:55:32.758]   And in fact, I'll just spoiler all of these.
+[00:55:33.350 --> 00:55:34.630]   The things that you want to buy.
+[00:55:35.174 --> 00:55:36.214]   are all related.
+[00:55:36.534 --> 00:55:39.174]   to durability and durable execution.
+[00:55:39.174 --> 00:55:44.374]   In fact, this is where so many companies exist for this, where companies like Temporal, right?
+[00:55:44.374 --> 00:55:50.694]   Companies like Ingest, companies like Restate, they all, this is their entire business, is we make sure your loop always works.
+[00:55:51.014 --> 00:55:54.614]   And we make sure not just that it works, that it works in a cached way.
+[00:55:54.614 --> 00:55:56.854]   It works in case there's a network partition.
+[00:55:57.510 --> 00:55:59.750]   Ultimately you want someone you can sue.
+[00:56:00.166 --> 00:56:00.886]   if you lose money.
+[00:56:02.086 --> 00:56:02.326]   Right.
+[00:56:03.078 --> 00:56:05.478]   That's that's what you would buy, because you can't sue yourself.
+[00:56:05.478 --> 00:56:06.918]   You just have to be like, sorry, is my bad.
+[00:56:07.302 --> 00:56:10.982]   And so this is usually the decision matrix for build versus buy.
+[00:56:11.526 --> 00:56:12.486]   Hey, we covered a lot of ground.
+[00:56:12.486 --> 00:56:14.406]   Honestly, I don't feel like it's been an hour.
+[00:56:16.326 --> 00:56:17.046]   I enjoyed
+[00:56:17.878 --> 00:56:18.678]   This very, very much.
+[00:56:18.678 --> 00:56:21.078]   Thank you for coming out and also humoring me.
+[00:56:21.078 --> 00:56:22.758]   Let's wrap up with some takeaways.
+[00:56:23.046 --> 00:56:24.966]   Um what can we take away from this?
+[00:56:25.926 --> 00:56:30.646]   I have some here, but I want to just give you a big blanket takeaway, which is you can just build things.
+[00:56:30.982 --> 00:56:35.382]   I feel like there are some people in the room who walked in going like, yeah, man, I use clawed code.
+[00:56:35.382 --> 00:56:36.582]   Yeah, man, I use Codex.
+[00:56:36.582 --> 00:56:37.302]   I use Open Code.
+[00:56:37.382 --> 00:56:38.342]   I use Pi.
+[00:56:38.854 --> 00:56:40.294]   Uh I I I'm just a user.
+[00:56:40.582 --> 00:56:44.822]   And I'm here to tell you, you don't have to just be a, you can also be a builder if you want to.
+[00:56:44.822 --> 00:56:45.702]   You can just build things.
+[00:56:45.702 --> 00:56:46.422]   You can just make it.
+[00:56:46.838 --> 00:56:47.798]   Cloud code is amazing.
+[00:56:48.262 --> 00:56:49.462]   And the team does great work.
+[00:56:49.462 --> 00:56:50.262]   You can make your own.
+[00:56:50.726 --> 00:56:53.366]   And I hope I've really encouraged you to do that today.
+[00:56:53.366 --> 00:56:54.726]   Not necessarily the hardest.
+[00:56:54.726 --> 00:56:56.006]   You can make whatever you want.
+[00:56:56.006 --> 00:56:57.446]   And that's why this conference exists.
+[00:56:57.446 --> 00:56:59.686]   And that's honestly what I value very much about it.
+[00:57:00.070 --> 00:57:01.110]   Uh practically though.
+[00:57:01.766 --> 00:57:02.886]   Takeaway number one is
+[00:57:03.430 --> 00:57:05.270]   You don't always need a bigger model.
+[00:57:05.270 --> 00:57:07.830]   The shorter 20 minute version of this talk that I did in March
+[00:57:08.550 --> 00:57:09.750]   Um used I showed how
+[00:57:10.534 --> 00:57:11.414]   with the right harness.
+[00:57:11.718 --> 00:57:13.798]   you can get the same quality of work done.
+[00:57:14.262 --> 00:57:15.302]   between GPT 3.
+[00:57:15.302 --> 00:57:15.862]   5 Turbo
+[00:57:16.678 --> 00:57:17.558]   basically free.
+[00:57:18.470 --> 00:57:20.550]   And a beefier model like Claude Opus.
+[00:57:20.550 --> 00:57:21.110]   It doesn't matter.
+[00:57:21.110 --> 00:57:24.390]   The harness really can get you the outcomes you want if built well.
+[00:57:24.390 --> 00:57:25.190]   Number two.
+[00:57:26.054 --> 00:57:29.254]   We looked at this 5x thing past 100K tokens.
+[00:57:29.254 --> 00:57:32.454]   Many of you looked surprised from where I'm standing, by the way.
+[00:57:32.854 --> 00:57:35.014]   You need to know when to auto-compact.
+[00:57:35.014 --> 00:57:38.134]   If your context window is a million tokens,
+[00:57:38.470 --> 00:57:41.270]   You probably shouldn't be compacting around like 900K.
+[00:57:41.270 --> 00:57:43.350]   You've already paid way too much if that's the case.
+[00:57:43.350 --> 00:57:45.750]   And so just being more mindful of this is important.
+[00:57:47.174 --> 00:57:50.134]   you take steps or your harness takes steps that cannot be undone.
+[00:57:50.470 --> 00:57:52.310]   For example, deleting dot git.
+[00:57:52.998 --> 00:57:53.158]   Um
+[00:57:54.118 --> 00:57:56.358]   You just if you securely if you rm.
+[00:57:56.518 --> 00:57:57.798]   git, you're gonna have a bad time.
+[00:57:58.214 --> 00:58:00.534]   Your harness always has to yield to the user.
+[00:58:01.046 --> 00:58:06.006]   Similar for fintech harnesses or computer use, you want the user's credentials or approval.
+[00:58:06.006 --> 00:58:06.486]   And finally,
+[00:58:07.526 --> 00:58:08.406]   the entire product.
+[00:58:08.406 --> 00:58:10.166]   Now anyone can build any product really.
+[00:58:10.534 --> 00:58:12.054]   And so what what are even the products?
+[00:58:12.134 --> 00:58:13.814]   And really it's just your domain rules.
+[00:58:13.974 --> 00:58:14.374]   It's your
+[00:58:15.158 --> 00:58:15.798]   Business logic.
+[00:58:15.798 --> 00:58:17.638]   It's the problem that you are trying to solve.
+[00:58:17.638 --> 00:58:20.438]   And the harness is supposed to help you achieve that.
+[00:58:21.222 --> 00:58:24.022]   Before a harness even reaches your users though,
+[00:58:24.486 --> 00:58:26.886]   You want to make sure your agents behave reliably.
+[00:58:26.886 --> 00:58:32.006]   And that's exactly why I did a similar one-hour workshop earlier at AI Engineer World's Fair.
+[00:58:32.582 --> 00:58:33.142]   Evals.
+[00:58:33.606 --> 00:58:35.126]   Evals before harness.
+[00:58:35.398 --> 00:58:38.038]   is extremely important for top reliability.
+[00:58:38.278 --> 00:58:39.878]   And in case you haven't caught that one.
+[00:58:40.198 --> 00:58:41.478]   I'll leave this up for you here.
+[00:58:41.478 --> 00:58:44.518]   I this is the third AI engineer I have the privilege of speaking at and I just don't wanna
+[00:58:44.998 --> 00:58:46.518]   Um make sure you get all the value.
+[00:58:46.678 --> 00:58:48.438]   Okay, let's let's finish with with what's next.
+[00:58:48.678 --> 00:58:49.958]   How do we go from here?
+[00:58:50.502 --> 00:58:52.182]   If we have evals working.
+[00:58:52.806 --> 00:58:55.926]   If we have harnesses doing their job reliably every time.
+[00:58:57.158 --> 00:59:03.558]   If we can genuinely be hands off and trust that, hey, the harness is going to ask me when something needs doing, but otherwise, I just leave it.
+[00:59:03.846 --> 00:59:06.326]   If we can have such confidence, I don't need to read code.
+[00:59:06.326 --> 00:59:07.526]   I don't need to write code.
+[00:59:07.526 --> 00:59:08.566]   I don't need to do nothing.
+[00:59:08.566 --> 00:59:10.646]   I'm just going to, my harness has got it, right?
+[00:59:10.646 --> 00:59:13.686]   If we have this level of confidence in our harnesses, what comes next?
+[00:59:13.990 --> 00:59:14.550]   And he guesses.
+[00:59:16.454 --> 00:59:19.494]   Software factories or or factories in general, software is in brackets.
+[00:59:19.494 --> 00:59:21.574]   You could just automate what is a factory, dude?
+[00:59:21.574 --> 00:59:24.694]   It's like you ever see like a mouthwash factory?
+[00:59:24.694 --> 00:59:32.134]   It's just a bunch of machines that deterministically will put mouthwash in little plastic bottles and like put them on a line and then at the end like stores get them.
+[00:59:32.486 --> 00:59:32.966]   Right?
+[00:59:32.966 --> 00:59:34.246]   Factories are crazy.
+[00:59:34.246 --> 00:59:35.286]   Factories only work.
+[00:59:35.622 --> 00:59:36.822]   Because the harnesses work.
+[00:59:37.446 --> 00:59:37.846]   Okay?
+[00:59:37.846 --> 00:59:40.806]   And so when we have these incredible fact uh incredible harnesses
+[00:59:41.318 --> 00:59:45.078]   we can start actually genuinely scaling and building software factories.
+[00:59:45.878 --> 00:59:47.958]   automate software, but not just software, any vertical.
+[00:59:48.262 --> 00:59:48.982]   Where does that go?
+[00:59:48.982 --> 00:59:49.782]   What's next after that?
+[00:59:49.782 --> 00:59:49.942]   Well?
+[00:59:50.758 --> 00:59:52.358]   You could probably create a super harness.
+[00:59:52.966 --> 00:59:54.646]   which is which is a hardest.
+[00:59:55.046 --> 00:59:59.046]   that can decide when to use what other harness, a sub-harness, or
+[00:59:59.910 --> 01:00:04.950]   A harness that can on demand create harnesses that it needs that work deterministically and well every single time.
+[01:00:04.950 --> 01:00:06.470]   In fact, some of you may be familiar with.
+[01:00:06.886 --> 01:00:09.046]   Chat GPT and Codex trying to merge.
+[01:00:09.478 --> 01:00:10.678]   And you're like, this is awkward.
+[01:00:11.462 --> 01:00:12.102]   And I agree.
+[01:00:12.102 --> 01:00:14.582]   But the problem is these are two specialized harnesses.
+[01:00:14.582 --> 01:00:16.662]   Chad GPT, great for general use.
+[01:00:17.110 --> 01:00:19.430]   Codecs great for code, but they're separate harnesses.
+[01:00:19.846 --> 01:00:24.406]   And they're kind of antithetical to AGI because there's this more two kinds of A S I.
+[01:00:24.774 --> 01:00:25.574]   For AGI.
+[01:00:25.926 --> 01:00:28.246]   We would have to have chat GPT and codec merge.
+[01:00:28.246 --> 01:00:34.006]   And then the super harness can choose, oh, you're doing coding, I'm gonna invoke codecs, but without you thinking about code, right?
+[01:00:34.006 --> 01:00:36.006]   We want, this is the path to AGI.
+[01:00:36.006 --> 01:00:37.686]   You just have a harness that can.
+[01:00:38.998 --> 01:00:41.558]   that can create other harnesses and do it well.
+[01:00:41.926 --> 01:00:43.926]   And so the super harness is definitely coming next.
+[01:00:43.926 --> 01:00:46.806]   And what the super harness, I think we AGI will be very much.
+[01:00:47.206 --> 01:00:47.606]   In view.
+[01:00:47.606 --> 01:00:49.366]   But that's just, I'm not, you know, I'm not a future.
+[01:00:49.526 --> 01:00:50.726]   I don't, I don't have a crystal ball.
+[01:00:50.726 --> 01:00:51.926]   That's just my predictions.
+[01:00:52.006 --> 01:00:54.886]   For now, I just wanted to say hey, thank you so much for coming out.
+[01:00:55.126 --> 01:00:56.806]   You can find more resources on this QR code.
+[01:00:56.806 --> 01:00:57.046]   Thanks a lot.
