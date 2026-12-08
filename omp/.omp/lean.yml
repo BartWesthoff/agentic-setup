@@ -23,3 +23,5 @@ composer:
   predictions: false
 recap:
   enabled: false
+tui:
+  noTitle: true
