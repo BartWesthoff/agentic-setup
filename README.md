@@ -53,3 +53,4 @@ Or manually: `./install.sh` only symlinks configs; `bootstrap.sh` does the full 
 - Secrets (gh tokens, Claude credentials) are NOT in this repo — they live in the OS keyring and `~/.claude/.credentials.json`.
 - Session history, caches, and plugin caches are machine state, not config — deliberately excluded (see `.gitignore`).
 - The repo is structured to be extensible to macOS (work) and other Linux PCs; OS-specific bits go in per-machine overrides (`*.local`), not in the shared configs.
+- The configs reference absolute paths (`/home/void/...`, `~/basalt-test`, `~/models/basalt`) that only exist on this machine. On a fresh PC, `bootstrap.sh` + the weights restore (docs/models.md) must run first; until then the `omp` wrapper in `.bashrc` and the server scripts will fail. Per-machine path differences belong in `*.local` overrides, not in the shared configs.
