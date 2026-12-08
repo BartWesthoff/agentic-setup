@@ -103,3 +103,65 @@ release-trigger loop can include a self-improvement pass) and with monitoring
 
 Reference only. Not implemented. Lessons recorded for the factory, monitoring
 persona, and testing policy. The self-improve tweet is the headline lesson.
+
+## Vision skill (kunchenguid/vision, 530★) — worth it
+
+"Agent skill that mines your repo's history to draft a vision document,
+stress-tests it with hard hypotheticals, and iterates with you on an
+interactive review board."
+
+How it works:
+- Reads merged-PR history (gh/gh-axi) or git log; never fabricates evidence.
+- Drafts VISION.md (or Vision section of STRATEGY.md) as an **acceptance policy**:
+  testable accept/resist criteria in declarative present tense, explicit
+  non-goals, so a future reader can apply them to a concrete change alone.
+- Stress-tests with **hard hypotheticals** on a lavish-axi review board
+  (black ink on white paper, one hypothetical at a time in a card stack).
+- Iterates in batches; every author verdict maps to a named edit in a changelog.
+- Hard rules: evidence over vibes; author owns the vision (never approve/soften);
+  no softball hypotheticals (genuine fault lines, both sides steelmanned);
+  hands off the rest of STRATEGY.md.
+
+Why it's worth it for us: the factory needs a VISION (grok-ship references
+"VISION aligned"). Vision mines the repo's real history to draft it and
+stress-tests it — exactly the factory's VISION step. Pairs with lavish-axi
+(our HTML-output preference) for the review board.
+
+## Full repo list (all ≥100★, sorted by stars)
+
+| Repo | ★ | What it is |
+|---|---|---|
+| firstmate | 9391 | Talk to one agent. Ship with a crew. (captain distro) |
+| no-mistakes | 9360 | git push no-mistakes (push guardrail) |
+| lavish-axi | 4721 | HTML is the new markdown; editor for HTML artifacts |
+| gnhf | 4344 | "good night, have fun" (bedtime agent ritual) |
+| axi | 2348 | Agent eXperience Interface: 10 agent-ergonomic principles |
+| treehouse | 1990 | Manage worktrees without managing worktrees |
+| backpass | 1552 | "You don't write AGENTS.md. You train it with gradient descent." |
+| dotfiles | 712 | Kun's dotfiles for agentic engineering |
+| vision | 530 | Mine repo history → draft vision, stress-test, review board |
+| kun | 527 | Think and build like a principal engineer |
+| chrome-devtools-axi | 466 | Agent-ergonomic browser automation |
+| autopreso | 459 | Realtime speech to presentation |
+| gsh | 405 | Battery-included POSIX-compatible generative shell |
+| runner-up | 389 | GitHub Actions runners on your own machines (kill cloud CI bill) |
+| gh-axi | 384 | GitHub CLI for agents (AXI) |
+| baby-menu | 255 | Menu bar app that can become anything |
+| compact-adviser | 236 | "/compact to save tokens" adviser |
+| whathappened | 229 | Adaptive X-only briefing of what happened + opinion + debates |
+| headless | 219 | Set up a headless Mac/Linux/Windows machine over SSH |
+| grok-ship | 214 | Turn Grok Bot into a software factory |
+| quota-axi | 185 | Agents see your LLM subscription quota windows |
+| TerminalOne | 110 | Cross-platform smooth terminal emulator + multiplexer |
+
+(Plus smaller repos: homebrew-tap, pi-launcher, eddies-wallet, nanoness,
+contribution-media-check, gh-axi-adhoc-sandbox, infinitary-evidence-test-public.)
+
+## Did I list all the nice repos?
+
+Yes — the list above covers every repo with ≥100 stars. The smaller ones
+(<100★) are niche/tooling and not "nice" in the sense you mean. The headline
+repos for our stack: firstmate (captain), axi (tool principles), vision
+(VISION drafting), grok-ship (factory pattern), no-mistakes (push guardrail),
+treehouse (worktrees), lavish-axi (HTML review), runner-up (self-hosted CI),
+backpass (AGENTS.md training), quota-axi (quota windows).
