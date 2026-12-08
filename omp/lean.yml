@@ -1,0 +1,25 @@
+browser:
+  enabled: false
+debug:
+  enabled: false
+astEdit:
+  enabled: false
+lsp:
+  enabled: false
+eval:
+  py: false
+  js: false
+find:
+  enabled: "off"
+checkpoint:
+  enabled: false
+computer:
+  enabled: false
+generate_image:
+  enabled: false
+security:
+  enabled: false
+composer:
+  predictions: false
+recap:
+  enabled: false

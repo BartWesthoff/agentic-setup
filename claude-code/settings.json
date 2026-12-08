@@ -1,0 +1,10 @@
+{
+  "model": "opus",
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "theme": "auto"
+}

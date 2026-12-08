@@ -1,0 +1,15 @@
+{
+  "plugins": {
+    "@dietrichgebert/ponytail": {
+      "version": "5.3.3",
+      "enabledFeatures": null,
+      "enabled": true
+    },
+    "caveman": {
+      "version": "4.2.0",
+      "enabledFeatures": null,
+      "enabled": false
+    }
+  },
+  "settings": {}
+}

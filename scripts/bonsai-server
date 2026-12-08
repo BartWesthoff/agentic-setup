@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+# bonsai-server — run the local Ternary Bonsai 2.5 27B NInfer server.
+set -uo pipefail
+
+IMAGE="${BONSAI_IMAGE:-ghcr.io/iamwavecut/ninfer-all:cuda13.4}"
+NAME="bonsai-server"
+PORT="${BONSAI_PORT:-8080}"
+MODEL_DIR="${BONSAI_MODEL_DIR:-$HOME/ninfer/models}"
+MODEL_FILE="Ternary-Bonsai-2.5-27B-PTQ1_0-ninfer-v3.ninfer"
+PROFILE_DIR="${BONSAI_PROFILE_DIR:-$HOME/ninfer/profiles}"
+USE_PROFILE=1
+PROFILE_FILE="${BONSAI_PROFILE_FILE:-ptq-async.json}"
+CTX="${BONSAI_CONTEXT:-131072}"
+KV="${BONSAI_KV:-rk4v4-e8}"
+SPEC=(--spec mtp --draft-tokens 4)
+ACTION="start"
+EXTRA=()
+
+usage() {
+  cat <<EOF
+usage: bonsai-server [--start|--ensure|--stop|--status|--logs]
+                     [--128k|--94k|--context N] [--kv DTYPE] [--drafts N]
+                     [--adaptive] [--no-drafter] [--no-profile] [--profile FILE]
+                     [-- extra serve args]
+
+  --start       stop any running NInfer container, then start (default)
+  --ensure      reuse a healthy server, otherwise start
+  --stop        stop the server
+  --status      show state and the model id
+  --logs        show the last 80 log lines
+  --128k        131,072-token window (default)
+  --94k         96,256-token window
+  --context N   any window
+  --kv DTYPE    KV format (default rk4v4-e8)
+  --drafts N    MTP drafts per round (default 4)
+  --adaptive    pick each round's draft width from measured survival
+  --no-drafter  start without MTP
+  --no-profile  use the built-in device profile instead of the calibrated PTQ route
+  --profile F   device profile file in ~/ninfer/profiles (default ptq-async.json)
+EOF
+}
+
+stop_server() {
+  docker rm -f "$NAME" >/dev/null 2>&1 || true
+  local ids
+  ids="$(docker ps -aq --filter "ancestor=$IMAGE" 2>/dev/null)"
+  [ -n "$ids" ] && docker rm -f $ids >/dev/null 2>&1
+  return 0
+}
+
+healthy() {
+  docker ps --filter "name=^/${NAME}$" --format '{{.Names}}' 2>/dev/null | grep -qx "$NAME" &&
+    curl -fsS "http://127.0.0.1:$PORT/v1/models" >/dev/null 2>&1
+}
+
+start_server() {
+  if [ ! -f "$MODEL_DIR/$MODEL_FILE" ]; then
+    echo "bonsai-server: missing $MODEL_DIR/$MODEL_FILE" >&2
+    return 1
+  fi
+  local -a profile_env=(-e NINFER_DEVICE_PROFILES=)
+  if (( USE_PROFILE )) && [ -f "$PROFILE_DIR/$PROFILE_FILE" ]; then
+    profile_env=(-e NINFER_DEVICE_PROFILES=/profiles/$PROFILE_FILE)
+  fi
+  stop_server
+  if ! docker run -d --name "$NAME" --gpus all -p "$PORT:8080" --ulimit memlock=-1 \
+    -v "$MODEL_DIR:/models" -v ninfer-cache:/cache \
+    -v "$PROFILE_DIR:/profiles:ro" \
+    "${profile_env[@]}" \
+    -e NINFER_CUDA_SYNC="${BONSAI_CUDA_SYNC:-auto}" \
+    "$IMAGE" serve "/models/$MODEL_FILE" \
+    --model-id bonsai2.5-27b \
+    --max-context "$CTX" --kv-capacity "$CTX" \
+    --kv-dtype "$KV" --gdn-state-fp16 --prefill-chunk 512 \
+    "${SPEC[@]}" --host 0.0.0.0 "${EXTRA[@]}" >/dev/null; then
+    echo "bonsai-server: docker run failed" >&2
+    return 1
+  fi
+  local _
+  for _ in $(seq 1 90); do
+    if [ "$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null)" != "true" ]; then
+      echo "bonsai-server: container exited" >&2
+      docker logs --tail 40 "$NAME" >&2
+      return 1
+    fi
+    if curl -fsS "http://127.0.0.1:$PORT/v1/models" >/dev/null 2>&1; then
+      echo "bonsai-server ready: http://127.0.0.1:$PORT/v1"
+      echo "  model bonsai2.5-27b · ${CTX} tokens · ${KV} · ${SPEC[*]:-no drafter}"
+      return 0
+    fi
+    sleep 2
+  done
+  echo "bonsai-server: timed out waiting for the server" >&2
+  docker logs --tail 40 "$NAME" >&2
+  return 1
+}
+
+while (($#)); do
+  case "$1" in
+    --start | start) ACTION="start" ;;
+    --ensure | ensure) ACTION="ensure" ;;
+    --stop | stop) ACTION="stop" ;;
+    --status | status) ACTION="status" ;;
+    --logs | logs) ACTION="logs" ;;
+    --128k) CTX=131072 ;;
+    --94k) CTX=96256 ;;
+    --context) shift; CTX="${1:?--context needs a value}" ;;
+    --context=*) CTX="${1#*=}" ;;
+    --kv) shift; KV="${1:?--kv needs a value}" ;;
+    --kv=*) KV="${1#*=}" ;;
+    --drafts) shift; SPEC=(--spec mtp --draft-tokens "${1:?--drafts needs a value}") ;;
+    --drafts=*) SPEC=(--spec mtp --draft-tokens "${1#*=}") ;;
+    --adaptive) SPEC+=(--adaptive-mtp) ;;
+    --no-drafter) SPEC=() ;;
+    --no-profile) USE_PROFILE=0 ;;
+    --profile) shift; PROFILE_FILE="${1:?--profile needs a file}" ;;
+    --profile=*) PROFILE_FILE="${1#*=}" ;;
+    -h | --help) usage; exit 0 ;;
+    --) shift; EXTRA=("$@"); break ;;
+    *) echo "bonsai-server: unknown option $1" >&2; usage >&2; exit 2 ;;
+  esac
+  shift
+done
+
+case "$ACTION" in
+  start) start_server ;;
+  ensure)
+    if healthy; then
+      echo "bonsai-server already running: http://127.0.0.1:$PORT/v1"
+    else
+      start_server
+    fi
+    ;;
+  stop) stop_server; echo "bonsai-server stopped" ;;
+  status)
+    if healthy; then
+      echo "bonsai-server: running on http://127.0.0.1:$PORT/v1"
+      curl -fsS "http://127.0.0.1:$PORT/v1/models" | jq -r '.data[].id' 2>/dev/null | sed 's/^/  model: /'
+      nvidia-smi --query-gpu=memory.used,memory.free,temperature.gpu --format=csv,noheader | sed 's/^/  gpu: /'
+    else
+      echo "bonsai-server: stopped"
+    fi
+    ;;
+  logs) docker logs --tail 80 "$NAME" 2>&1 ;;
+esac

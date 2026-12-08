@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "marketplaces": [
+    {
+      "name": "ponytail",
+      "sourceType": "github",
+      "sourceUri": "DietrichGebert/ponytail",
+      "catalogPath": "/home/void/.omp/plugins/cache/marketplaces/ponytail/marketplace.json",
+      "addedAt": "2026-11-29T10:51:40.261Z",
+      "updatedAt": "2026-12-08T10:15:35.312Z"
+    }
+  ]
+}
