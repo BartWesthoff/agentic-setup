@@ -4,8 +4,7 @@ Applies to omp and Claude Code, on this PC and macOS. If a request does not name
 
 ## Writing and output style
 
-- Explain things in ASD-STE100 (Simplified Technical English, the aerospace controlled-language spec) when clarity matters. The full ruleset is too strict; use a subset, roughly "80% of the way to ASD-STE100": short sentences, plain vocabulary, one idea per sentence, no idioms, active voice, no ambiguity.
-- Prefer diagrams over prose when the structure is the point.
+- Talk in ASD-STE100 (Simplified Technical English) as the default structured style, always. Use a subset (~80% of the spec): short sentences, plain vocabulary, one idea per sentence, no idioms, active voice, no ambiguity. This mainlines how we talk; do not revert to unstructured prose.
 - Prefer interactive HTML webpages for rich output (animations, visuals, artifacts).
 - Explainer videos are the most bullish output format: bespoke, 3b1b-style, with narration (ElevenLabs API key or free/local alternatives).
 
