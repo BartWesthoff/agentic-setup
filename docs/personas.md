@@ -55,3 +55,30 @@ The 10 skills (for the UI persona, reference only — install 2–3, not all):
 - **Impeccable** (impeccable.style) — review visual hierarchy/typography/spacing/component consistency (matches Voxyz_ai's `$impeccable` skill).
 
 These are references for the UI persona profile, not installed. Install 2–3, not all 10.
+
+## UI persona — unslopping a vibecoded website (koppkev)
+
+koppkev (2122633959888851130, Nov 17): "Unslopping a vibecoded website" → https://details.so/mcp
+
+**Details.so MCP** — a Design MCP server / "Inspo Vault MCP" for AI. It's a reference source for unslopping a vibecoded website (the UI persona's job). Add as a UI persona reference when building the profile.
+
+## The 10 anti-slop skills — marked for later decision
+
+All 10 BenjaminUIX skills are marked here so you can decide later which to install (install 2–3, not all 10). Status: **not installed, reference only.**
+
+| # | Skill | Source | Status |
+|---|---|---|---|
+| 1 | Anti UI Slop | uizze.com | marked, not installed |
+| 2 | Impeccable | impeccable.style | marked, not installed |
+| 3 | Taste Skill | github.com/Leonxlnx/taste-skill | marked, not installed |
+| 4 | Emil Design Engineering | github.com/emilkowalski/skills | marked, not installed (in ui-skills.md) |
+| 5 | Vercel Web Design Guidelines | github.com/vercel-labs/agent-skills | marked, not installed |
+| 6 | Frontend Design (Anthropic) | github.com/anthropics/skills | marked, not installed |
+| 7 | Hallmark | github.com/Nutlope/hallmark | marked, not installed |
+| 8 | Make Interfaces Feel Better | github.com/jakubkrehel/make-interfaces-feel-better | marked, not installed |
+| 9 | UI UX Pro Max | github.com/nextlevelbuilder/ui-ux-pro-max-skill | marked, not installed |
+| 10 | Stageshow (Benji Taylor) | github.com/benjitaylor/skills | marked, not installed |
+
+Plus: **Details.so MCP** (details.so/mcp) — unslopping reference for the UI persona.
+
+All are references for the UI persona profile. Decide later which 2–3 to install.
