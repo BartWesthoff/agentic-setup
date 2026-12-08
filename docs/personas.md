@@ -82,3 +82,16 @@ All 10 BenjaminUIX skills are marked here so you can decide later which to insta
 Plus: **Details.so MCP** (details.so/mcp) — unslopping reference for the UI persona.
 
 All are references for the UI persona profile. Decide later which 2–3 to install.
+
+## Hook performance optimization (dreamyskyline)
+
+dreamyskyline (2128539761963098374, Dec 03): "Save ~250ms on every Claude Code bash call by putting your Python hooks in one C binary. 251ms -> 4ms (Linux), 2ms (Mac), same safety checks."
+
+Four fixes, zero safety cut:
+
+1. **Replace Python PreToolUse/PostToolUse hooks with one compiled C binary** — 251ms -> 4ms on Linux, 2.3ms on Mac. Same safety checks. (docs: code.claude.com/docs/en/hooks)
+2. **Split session-start checks onto a tiny cache, skip vault hints in worker lanes** — 5.3s -> 220ms.
+3. **Swap full SQLite backups for VACUUM INTO + zstd under a memory cap, gate parallel builds on /proc/pressure/cpu (PSI > 40%)** — sqlite.org/lang_vacuum.html, docs.kernel.org/accounting/psi.html.
+4. **Strip boilerplate from subagent worktree CLAUDE.md files** — 15.7 KB -> 195 B.
+
+**Relevance to our setup:** Our hooks are Python/shell scripts (`rename-on-clear.sh`, `extract-facts-on-clear.sh`, `propose-facts-on-start.sh`, `set-custom-title.sh`, `find-convo.sh` — ~14 KB total). dreamyskyline's C-binary approach would cut hook latency from ~250ms to ~4ms per bash call. Worth considering when optimizing hook performance, but it's a bigger refactor (compile a C binary, rewrite hooks). Reference for later optimization, not applied now.
