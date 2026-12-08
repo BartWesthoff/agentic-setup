@@ -91,3 +91,14 @@ Four fixes, zero safety cut:
 3. **Swap full SQLite backups for VACUUM INTO + zstd under a memory cap, gate parallel builds on /proc/pressure/cpu (PSI > 40%)** — sqlite.org/lang_vacuum.html, docs.kernel.org/accounting/psi.html.
 4. **Strip boilerplate from subagent worktree CLAUDE.md files** — 15.7 KB -> 195 B.
 
+## Persona AXI tools (community AXIs)
+
+Agent-ergonomic CLI tools that fit specific personas. Install per persona profile, not the general config. Each wraps a real tool and returns token-efficient, pre-aggregated output.
+
+- **reactive-axi** - click any element in a live React/Vue/Svelte dev server and resolve it to the exact source file and line. Fits UI/craft (trace UI to source) and bug hunter.
+- **npm-axi** - search and inspect npm packages: versions, dependencies, download counts, release age. Fits bug hunter (dependency and supply-chain issues).
+- **specops** - spec-driven development for agents. (The catalog name is `specops`, not `specops-axi`.) Fits reviewer/captain.
+- **pg-axi** - PostgreSQL: discover, inspect, query, back up, restore. Yes, it is PostgreSQL. Fits architecture/reviewer and bug hunter (DB state).
+
+These are references for the persona profiles. Install the ones a persona needs.
+

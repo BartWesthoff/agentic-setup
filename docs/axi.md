@@ -55,6 +55,14 @@ dynamodb-axi.
 
 ## Status
 
-Reference. Not installed. The 10 principles are the rubric for building our
-tools/skills; gh-axi/chrome-devtools-axi/lavish-axi are candidate tools for the
-factory and harnesses.
+- **gh-axi: INSTALLED** (2026-12-08) for omp + Claude Code.
+  - CLI: `npm install -g gh-axi` (symlinked into `~/.local/bin` so it is on PATH).
+  - Claude Code skill: `npx skills add kunchenguid/gh-axi --skill gh-axi -g`.
+  - Ambient session hook: `gh-axi setup hooks` (SessionStart in `~/.claude/settings.json`). Restart Claude Code to pick it up.
+  - Usage note added to `AGENTS.md`.
+- chrome-devtools-axi, lavish-axi, quota-axi: not installed (candidates).
+- The 10 principles stay the rubric for building our tools/skills.
+
+## Building your own AXI - axi-axi
+
+`axi-axi` (kunchenguid) is the meta-tool: it scaffolds a new AXI for your own use case and runs compliance checks against the 10 principles. Use it when you build a CLI tool or skill for this stack, so the tool is agent-ergonomic from the start. Install it with the skills CLI like the other AXIs; see the kunchenguid/axi catalog for the exact source.

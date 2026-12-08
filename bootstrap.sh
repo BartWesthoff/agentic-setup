@@ -35,6 +35,16 @@ else
   echo "[gh] already installed"
 fi
 
+# --- gh-axi (agent-ergonomic GitHub CLI; used by omp + Claude Code) ---
+if ! command -v gh-axi >/dev/null 2>&1; then
+  echo "[gh-axi] installing"
+  npm install -g gh-axi || echo "  [warn] npm install gh-axi failed"
+  npx -y skills add kunchenguid/gh-axi --skill gh-axi -g || echo "  [warn] gh-axi skill install failed"
+  gh-axi setup hooks || echo "  [warn] gh-axi hook setup failed"
+else
+  echo "[gh-axi] already installed"
+fi
+
 # --- omp ---
 if ! command -v omp >/dev/null 2>&1; then
   echo "[omp] installing omp"
