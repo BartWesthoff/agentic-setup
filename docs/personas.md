@@ -31,3 +31,27 @@ The point: don't give the smartest model vague intern-level tasks. Give it preci
 - **Orwell writing rules (1946)** — paste into global CLAUDE.md/AGENTS.md: never use a long word where a short one will do; cut a word if possible; never use a metaphor/simile/figure of speech you're used to seeing in print; etc. Governs prose (docs, PR text, messages), never code/technical terms. → **writing persona** (this is the "don't sound like AI" fix — give it a writing system, not word bans).
 
 These belong in the persona profiles (UI/craft, review, architecture/reviewer, writing), not the general config.
+
+## UI persona — skill references (BenjaminUIX)
+
+BenjaminUIX (2122286309855338953, Nov 16): "10 skills that kill AI slop. Install 2 or 3, not all 10."
+
+The 10 skills (for the UI persona, reference only — install 2–3, not all):
+
+1. **Anti UI Slop** — http://uizze.com
+2. **Impeccable** — http://impeccable.style
+3. **Taste Skill** — github.com/Leonxlnx/taste-skill
+4. **Emil Design Engineering** — github.com/emilkowalski/skills (already in ui-skills.md)
+5. **Vercel Web Design Guidelines** — github.com/vercel-labs/agent-skills
+6. **Frontend Design (Anthropic)** — github.com/anthropics/skills
+7. **Hallmark** — github.com/Nutlope/hallmark
+8. **Make Interfaces Feel Better** — github.com/jakubkrehel/make-interfaces-feel-better
+9. **UI UX Pro Max** — github.com/nextlevelbuilder/ui-ux-pro-max-skill
+10. **Stageshow (Benji Taylor)** — github.com/benjitaylor/skills
+
+**My pick for the UI persona (install 2–3):**
+- **Emil Design Engineering** (emilkowalski/skills) — the philosophy/base skill (already documented in ui-skills.md). Best foundation.
+- **UI UX Pro Max** (nextlevelbuilder/ui-ux-pro-max-skill) — 98K★, MIT; returns a full design system (colors with hex, fonts, pre-delivery checklist: no emoji icons, cursor-pointer, hover transitions 150–300ms, 4.5:1 contrast). Complements Emil.
+- **Impeccable** (impeccable.style) — review visual hierarchy/typography/spacing/component consistency (matches Voxyz_ai's `$impeccable` skill).
+
+These are references for the UI persona profile, not installed. Install 2–3, not all 10.
