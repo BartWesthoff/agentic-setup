@@ -165,3 +165,18 @@ repos for our stack: firstmate (captain), axi (tool principles), vision
 (VISION drafting), grok-ship (factory pattern), no-mistakes (push guardrail),
 treehouse (worktrees), lavish-axi (HTML review), runner-up (self-hosted CI),
 backpass (AGENTS.md training), quota-axi (quota windows).
+
+## File-length cap (2118411953958010957, Nov 05 2026)
+
+"before writing a lot of code with agents, first ask your agent to create a
+lint rule that caps how many lines a single code file can have. i typically
+go with 1000. this is the easiest win that has a lasting impact on the health
+of your codebase. and do it as early as possible in your project, because
+unwinding it is costly later on."
+
+Lesson: cap file length early (lint rule, ~1000 lines). Files get long and
+non-modular when agents write a lot of code. This is the easiest win with a
+lasting impact. Do it as early as possible; unwinding is costly later.
+
+Applied to: AGENTS.md (system prompt) + CLAUDE.md — both get a line about
+modular files and a ~1000-line cap.
