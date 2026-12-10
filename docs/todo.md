@@ -157,6 +157,25 @@ cross-cutting overlap notes are per item.
 tweet text [photo/video only]. Our reference machine for relevance checks:
 RTX 5070 12 GB, Basalt engine, Qwen4-35B-A3B local (see README).
 
+**Team hardware & bench protocol (2026-12-10, answers to open questions):**
+
+- Personal PC: RTX 5070 12 GB (Basalt, Qwen4-35B-A3B).
+- Working machine: 2× RTX 3090 + 1× RTX 4090 — I5 (q4x dual-3090), I9/I7 (Strata 3090 batching
+  1,072 tok/s @2×3090), I8 (NInfer 4090) are directly testable here. Note q4x expert-split
+  uses both 3090s for one stream; Strata batching/replicas may suit 4-stream protocol better.
+- Test machine: RTX 3070 (8 GB) + AMD CPU — low-VRAM entries only: Strata 8–12 GB sm_86 setups
+  (I9), GSQ IQ2/IQ3 small quants (I14/I15 quality curve). AMD RAM bandwidth is the ceiling
+  input for I2 skill calc here.
+- Benchmark protocol: **4 concurrent streams, 256K context.** Most tweet numbers are
+  single-stream / short-context — NOT directly comparable. Re-measure candidates under
+  4×256K protocol; report aggregate tok/s, per-stream tok/s, and TTFT/prefill at 256K.
+  Closest existing protocol-shaped numbers: Strata batching (I9), q4x replicas mode (I5).
+- Macs: team develops on M5 Air; personal M5 Pro. I10 uzu (macOS 27, M5 Max bench) needs
+  re-measure on M5 Air; I12 Merc memory-cap mode relevant to Air RAM tiers. I17 Neuralithic
+  ASR was measured on M5 Pro = exact personal hardware — directly replicable.
+- Speech work is planned: I17/I18 are active items, not watchlist. Trial both on M5 Pro,
+  same audio set, compare ×realtime + WER.
+
 ### Apples-to-apples: Qwen4-35B-A3B single-stream decode (main comparable group)
 
 | Setup | Hardware | Decode tok/s | Prefill tok/s | Context | Notes |
@@ -319,10 +338,13 @@ Never compare a batch/edit-peak number against a single-stream prose number.
 - Speeds: **660× realtime** vs I17's 397× on M5 Pro — different/unknown hardware, do not rank directly. [ ] get chip + mode before comparing.
 - Decide: same niche as I17; pick one to trial only if ASR work appears.
 
-### Priority order for team (RTX 5070 12 GB reference)
+### Priority order for team (protocol: 4 streams @ 256K unless noted)
 
-1. **I2 skill** — adopt hill-climb method now; ceiling calc for Basalt on 5070.
-2. **I6 fawnunwrap replicate** — same VRAM class: NVFP4 + DFlash2, target ≥327 tok/s sustained, measure context-flatness like I8.
-3. **I16 temperature A/B** — zero-cost sampling experiment.
-4. **I4 selzer thread check** — verify 1,083 tok/s method; if Basalt-based, steal the levers.
-5. Watchlist: I9/I7 (3090 fleet only), I3 (12 GB offload pattern), I10/I12 (Mac fleet), I14/I15 (quant quality, need 16 GB/name details), I13 (512 GB RAM — no), I17/I18 (ASR only if needed).
+1. **I2 skill first, all machines** — ceiling calc per machine (5070 / 2×3090+4090 / 3070+AMD / M5 Air / M5 Pro) before any engine trial. Baseline ledger under team protocol.
+2. **Working machine (2×3090 + 4090): I9 Strata vs I5 q4x bake-off at 4×256K** — Strata batching/replicas vs q4x expert-split vs q4x replicas; I8 NInfer+DFlash2 on the 4090 as reference. Report aggregate + per-stream tok/s + 256K TTFT.
+3. **Personal 5070: I6 replicate** — NVFP4 + DFlash2, target ≥327 tok/s sustained single-stream, then re-measure at 4×256K (12 GB will bind: KV quant needed).
+4. **I16 temperature A/B** — zero-cost, run inside Basalt sampling on 5070 and 3090s.
+5. **Macs: I17/I18 ASR trial on M5 Pro** (speech planned) — same audio set, ×realtime + WER; then I10 uzu spot-check on M5 Air (macOS 27 gate), I12 Merc only if Air RAM cap bites at long context.
+6. **Test machine 3070+AMD: I9 low-VRAM Strata setups + I14/I15 small quants** — validate GSQ IQ2/IQ3 quality-per-GB curve on real work.
+7. **I4 selzer thread check** — verify 1,083 tok/s method; deprioritised: 5090 ≠ any team card, only levers transfer.
+8. Watchlist: I3 (Arc/Vulkan prototype, pattern only), I13 (512 GB RAM — no), I1 (folded into I10).
