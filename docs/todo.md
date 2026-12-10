@@ -148,3 +148,181 @@ cross-cutting overlap notes are per item.
 3. T4 untangle only as bounded pilot on one messy repo.
 4. T7 code-mode only after MCP inventory proves token cost.
 5. T6 ty only if Python repos in fleet. T2 ConvertX standalone infra, unrelated to agentic setup.
+
+---
+
+## Inference speed optimisation — tweets added 2026-12-10
+
+18 tweets, grouped. Hardware + speeds stated per tweet; missing = not in
+tweet text [photo/video only]. Our reference machine for relevance checks:
+RTX 5070 12 GB, Basalt engine, Qwen4-35B-A3B local (see README).
+
+### Apples-to-apples: Qwen4-35B-A3B single-stream decode (main comparable group)
+
+| Setup | Hardware | Decode tok/s | Prefill tok/s | Context | Notes |
+|---|---|---|---|---|---|
+| Basalt + lossless speculative (selzer25) | 1× RTX 5090 (32 GB) | 1,083 claimed, 1 user | — | — | 198 → 1,083 (5.46×) over 24 versions. Method/thread unverified; independent 5090 dataset max single-stream was 538 tok/s (2026-12-07). Treat as unverified outlier until method checked |
+| Strata fork, GSQ-RCO (alesha-pro) | 1× RTX 3090 (24 GB) | 265–1,039 solo (workload-dependent) | 5,057 (pp8192, UD-IQ4_XS) | 256K int8 KV | 1,004–1,039 on code edits; low end on prose. Draft acceptance drives number |
+| q4x (lxe) | 2× RTX 3090 (x16 + x4, no NVLink) | 323–352 live code; 855 edit peak | — | 1M | Tweet: flat 286–346 @1M. Checkpoint 24.5 GB, 5.2 bpw, 95.9% top-1 vs BF16 |
+| NInfer + DFlash2 + quant KV (crazyMLguy) | 1× RTX 4090 (24 GB) | 378 short prompt; 364 @32K; 363 @128K | 6,262 (unit truncated in tweet) | 128K tested | Most credible flat-curve number: decode barely drops with context |
+| NVFP4 + DFlash2 (fawnunwrap) | RTX 5070 Ti mobile 12 GB + Core Ultra 9 285H, 32 GB RAM | 327 sustained, 378 peak | — | 512K window | **Closest to our 12 GB class.** Stock NVFP4 weights |
+| uzu specdec (trymirai/norpadon) | Apple M5 Max 128 GB | 236 | 5,525 | 1,355-token fixed prompt bench | Mirai-M 4-bit, 31.9 GB, 19.83 GB RAM. vs Splash 211, llama.cpp 105 decode |
+| Merc, exact SSD-KV (ayaangazali) | Mac Studio M3 Ultra 96 GiB | 49.4 @400K; 27.8 @1M | TTFT 384 s @400K, 1,729 s @1M | 1M | Not a speed play — memory-cap play (see I17) |
+
+Confounds everywhere: speculative acceptance (code/edits ≫ prose), batch vs
+single-stream, context length, quant bpw, structured-output constraints.
+Never compare a batch/edit-peak number against a single-stream prose number.
+
+### Group A — NVIDIA single-GPU Qwen4-35B-A3B speed
+
+#### I1. https://x.com/trymirai/status/2126433272016273559 — TryMirai (@trymirai)
+
+- Tweet: "We combined Apple's Neural Engine (ANE) and GPU within uzu and achieved up to 3.1× faster prompt processing"
+- Hardware: Apple Silicon (ANE + GPU), engine **uzu** (https://github.com/trymirai/uzu). No chip in tweet.
+- Speeds: 3.1× prompt processing (prefill). Absolute numbers from their model page (M5 Max 128 GB, Qwen4-35B-A3B Mirai-M 4-bit): **prefill 5,525 tok/s, decode 236 tok/s speculative, 19.83 GB RAM**.
+- Technique: ANE+GPU co-execution in uzu; Mirai quantization format designed for decode speed.
+- Decide: only relevant if team runs Macs. macOS 27 required.
+
+#### I2. https://x.com/0xSero/status/2128136519353311279 — 0xSero (@0xSero)
+
+- Tweet: "Over 100 people have reported 30%–500% throughput improvement in 1 prompt with this skill" — workflow: check effective memory bandwidth, KV cache size, active params, theoretical limit vs current speed.
+- Hardware: none (skill, hardware-agnostic).
+- Speeds: claimed range 30%–500% (1.3×–6×). Skill repo https://github.com/sybil-solutions/inference-optimisation-skill (~3.3k stars) documents measured hill-climbs: e.g. Intel Arc B390 laptop Ornith-35B-A3B EXL3 decode 43.6 → 53 tok/s solo, prefill 256K 297 → 628 tok/s; RTX 3090 Qwen3.6-35B-A3B EXL3 3bpw + MTP 251.7 prose / 357.9 code tok/s solo.
+- Technique: agent skill — compute theoretical ceiling first (bytes/token ÷ bandwidth), change one lever at a time, interleaved controls, ledger incl. failures, long-context needle gate before accepting.
+- Decide: **adopt as standard method for our Basalt hill-climb on RTX 5070.** Cheap, no code change. Action: [ ] install skill, run ceiling calc for current Basalt Qwen4 setup, log baseline.
+
+#### I3. https://x.com/swarogan/status/2128843915478327499 — swarogan (@swarogan)
+
+- Tweet: experimental llama.cpp mod "MoE Expert Correction" — GPU stores all MoE experts at 2-bit, CPU corrects top experts.
+- Hardware: **Intel Arc B580 12 GB, Intel i7-10700K, 32 GB DDR4, Windows 11** (repo: https://github.com/USMorgan14/moe-expert-correction). Model Qwen3.5-35B-A3B (not Qwen4).
+- Speeds: stock Q4_K_M llama.cpp CPU-offload **29 tok/s** → 2-bit-only 76 tok/s → **60 tok/s with top-3 experts CPU-corrected at 4-bit** (~2× stock, near-4bit quality: KL 0.020, 94.8% same next token; MMLU-Pro 75.9 vs 78.1 for 4-bit). ~46 tok/s after 18K prompt.
+- Technique: dual-quant experts; CPU recomputes top-3 router-weighted experts at 4-bit in GPU shadow time via shared memory, 25 ms deadline fallback to 2-bit result.
+- Decide: Vulkan/Windows prototype, single-PC measured. Relevant pattern for 12 GB cards where full 4-bit doesn't fit; our Basalt 12 GB path may not need offload. Watchlist.
+
+#### I4. https://x.com/selzer25/status/2129309824831684940 — Max (@selzer25)
+
+- Tweet: "We made Qwen 4 35B run at 1,083 tok/s on a single RTX 5090… Day one: 198 tok/s. 24 versions later: 1,083 tok/s end-to-end for one user, 5.46x faster. It's a 35B MoE (3B active per token), and lossless speculative decoding keeps full-model quality."
+- Hardware: 1× RTX 5090 (32 GB). Engine not named in tweet text.
+- Speeds: 198 → **1,083 tok/s** end-to-end, single user.
+- Caveat: independent RTX 5090 recipe dataset (raytone-lab, 2026-12-07) lists fastest measured single-device single-stream at 538 tok/s; a separate Basalt result past 1,000 tok/s (Saylek, 2026-12-05) is **64 concurrent requests aggregate** (1,181–1,323 tok/s total, DFlash 2), not single-stream. Selzer method (spec acceptance, workload, quant) needs thread/video check before trusting 1,083 as single-stream decode.
+- Decide: [ ] read full thread; if method is Basalt+DFlash2 structured/code workload, reclassify as edit-peak number, not prose decode.
+
+#### I5. https://x.com/lxe/status/2129475919295488052 — lxe (@lxe)
+
+- Tweet: "Tripled the decode performance with no quality degradation — Qwen4-35B-A3B at a flat, steady 286–346 tok/s on two RTX 3090s (x16 + x4) with 1M context" — https://github.com/lxe/q4x/releases/tag/v0.1.5
+- Hardware: 2× RTX 3090 asymmetric PCIe (x16 + PCIe 3.0 x4 PCH, no NVLink/P2P), 128 GB RAM target (64 GB with Q8_0 PLE variant).
+- Speeds: tweet 286–346 tok/s @1M context. Repo current (v0.2.3): 323–352 tok/s live code, 855 tok/s live-edit peak, 1,006–1,142 tok/s synthetic edits.
+- Technique: native Rust+CUDA engine; EXL3 Trellis 5.2 bpw experts (24.5 GB), PLE n-gram table in host RAM (lossless BF16 41 GB or Q8_0 21.8 GB), DFlash2 + suffix drafter, experts split across both GPUs (zero PCIe weight streaming), NVFP4 KV for 1M ctx. Quality: KL 0.0194, 95.9% top-1 vs BF16 (beats UD-Q6_K_XL at 30.5 GB). Note: authors archived GSQ-RCO quants after sampled-coding regressions — draft acceptance ≠ quality.
+- Decide: dual-3090 rig only; interesting architecture (host-RAM PLE) transferable conceptually. Watchlist unless team gets 2×3090.
+
+#### I6. https://x.com/fawnunwrap/status/2129946536142688380 — fawnunwrap (@fawnunwrap)
+
+- Tweet: "327 tok/s sustained on a 12 vram and 32 GB ram laptop, peaks of 378. Qwen4 35B, stock NVFP4 weights + DFlash 2, 512K window"
+- Hardware: **RTX 5070 Ti mobile (12 GB) + Intel Core Ultra 9 285H, 32 GB RAM** laptop.
+- Speeds: **327 tok/s sustained, 378 peak**, 512K context window.
+- Technique: stock NVFP4 weights + DFlash 2 speculative decoding (RadixArk).
+- Decide: **most directly comparable to our RTX 5070 12 GB setup** — same VRAM class (mobile Ti ≈ desktop 5070 tier). Action: [ ] replicate DFlash2+NVFP4 config on our 5070, measure sustained vs peak with same prompts at 128K/512K.
+
+#### I7. https://x.com/nawariokra/status/2130184534570455499 — nawariokra (@nawariokra)
+
+- Tweet: "Qwen4 35B A3B able to reach 1,000 tok/s on decode 5,000 tok/s prefill run on single RTX3090 !! … GSQ-RCO-IQ3_XXS all expert fit into single GPU. But honestly I have not try it yet and check about the accuracy."
+- Hardware: 1× RTX 3090 (24 GB).
+- Speeds: claimed **1,000 decode / 5,000 prefill tok/s**. Author explicitly unverified.
+- Source: same work as I15 (Alesha-pro Strata + GSQ-RCO). Repo measured range is workload-dependent: 265–1,004 tok/s solo.
+- Decide: treat 1,000 as edit/code-workload peak with high draft acceptance, not general decode. See I15.
+
+#### I8. https://x.com/crazyMLguy/status/2130169458576801961 — crazyMLguy (@crazyMLguy)
+
+- Tweet: "378 tokens/sec on a single RTX 4090 running Qwen4-35B-A3B locally. A community developer optimized Qwen4 using NInfer, DFlash2 speculative decoding and quantized KV cache."
+- Hardware: 1× RTX 4090 (24 GB).
+- Speeds: short prompt **378.3 tok/s**, 32K context **363.6**, 128K context **362.7**; prefill **6,262** (unit truncated in tweet text, presumably tok/s).
+- Technique: NInfer engine + DFlash2 spec + quantized KV.
+- Decide: credible flat curve (decode −4% from short→128K). Good reference target: our 5070 should be judged on context-flatness too, not just peak. Note NInfer is the engine the team just removed in `707e114` — different context (that was local Bonsai use).
+
+#### I9. https://x.com/TeksEdge/status/2130565614573879555 — TeksEdge (@TeksEdge)
+
+- Tweet: "Qwen4-35B at over 1,000 tps on a 1x RTX 3090" — developer Alesha-pro combined ISTA-DASLab GSQ-RCO quants with custom Strata fork optimized for Ampere.
+- Hardware: 1× RTX 3090; repo also 2× 3090 batching.
+- Speeds (repo https://github.com/alesha-pro/Strata): **1,039 tok/s solo** headline; **5,057 tok/s prefill** (pp8192, UD-IQ4_XS 19 GB); 1,072 tok/s 2×3090 batching; GSQ-RCO-IQ3_XXS (14.03 GB) solo range **265–1,004 tok/s**; 981 tok/s on JSON `write_file` edits. Full 256K int8 KV on 24 GB.
+- Technique: Ampere sm_86 custom CUDA kernels, native GSQ-RCO IQ2/IQ3 kernels, DFlash2 + suffix drafter, FP32 GDN state kept (quality), uncensored/control-vector defaults.
+- Decide: [ ] if a 3090 enters team fleet, this is the engine to trial. On our 5070 (sm_120) Strata sets arch via CMAKE_CUDA_ARCHITECTURES=120 — unproven path, test before trusting headline.
+
+### Group B — Apple Silicon
+
+#### I10. https://x.com/norpadon/status/2129345181849915623 — norpadon (@norpadon)
+
+- Tweet: "Our inference engine Uzu is now the fastest way to run Qwen4 35 A3B on a Mac. We beat Splash at decode speed, and beat Unsloth quantization frontier in terms of quality at a given level of memory consumption!" — https://github.com/trymirai/uzu, requires macOS 27.
+- Hardware: Apple M5 Max 128 GB (benchmark page; tweet itself gives no chip).
+- Speeds (fixed 1,355-token prompt, 2026-12-06, Qwen4-35B-A3B Mirai-M 4-bit 31.9 GB): **uzu decode 236 tok/s speculative** vs Splash 211, oMLX 171.5, Kapitsa 152.5, llama.cpp 104.9; **prefill 5,525 tok/s** vs llama.cpp 1,973; RAM 19.83 GB.
+- Decide: Mac-only (macOS 27). Relevant if team Macs appear; benchmark methodology (fixed prompt, specdec) is the part worth copying.
+
+#### I11. https://x.com/TheDavidTai/status/2129914269772677418 — TheDavidTai (@TheDavidTai)
+
+- Tweet: "Get ready to melt your M5s on the fastest Qwen 4 you've ever seen." (photo only, no numbers in text)
+- Hardware: Apple M5 (variant/feats in photo, not text-verified).
+- Speeds: not stated in tweet text. [ ] open photo / linked thread to extract numbers before comparing with I10.
+- Decide: hold as unverified Mac claim until numbers extracted.
+
+#### I12. https://x.com/ayaangazali/status/2130821040444236276 — ayaangazali (@ayaangazali)
+
+- Tweet: "I tried to run a 35B model on a 1M-token codebase on my Mac. It ran out of memory. So I built Merc: the AI's memory cache lives on the SSD, and only the pieces the model needs go to the GPU. Same output as stock MLX, token for token."
+- Hardware: benchmark on **Mac Studio M3 Ultra 96 GiB**, mlx 4-bit weights; repo https://github.com/ayaangazali/merc. Claim is capacity under memory cap, not raw speed.
+- Speeds: 400K context — Merc **49.4 tok/s** (28.4 GiB footprint) vs stock MLX 42.3 tok/s (46.4 GiB). Under 24 GiB cap (≈32 GB Mac): Merc **29.8 tok/s** vs stock 9.4 tok/s @400K. @1M: 27.8–28.9 tok/s, ~26–32 GiB. Cost: TTFT 384 s @400K, 1,729 s @1M (prefill not solved).
+- Technique: Qwen4 sparse-attention indexer picks 512 blocks×4 tokens/layer; full KV history on SSD, picked blocks paged into bounded GPU pool; PLE tables read from disk. Greedy output token-identical to stock MLX (verified 32K/128K/400K).
+- Decide: Mac + long-context-under-RAM-cap niche. For our GPU rigs, KV quant (I8/I6) solves same problem faster. Watchlist for Mac fleet.
+
+### Group C — Giant model, host-RAM streaming
+
+#### I13. https://x.com/nawariokra/status/2128655950303354913 — nawariokra (@nawariokra)
+
+- Tweet: "Now you can run full precision DeepSeek-v4.1-Flash on 24GB GPU RTX4090 — 78 tok/s decode, 600–700 tok/s prefill. Remember you must have GIGA butt RAM at least 512GB+ !!" — https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090
+- Hardware: **1× RTX 4090 24 GB active (22.7 GiB used) + AMD EPYC 9534 (1 socket) + 468.1 GiB resident RAM**, no swap. Model: DeepSeek-V4.1-Flash 748B, unmodified FP8+MXFP4 release weights (510.3 GB).
+- Speeds: decode **78.76 tok/s** (long filmed run, 6,862 tokens), end-to-end 74.91, TTFT 4.5 s; separate 18 short requests averaged 42.81 tok/s decode. Prefill: 127,993-token prompt TTFT 196.90 s ≈ **650 tok/s** (matches tweet's 600–700). Decode after that prefill: 59.69 tok/s.
+- Technique: Axel Engine streams most weights from host RAM, GPU holds hot fraction. Point of demo: full-precision giant on one GPU + big RAM.
+- Decide: hardware cost absurd for team (512 GB RAM). Value = existence proof + honest measurement protocol (they publish receipt, workload variance included). No action unless someone donates a 512 GB box.
+
+### Group D — Quantization quality (speed is secondary)
+
+#### I14. https://x.com/filicroval/status/2130370155309846889 — filicroval (@filicroval)
+
+- Tweet: "squeezed Qwen4-35B-A3B down to 13.21 GiB (5x smaller!) for 16GB GPUs and tested it straight against exact BF16 across 122k held-out tokens (full 248k vocab): 95.13% top-1 token agreement (99.74% top-5), 97.8% on tool [calling …]" (truncated)
+- Hardware: none stated; target 16 GB GPUs (fits our 12 GB? 13.21 GiB > 12 GB — no, needs 16 GB class).
+- Speeds: none in text. This is a quality-at-size result, not tok/s.
+- Decide: [ ] get repo/quant name from photo/thread; if reproducible, candidate for 16 GB cards. For our 12 GB 5070, 13.21 GiB doesn't fit — check if experts-only subset fits.
+
+#### I15. https://x.com/atasrb/status/2130955993618022826 — atasrb (@atasrb)
+
+- Tweet: "Qwen4-35B-A3B at 8 bits picks the same next token as the full model 93% of the time. At 2 bits it is 80%. I ran every unsloth file from 16 bits down to 1 on DGX Spark and compared each one with the BF16 file, token by token. The step to 8 bits already costs 7 points…" (truncated)
+- Hardware: **NVIDIA DGX Spark (GB10, unified memory)**.
+- Speeds: none in text — bitwidth↔agreement curve (16→1 bit vs BF16).
+- Decide: useful prior for quant choices: 8-bit already −7pts agreement, 2-bit −20pts. Pair with I14 (13.21 GiB ≈ ~3bpw effective claiming 95.13% top-1 — better than this curve suggests, different quant method). [ ] extract full curve from photo.
+
+#### I16. https://x.com/raspy135/status/2129447779777015836 — raspy135 (@raspy135)
+
+- Tweet (JP, translated): accidental tweak discovery — on Qwen4-35B-A3B, raising temperature to 0.9 only during thinking and lowering to 0.6 for output improved benchmarks to a degree that looks like a loop-modified model; NVFP4 + FP8 dense config beating official BF16 / FP8+BF16 [photo].
+- Hardware: not stated in text. Speeds: none — sampling change, quality/bench effect only.
+- Technique: phase-dependent temperature (high in reasoning, low in final answer).
+- Decide: cheapest experiment in this batch — try in Basalt sampling defaults and eval on our own reasoning tasks. Zero hardware cost. Action: [ ] A/B on team eval set.
+
+### Group E — Speech (ASR, not LLM tok/s)
+
+#### I17. https://x.com/Neuralithic/status/2130133357598065100 — Neuralithic (@Neuralithic)
+
+- Tweet: "Cohere released Transcribe 2.0 Nano today. Claude and I rewrote it from scratch in Metal, so it runs on a Mac's GPU with no PyTorch or Core ML. On an M5 Pro: 397x real time, 1.77% WER (same as Cohere's own code), 5.9x faster than their PyTorch version."
+- Hardware: Apple M5 Pro. Metric: ×realtime audio throughput, WER — not comparable with LLM tok/s tables above.
+- Decide: only if team does speech-to-text on Mac. Note I18 claims 660× on unspecified Mac.
+
+#### I18. https://x.com/rachpradhan/status/2130697688937336915 — rachpradhan (@rachpradhan)
+
+- Tweet: "Introducing nanoattention v0.3.77: Cohere Transcribe 2.0 Nano at 660× real-time on one Mac. 25.7s of audio in 38.88 ms. Faster than cohere-metal in every mode. 56/56 exact NeMo parity. Native Zig + Metal on Apple Silicon. No Python, MLX, PyTorch or CUDA."
+- Hardware: "one Mac" (unspecified chip in text).
+- Speeds: **660× realtime** vs I17's 397× on M5 Pro — different/unknown hardware, do not rank directly. [ ] get chip + mode before comparing.
+- Decide: same niche as I17; pick one to trial only if ASR work appears.
+
+### Priority order for team (RTX 5070 12 GB reference)
+
+1. **I2 skill** — adopt hill-climb method now; ceiling calc for Basalt on 5070.
+2. **I6 fawnunwrap replicate** — same VRAM class: NVFP4 + DFlash2, target ≥327 tok/s sustained, measure context-flatness like I8.
+3. **I16 temperature A/B** — zero-cost sampling experiment.
+4. **I4 selzer thread check** — verify 1,083 tok/s method; if Basalt-based, steal the levers.
+5. Watchlist: I9/I7 (3090 fleet only), I3 (12 GB offload pattern), I10/I12 (Mac fleet), I14/I15 (quant quality, need 16 GB/name details), I13 (512 GB RAM — no), I17/I18 (ASR only if needed).
