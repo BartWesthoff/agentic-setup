@@ -2,12 +2,12 @@
 # basalt-server — run Qwen4-35B-A3B on the Basalt engine (used by `omp --basalt`, `--basalt-fast`, `--basalt-quality`).
 # Two profiles, each a config in $DATA_DIR: quality = the 3-bit pack (GSQ-RCO IQ3_XXS), fast = the 2.75-bit pack (IQ2_S);
 # both use the 7 Dec MTP drafter. `--quality` / `--fast` copy the profile to basalt_config.json; without one the last choice stays.
-# The 12 GB card holds one model at a time, so starting this stops the Bonsai server.
+# The 12 GB card holds one model at a time.
 set -uo pipefail
 
 IMAGE="${BASALT_IMAGE:-basalt:local}"   # built from ~/basalt-test/repo (CUDA_TAG=13.2.1, --network host)
 NAME="basalt"
-PORT="${BASALT_PORT:-8087}"             # 8080 is bonsai-server's
+PORT="${BASALT_PORT:-8087}"
 DATA_DIR="${BASALT_DATA_DIR:-$HOME/basalt-test/data}"   # basalt_config.json + engine logs
 MODEL_DIR="${BASALT_MODEL_DIR:-$HOME/models/basalt}"
 MODEL_FILE="${BASALT_MODEL_FILE:-}"   # empty: the pack named in basalt_config.json (checked at start)
@@ -21,7 +21,7 @@ usage: basalt-server [--quality|--fast] [--start|--ensure|--stop|--status|--logs
   --quality  use the quality profile: 3-bit pack (basalt_config.quality.json)
   --fast     use the fast profile: 2.75-bit pack, about 20% faster generation (basalt_config.fast.json)
              with --ensure a running server is reused only if it is on that profile
-  --start    stop any running Basalt or Bonsai server, then start (default)
+  --start    stop any running Basalt server, then start (default)
   --ensure   reuse a healthy server, otherwise start
   --stop     stop the server
   --status   show state, VRAM, expert cache
@@ -59,7 +59,6 @@ start_server() {
   [ -n "$mf" ] || mf=$(python3 -I -c 'import json,os,sys;print(os.path.basename(json.load(open(sys.argv[1]))["models"][0]["model"]))' "$DATA_DIR/basalt_config.json" 2>/dev/null)
   [ -n "$mf" ] && [ -f "$MODEL_DIR/$mf" ] || { echo "basalt-server: missing model pack $MODEL_DIR/$mf (named in $DATA_DIR/basalt_config.json)" >&2; return 1; }
   stop_server
-  bonsai-server --stop >/dev/null 2>&1 || true
   # The engine listens on the config's server.port (8080) inside the container; only localhost reaches it.
   if ! docker run -d --name "$NAME" --runtime=nvidia -e NVIDIA_VISIBLE_DEVICES=all --ulimit memlock=-1:-1 \
       -v "$DATA_DIR:/data" -v "$MODEL_DIR:/models:ro" -p "127.0.0.1:$PORT:8080" "$IMAGE" >/dev/null; then

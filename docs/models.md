@@ -15,13 +15,6 @@ Large artifacts are NOT in this repo. On a fresh PC, restore them in this order:
 - Weights: `~/models/basalt/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS.basalt` (quality) and the fast 2.75-bit IQ2_S pack, converted from the ISTA-DASLab Qwen4-35B-A3B GSQ-RCO GGUFs via `tools/convert/convert.py` (needs the local changes on fork main: MTP trunk trimming, BF16 attn_kv Q8_0 side quantization, IQ2/IQ3 down-row pairs).
 - Server: `scripts/basalt-server --quality|--fast` (port 8087), then `omp --basalt`.
 
-## 2. Bonsai engine (secondary)
-
-- Image: `ghcr.io/iamwavecut/ninfer-all:cuda13.4` (pull, no build).
-- Weights: `~/ninfer/models/Ternary-Bonsai-2.5-27B-PTQ1_0-ninfer-v3.ninfer`.
-- Server: `scripts/bonsai-server` (port 8080), then `omp --local`.
-
-## 3. Model sources (if weights are lost)
+## 2. Model sources (if weights are lost)
 
 - Qwen4-35B-A3B GSQ-RCO packs: ISTA-DASLab (HuggingFace), converted locally.
-- Bonsai 2.5 PTQ: Ternary (HuggingFace), NInfer format.

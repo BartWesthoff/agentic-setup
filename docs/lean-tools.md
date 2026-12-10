@@ -30,4 +30,4 @@ Schmid ("I deleted 90% of my harness", 2026-12-07) showed that with only the bas
 - **`edit` is the safe mutation path.** It anchors edits to a file snapshot and verifies the change. Bash `sed`/Python has no anchoring — a wrong line can be hit.
 - **Model strength matters.** Schmid's "3x fewer tokens" came from a frontier model that chains commands well (2.2-3.7 per call). Qwen4-35B-A3B is mid-tier — smaller chaining benefit, higher mis-edit risk.
 
-Status: applied (lean default in `~/.bashrc`). Revaluate after a week of logging via `~/Coding/token-usage.db`.
+Status: applied (lean default in `~/.bashrc`). Revaluate after a week of logging via `~/coding/token-usage.db`.
