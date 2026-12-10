@@ -63,7 +63,7 @@ compaction; resolve the 8GB model/endpoint.
 
 Added 2026-12-10. These tweets now live here; originals can be deleted from
 
-the personal todo list. Items 1–7 below. Rust-tweet items 1–14 are above;
+the personal todo list. Items 1–8 below. Rust-tweet items 1–14 are above;
 
 cross-cutting overlap notes are per item.
 
@@ -141,13 +141,30 @@ cross-cutting overlap notes are per item.
 - Decide first: (1) Inventory: which MCP servers are actually configured here, tool count, token share — if small, skip entirely. (2) Sandbox: Cloudflare Workers-style codemode SDK vs Docker MCP gateway vs own QuickJS/Wasm isolate; model-written code executes with server credentials — allowlists, no filesystem/network beyond server, timeouts. (3) Typed API surface generation/maintenance. (4) Eval before/after on own tasks (author's numbers are unverified).
 - Action: \[ \] Inventory MCP usage first; experiment only if tool-token share is material.
 
-### Overlap / priority order for T1–T7
+### T8. Jalal Ashrafi — deterministic PR-babysitting loop, agents only for fixes
+
+- Tweet: https://x.com/jalalash/status/2121385766467350670 — Jalal Ashrafi (@jalalash, Atlassian)
+- Tweet text: "Planning to share my agentic set up in parts. To start with going to write up about my pr baby sitting which is almost hands-free now, killing lots of distractions. Stay tuned, will share this weekend!"
+- Follow-up: https://x.com/jalalash/status/2122066461007175851 (15 Nov 2026) — article "Stop babysitting your PRs": https://x.com/jalalash/article/2122066461007175851
+- Follow-up text: "i took a day off. my PRs kept moving. 129 PRs in a few weeks. 118 fix requests to my agents. 24 nudges to reviewers. and the loop running it has no AI in it. part 1 of my agent setup, and how to build yours"
+- Technique: Builder agents raise PR, grade risk, add trace footer, then stop driving it. A plain-code loop (no model) runs every few minutes: snapshot all open PRs → put each PR in exactly one state bucket by fixed rules → pick at most one next action per PR → check ledger to avoid duplicate actions. An agent is called only when a fix is needed, routed via the footer link to the exact session that authored the code (footer on PRs, comments, commits, docs, chat), so the fixer already has context.
+    - Risk grade at PR creation (he uses `/blast-radius` from pstack): Low = docs/tests/flag-off features; Medium = build scripts, some configs; High = data loss, secrets, auth, turning flags on.
+    - Human control: central "Brain Desk" page; loop asks a numbered merge question, reply = number, added note wins.
+    - Reviewer nudges (configurable rules, templated wording, no LLM needed): no human review for 4h → nudge; only non-approvers, bots excluded; if comments addressed and nobody returns, ask again; max 2 nudges, 3 days apart, third needs his confirmation; working hours only (fixes run at night).
+    - Reviewing others' PRs: separate reviewer agent, one brief per new commit (push stales prior review), may consult domain owner. Trust ladder: L0 write reviews locally only → L1 post comments with permission → L2 auto comments, human approves → L3 auto-approve low-risk. Same ladder for his own PRs.
+    - Claimed results (self-reported): 129 PRs in a few weeks, 118 fix requests, 125 reviews on 66 PRs, 24 nudges, zero reverts; PRs kept moving on his day off. Later post shows his multi-agent dashboard "rex" (agents built it and live in it; names changed): https://x.com/jalalash/status/2128668499488980994 — runner/tool details promised in later parts, not yet written up.
+- Where usable: firstmate/captain loop analog. Deterministic poller over crew PRs is the missing cheap layer between captain checks: snapshot → state bucket → one action → ledger, escalating to owning crew agent only for fixes. Reviewer-agent + trust ladder maps to crew review requests; numbered-question desk maps to captain-approval flow.
+- Decide first: state taxonomy and rules per repo; ledger home (per-repo file vs fleet-wide) and dedupe key (PR + commit + action); trace footer format linking PR back to crew session/treehouse; adopt risk-grade criteria at PR-raise time; start trust ladder at L0 and earn up per repo; nudger caps (working hours, max nudges) before enabling.
+- Action: \[ \] Build loop v0 read-only (snapshot + state bucket + ledger, report only); then enable fix-routing to owning crew; enable reviewer nudges last.
+
+### Overlap / priority order for T1–T8
 
 1. T5 improve (fits firstmate model directly) and T3 skills (cheap, immediate) first.
 2. T1 cache-control trial in parallel — passive, near-zero risk.
-3. T4 untangle only as bounded pilot on one messy repo.
-4. T7 code-mode only after MCP inventory proves token cost.
-5. T6 ty only if Python repos in fleet. T2 ConvertX standalone infra, unrelated to agentic setup.
+3. T8 PR-babysitting loop v0 read-only (snapshot + state bucket + ledger, report only); fix-routing and nudges only after that proves clean.
+4. T4 untangle only as bounded pilot on one messy repo.
+5. T7 code-mode only after MCP inventory proves token cost.
+6. T6 ty only if Python repos in fleet. T2 ConvertX standalone infra, unrelated to agentic setup.
 
 ---
 
