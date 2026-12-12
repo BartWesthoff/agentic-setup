@@ -24,6 +24,8 @@ scripts/qwen-worker — hand one coding task to the local Qwen4 (omp + Basalt), 
 agents/.agents/skills/local-delegate — skill: frontier model orchestrates, local Qwen writes routine code (Claude Code + omp)
 firstmate/crew-dispatch.json — reference copy of firstmate's task-based model/effort routing (live file is gitignored in ~/firstmate/config)
 docs/local-delegate.md — how the orchestrator + local worker setup works, measurements, firstmate routing
+scripts/twitter-bookmarks — fetch X bookmarks via qutebrowser cookies into ~/twitter-bookmarks/ (raw data stays out of repo)
+docs/twitter-bookmarks.md — that workflow + research/applied digest (personal tweets excluded)
 docs/models.md — weights & engine image restore guide
 install.sh — symlinks everything into $HOME (idempotent, backs up existing files)
 bootstrap.sh — installs tools + builds engine images, then runs install.sh

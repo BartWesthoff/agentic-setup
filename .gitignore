@@ -45,3 +45,6 @@ omp/caveman-plugin/
 .DS_Store
 *.swp
 *~
+
+# Twitter/X bookmarks raw data (contains personal/unrelated tweets; digest in docs/twitter-bookmarks.md)
+twitter-bookmarks/
