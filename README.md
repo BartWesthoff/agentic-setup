@@ -20,6 +20,10 @@ dotfiles/.bashrc, .profile, .bash_profile, .gitconfig, .xinitrc
 omp/.omp/agent/models.yml, config.yml, lean.yml, marketplaces.json, plugins/
 claude/.claude/settings.json, CLAUDE.md
 scripts/basalt-server — local LLM server control script
+scripts/qwen-worker — hand one coding task to the local Qwen4 (omp + Basalt), used by the local-delegate skill
+agents/.agents/skills/local-delegate — skill: frontier model orchestrates, local Qwen writes routine code (Claude Code + omp)
+firstmate/crew-dispatch.json — reference copy of firstmate's task-based model/effort routing (live file is gitignored in ~/firstmate/config)
+docs/local-delegate.md — how the orchestrator + local worker setup works, measurements, firstmate routing
 docs/models.md — weights & engine image restore guide
 install.sh — symlinks everything into $HOME (idempotent, backs up existing files)
 bootstrap.sh — installs tools + builds engine images, then runs install.sh

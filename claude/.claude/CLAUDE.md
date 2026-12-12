@@ -19,3 +19,7 @@
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
   If you see one, even if it is not caused by what you are working on right now, still get it fixed.
 - Before using "dynamic workflows", "ultra code" or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask the user for explicit approval.
+
+# Local worker
+
+For coding work, follow the `local-delegate` skill: hand well-defined pieces to the local Qwen4 worker with `qwen-worker` and review its diff yourself. Setup: ~/coding/agentic-setup/docs/local-delegate.md

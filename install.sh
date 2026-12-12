@@ -29,6 +29,9 @@ LINKS=(
   "omp/.omp/plugins/omp-plugins.lock.json|$HOME/.omp/plugins/omp-plugins.lock.json"
   "claude/.claude/settings.json|$HOME/.claude/settings.json"
   "claude/.claude/CLAUDE.md|$HOME/.claude/CLAUDE.md"
+  "agents/.agents/skills/local-delegate|$HOME/.agents/skills/local-delegate"
+  "agents/.agents/skills/local-delegate|$HOME/.claude/skills/local-delegate"
+  "scripts/qwen-worker|$HOME/.local/bin/qwen-worker"
 )
 
 for pair in "${LINKS[@]}"; do

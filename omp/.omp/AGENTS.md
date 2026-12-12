@@ -21,3 +21,7 @@ Applies to omp and Claude Code, on this PC and macOS. If a request does not name
 ## GitHub tooling
 
 - Use `gh-axi` for GitHub work (issues, pull requests, CI runs, releases). It returns token-efficient, pre-aggregated output and feeds ambient session context. Prefer it over raw `gh`. Installed for omp and Claude Code.
+
+## Local worker
+
+- For coding work, follow the `local-delegate` skill: hand well-defined pieces to the local Qwen4 worker with `qwen-worker` and review its diff yourself. Setup: ~/coding/agentic-setup/docs/local-delegate.md

@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# qwen-worker - hand one self-contained coding task to the local Qwen4-35B-A3B (Basalt) running inside omp.
+# Used by the "local-delegate" skill (Claude Code, omp) and by firstmate rules. Setup notes: ~/coding/agentic-setup/docs/local-delegate.md
+#
+# usage: qwen-worker [-C DIR] [--thinking off|minimal|low|medium|high] [--max-time 15m] [--quality] [--read-only] TASK...
+#        qwen-worker --status
+#   -C DIR       directory to work in (default: current directory)
+#   --thinking   Qwen reasoning level (default low; use medium/high for tricky logic)
+#   --max-time   stop the worker after this long (default 15m)
+#   --quality    use the 3-bit pack instead of the default fast 2.75-bit pack (restarts the server)
+#   --read-only  no edit/write tools: for investigations and summaries
+# Prints the worker's final report, then `git status --short` of DIR. Full transcript: ~/.cache/qwen-worker/<time>.log
+# Exit code: omp's exit code (124 = hit --max-time).
+set -uo pipefail
+
+dir=$PWD thinking=low max_time=15m profile=--fast tools=bash,edit,write,read,grep,glob,todo
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -C) dir=$2; shift 2 ;;
+    --thinking) thinking=$2; shift 2 ;;
+    --thinking=*) thinking=${1#*=}; shift ;;
+    --max-time) max_time=$2; shift 2 ;;
+    --max-time=*) max_time=${1#*=}; shift ;;
+    --quality) profile=--quality; shift ;;
+    --fast) profile=--fast; shift ;;
+    --read-only) tools=bash,read,grep,glob,todo; shift ;;
+    --status) exec basalt-server --status ;;
+    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --) shift; break ;;
+    -*) echo "qwen-worker: unknown option $1" >&2; exit 2 ;;
+    *) break ;;
+  esac
+done
+task="$*"
+[ -n "$task" ] || { echo "qwen-worker: no task given (see --help)" >&2; exit 2; }
+[ -d "$dir" ] || { echo "qwen-worker: no such directory: $dir" >&2; exit 2; }
+
+# Start the local server if needed. --ensure reuses a healthy server on the same profile.
+basalt-server --ensure $profile >&2 || { echo "qwen-worker: Basalt server did not start" >&2; exit 3; }
+
+# The GPU gives ~300 tok/s in total; a second worker halves both. Warn, do not block.
+if pgrep -f -- '--model basalt/Qwen4-35B-A3B' >/dev/null 2>&1; then
+  echo "qwen-worker: note: another local Qwen worker is running; both share the GPU and run at about half speed" >&2
+fi
+
+logdir="$HOME/.cache/qwen-worker"; mkdir -p "$logdir"
+log="$logdir/$(date +%Y%m%d-%H%M%S)-$$.log"
+
+prompt="You are a worker agent. A supervising agent gave you the task below and will review your work.
+Rules: do only this task; do not commit, push, or delete files you did not create; do not ask questions (decide sensibly and say what you assumed);
+run the existing tests, build, or a quick check when one exists; do not write new unit tests unless the task asks for them. Finish with a short report:
+CHANGED: files you changed and why (one line each)
+CHECKED: what you ran and the result
+OPEN: anything unfinished, assumptions, or doubts (or 'none')
+
+TASK:
+$task"
+
+cd "$dir" || exit 2
+command omp --model basalt/Qwen4-35B-A3B --thinking "$thinking" --tools="$tools" --no-lsp --no-skills \
+  --allow-home --approval-mode yolo --max-time "$max_time" -p "$prompt" </dev/null >"$log" 2>&1
+rc=$?
+echo "=== qwen-worker report (exit $rc, log $log) ==="
+tail -n 60 "$log"
+if git -C "$dir" rev-parse --git-dir >/dev/null 2>&1; then
+  echo "=== git status --short ==="; git -C "$dir" status --short | head -40
+fi
+exit $rc
